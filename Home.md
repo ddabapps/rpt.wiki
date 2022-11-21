@@ -23,4 +23,4 @@ A name has a different meaning depending on the first character:
 * Names starting with `@` are predefined by _rpt_. It is an error to specify an `@` name that is not understood by _rpt_. At run time the placeholder is replaced by a predefined value.
 * Names starting with '$' are followed by the name of an environment variable. At run time the placeholder is replaced by the value of the environment variable. If the environment variable is not defined then the placeholder is replaced by an empty string.
 
-
+_rpt_ is recursive in that the text that replaces a placeholder can contain zero or more other placeholders. Circular references are not permitted.
