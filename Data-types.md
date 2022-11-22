@@ -1,5 +1,7 @@
 # Data Types
 
+> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+
 All placeholders, variables, commands and filters return data of a given type.
 
 The supported types are given in the following table. Each type has a default string representation.
