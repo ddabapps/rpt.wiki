@@ -106,6 +106,24 @@ Parameters: none
 
 Return type: _Directory_
 
+## @var
+
+Returns the value of a variable name and returns its value.
+
+This command is used under the cover to process variable names and need not (but can) be called directly. A variable name token, say `myvar` is actually an alias for `@var < myvar`.
+
+As an aside, this means that you can get the name of a variable from a placeholder by using:
+
+```text
+  {{ @var < {{ alias }} }}
+  ```
+
+where `alias` is a variable whose value is the name of the variable we want! Of course `alias` could be passed through filters to get the desired name.
+
+Parameters: name of variable of type _Text_
+
+Return type: _Text_
+
 ## @version
 
 Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
