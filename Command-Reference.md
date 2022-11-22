@@ -10,6 +10,14 @@ Returns an object containing the program's configuration options.
 
 Use filters to extract the required information.
 
+Parameters: none
+
+## @include
+
+Returns the content of the file whose name is passed as a parameter. The included file may contain placeholders.
+
+Parameters: file name, type _Text_.
+
 Return type: _Config_
 
 ## @in-file
@@ -20,6 +28,8 @@ Use filters to extract detailed file information.
 
 > If input is being read from standard input rather than a file then a special object with default string `<stdin>` will be returned.
 
+Parameters: none
+
 Return type: _File_
 
 ## @install-dir
@@ -28,6 +38,8 @@ Returns an object describing the directory where _rpt_ is installed.
 
 Use filters to extract detailed file information.
 
+Parameters: none
+
 Return type: _Directory_
 
 ## @now
@@ -35,6 +47,8 @@ Return type: _Directory_
 Returns the date and time that _rpt_ was executed.
 
 Use filters to format the date as required.
+
+Parameters: none
 
 Return type: _DateTime_
 
@@ -46,6 +60,8 @@ Use filters to extract various pieces of information, such as folder names, vers
 
 The default string value is a description of the Windows version.
 
+Parameters: none
+
 Return type: _OS_
 
 ## @out-file
@@ -56,6 +72,8 @@ Use filters to extract detailed file information.
 
 > If input is being written to standard output rather than a file then a special object with default string `<stdout>` will be returned.
 
+Parameters: none
+
 Return type: _File_
 
 ## @pc
@@ -63,6 +81,8 @@ Return type: _File_
 Returns the text of the delimiter used to close a placeholder. By default this is `}}`,
 
 This command is provided to enable text that matches a closing delimiter to be rendered in output without being interpreted as the end of a placeholder in the input.
+
+Parameters: none
 
 Return type: _Text_
 
@@ -72,6 +92,8 @@ Returns the text of the delimiter used to open a placeholder. By default this is
 
 This command is provided to enable text that matches an opening delimiter to be rendered in output without being interpreted as the start of a placeholder in the input.
 
+Parameters: none
+
 Return type: _Text_
 
 ## @project-dir
@@ -80,11 +102,15 @@ Returns an object describing the project directory. Defaults to the directory fr
 
 Use filters to extract detailed directory information.
 
+Parameters: none
+
 Return type: _Directory_
 
 ## @version
 
 Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
+
+Parameters: none
 
 Return type: _Text_
 
@@ -93,5 +119,7 @@ Return type: _Text_
 Returns an object describing the program's working directory.
 
 Use filters to extract detailed directory information.
+
+Parameters: none
 
 Return type: _Directory_
