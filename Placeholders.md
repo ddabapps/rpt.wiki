@@ -31,16 +31,28 @@ Here are two examples of simple placeholders:
 
 ## Filters
 
-A token's value can be manipulated by passing the through one or more filters. Filters are predefined functions that can be chained together. They are delimited by pipe characters (`|`). Data flows left to right through the filters. Some filters take one or more parameters.
+A token's value can be manipulated by passing the through one or more filters. Filters are predefined functions that can be chained together. They are delimited by pipe characters (`|`). Data flows left to right through the filters. Some filters take one or more parameters (see below).
 
 Note that placeholders can be used to provide the value passed to a filter's parameters.
 
-Here are some example placeholders that use filters:
+Here are some example placeholders that use simple filters:
 
 1. `{{ my-variable | foo }}` - The value of `my-variable` is passed through filter `foo` to get the final text that replaces the placeholder.
 2. `{{ my-variable | foo | bar }}` - The value of `my-variable` is first passed through filter `foo` then its ouput is passed through filter `bar` that outputs the value used to replace the placeholder.
-3. `{{ @cmd | foo: 'some text, 42 | bar }}` - This example is similar to 2 abovw except that this time filter `foo` takes a string and a numeric parameter.
-4. `{{ @cmd | foo {{ param-variable }}, {{ @param-cmd }} }}` - Here we have an example that further illustrates _rpt_'s recursive nature. Filter `foo` takes two parameters, both of which have their values given by placeholders, `param-variable` and `@param-cmd` respectively.
+
+🗒️ You may use `>` in place of `|`.
+
+## Parameters
+
+Parameters act like a reverse pipe. They send their data to the preceding command or filter. The "parameter pipe" is specified by a colon. Data flows from right to left through the parameter pipe. There may be more than one parameter, separated by commas.
+
+Here are some placeholders that use parameters:
+
+1. `{{ @cmd | foo: 'some text', 42 | bar }}` - This example is similar to 2 abovw except that this time filter `foo` takes a string and a numeric parameter.
+2. `{{ @cmd | foo {{ param-variable }}, {{ @param-cmd }} }}` - Here we have an example that further illustrates _rpt_'s recursive nature. Filter `foo` takes two parameters, both of which have their values given by placeholders, `param-variable` and `@param-cmd` respectively.
+3. `{{ @cmd : 'some text', 42 | foo }}` - Here `@cmd` takes two parameters then pipes the resulting output to `foo`.
+
+🗒️ You may use `<` in place of `:`.
 
 ## Comments
 
