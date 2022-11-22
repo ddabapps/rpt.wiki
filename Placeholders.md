@@ -2,7 +2,9 @@
 
 > ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
 
-> _rpt_'s placeholders are heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters).
+Placeholders are written using a mini language called _Treacle_.
+
+> _Treacle_ is heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Liquid_ does much more than simple placeholder replacement though, so think of _Treacle_ as a thicker version of _Liquid_. 😃
 
 Placeholders are, by default, delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder.
 
