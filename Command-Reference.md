@@ -1,5 +1,7 @@
 # Command Reference
 
+> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+
 All predefined `@` commands are listed here.
 
 ## @config
