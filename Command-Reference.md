@@ -2,7 +2,15 @@
 
 All predefined `@` commands are listed here.
 
-## @infile
+## @config
+
+Returns an object containing the program's configuration options.
+
+Use filters to extract the required information.
+
+Return type: _Config_
+
+## @in-file
 
 Returns an object providing details about the input text file currently being processed.
 
@@ -11,6 +19,14 @@ Use filters to extract detailed file information.
 > If input is being read from standard input rather than a file then a special object with default string `<stdin>` will be returned.
 
 Return type: _File_
+
+## @install-dir
+
+Returns an object describing the directory where _rpt_ is installed.
+
+Use filters to extract detailed file information.
+
+Return type: _Directory_
 
 ## @now
 
@@ -30,7 +46,7 @@ The default string value is a description of the Windows version.
 
 Return type: _OS_
 
-## @outfile
+## @out-file
 
 Returns an object providing details about the output file currently being processed.
 
@@ -56,8 +72,24 @@ This command is provided to enable text that matches an opening delimiter to be 
 
 Return type: _Text_
 
+## @project-dir
+
+Returns an object describing the project directory. Defaults to the directory from where any variables definition file was loaded, but can be overridden on the command line.
+
+Use filters to extract detailed directory information.
+
+Return type: _Directory_
+
 ## @version
 
 Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
 
 Return type: _Text_
+
+## @work-dir
+
+Returns an object describing the program's working directory.
+
+Use filters to extract detailed directory information.
+
+Return type: _Directory_
