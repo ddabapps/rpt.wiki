@@ -8,13 +8,15 @@ Placeholders are written using a mini language called _Treacle_.
 
 Placeholders are, by default, delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder.
 
-The delimiters can be changed using a configuration option if desired.
+> The delimiters can be changed using a configuration option if desired.
 
-## Tokens
+The content is made up of one or two parts - the _input_ part and the optional _filter_ part.
 
-At its simplest, the placeholder just contains the name of a "token", which is either a variable or a command. You can tell them apart because command names begin with an `@` character.
+## Input
 
-If the token is a variable then its value is set at run time in one of three ways:
+At its simplest, the placeholder just contains the an input part, which is either a variable name, a command or literal text. A variable name is a simple identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. A command is an identifier preceded by an `@` character. Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it is entered using either a `{{ @squo }}` or `{{ @dquo }}` placeholder.
+
+If the input is a variable then its value is set at run time in one of three ways:
 
 1. By reading it from a file.
 2. By getting it from an environment variable.
@@ -22,12 +24,15 @@ If the token is a variable then its value is set at run time in one of three way
 
 The first option is the simplest to use.
 
-When the token is a command then it's value is obtained by calling a predefined internal function of _rpt_.
+When the input is a command then it's value is obtained by calling a predefined internal function of _rpt_.
 
-Here are two examples of simple placeholders:
+When the input is literal text then it's value is the text itself. What's the point of that. Not much as it stands, but it can be used with filters (see below).
+
+Here are three examples of simple placeholders:
 
 1. `{{ my-variable }}` - replaced by value of `my-variable`
 2. `{{ @cmd }}` - replaced by the output the `@cmd` command
+3. `{{ "pointless" }}` - replaced by the enclosed text, i.e.`pointless`
 
 ## Filters
 
