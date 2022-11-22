@@ -71,7 +71,7 @@ Then `file` will evaluate to "foo.bar" the result will be:
 The file name is foo.bar with extension .bar.
 ```
 
-### Example 3
+### Example #3
 
 ```text
 Lorem ipsum dolor {{ foo | to-upper }}.
