@@ -1,0 +1,102 @@
+# Introduction to placeholders
+
+> _rpt_'s placeholders are heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters).
+
+Placeholders are, by default, delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder.
+
+The delimiters can be changed using a configuration option if desired.
+
+## Tokens
+
+At its simplest, the placeholder just contains the name of a "token", which is either a variable or a command. You can tell them apart because command names begin with an `@` character.
+
+If the token is a variable then its value is set at run time in one of three ways:
+
+1. By reading it from a file.
+2. By getting it from an environment variable.
+3. By defining it on the command line.
+
+The first option is the simplest to use.
+
+When the token is a command then it's value is obtained by calling a predefined internal function of _rpt_.
+
+Here are two examples of simple placeholders:
+
+1. `{{ my-variable }}` - replaced by value of `my-variable`
+2. `{{ @cmd }}` - replaced by the output the `@cmd` command
+
+## Filters
+
+A token's value can be manipulated by passing the through one or more filters. Filters are predefined functions that can be chained together. They are delimited by pipe characters (`|`). Data flows left to right through the filters. Some filters take one or more parameters.
+
+Note that placeholders can be used to provide the value passed to a filter's parameters.
+
+Here are some example placeholders that use filters:
+
+1. `{{ my-variable | foo }}` - The value of `my-variable` is passed through filter `foo` to get the final text that replaces the placeholder.
+2. `{{ my-variable | foo | bar }}` - The value of `my-variable` is first passed through filter `foo` then its ouput is passed through filter `bar` that outputs the value used to replace the placeholder.
+3. `{{ @cmd | foo: 'some text, 42 | bar }}` - This example is similar to 2 abovw except that this time filter `foo` takes a string and a numeric parameter.
+4. `{{ @cmd | foo {{ param-variable }}, {{ @param-cmd }} }}` - Here we have an example that further illustrates _rpt_'s recursive nature. Filter `foo` takes two parameters, both of which have their values given by placeholders, `param-variable` and `@param-cmd` respectively.
+
+## Examples
+
+Here are a few examples how source text is transformed after running _rpt_.
+
+### Example #1
+
+```text
+Lorem ipsum {{ foo }} sit amet.
+```
+
+This is the simplest possible example, containing just one placeholder. If `foo` = "delorum" then the resulting text is:
+
+```text
+Lorem ipsum delorum sit amet.
+```
+
+### Example #2
+
+```text
+The file name is {{ file }} with extension .{{ ext }}.
+```
+
+We're going to use recursive placeholders here.t If we have variables:
+
+* `file` = "foo.{{ ext }}"
+* `ext` = "bar"
+
+Then `file` will evaluate to "foo.bar" the result will be:
+
+```text
+The file name is foo.bar with extension .bar.
+```
+
+### Example 3
+
+```text
+Lorem ipsum dolor {{ foo | to-upper }}.
+{{ bar | append: " " | append: {{ extra }} }}.
+  -- copyright (c) {{ @now | month-name | to-lower }} {{ @now | year }}.
+```
+
+This shows filters in use, one of which has recursive parameters. Assume that the following variables are defined:
+
+* `foo` = "sit amet"
+* `bar` = "Donec tristique pharetra"
+* `extra` = "odio"
+
+Also assume that `@now` returns the date and time that _rpt_ was executed - say it's some time on 1st January 2023. Finally assume that the following filters are provided:
+
+* `to-upper` - converts the input string data to upper case.
+* `to-lower` - converts the input string data to lower case.
+* `append` - appends the string given by the parameted to the input string data.
+* `month-name` - extracts the full month name from the input date.
+* `year` - extracts the 4 digit year from the input date.
+
+In the first line the value of `foo` is converted to upper case. In the second line a space is appended to the value of `bar` and then the value of `extra` is appended to the result - admittedly there's a simpler way to do this! In the third line the month name in lower case and the year are inserted. Here's the result:
+
+```text
+Lorem ipsum dolor SIT AMET.
+Donec tristique pharetra odio.
+  -- copyright (c) january 2023.
+```
