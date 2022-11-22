@@ -4,7 +4,9 @@
 
 All predefined `@` commands are listed here.
 
-## @config
+> Command labelled ⛔ are not yet implemented.
+
+## @config ⛔
 
 Returns an object containing the program's configuration options.
 
@@ -14,7 +16,7 @@ Parameters: none
 
 Return type: _Config_
 
-## @include
+## @include ⛔
 
 Returns the content of the file whose name is passed as a parameter. The included file may contain placeholders.
 
@@ -22,7 +24,7 @@ Parameters: file name, type _Text_.
 
 Return type: _Text_
 
-## @include-relative
+## @include-relative ⛔ 
 
 Returns the content of the file whose name, relative to the project directory (see `@program-dir`), is passed as a parameter. The included file may contain placeholders.
 
@@ -30,7 +32,7 @@ Parameters: file name, type _Text_.
 
 Return type: _Text_
 
-## @in-file
+## @in-file ⛔
 
 Returns an object providing details about the input text file currently being processed.
 
@@ -42,7 +44,7 @@ Parameters: none
 
 Return type: _File_
 
-## @install-dir
+## @install-dir ⛔
 
 Returns an object describing the directory where _rpt_ is installed.
 
@@ -52,7 +54,7 @@ Parameters: none
 
 Return type: _Directory_
 
-## @now
+## @now ⛔
 
 Returns the date and time that _rpt_ was executed.
 
@@ -62,7 +64,7 @@ Parameters: none
 
 Return type: _DateTime_
 
-## @os
+## @os ⛔
 
 Returns an object giving information about the operating system on which the program is being run.
 
@@ -74,7 +76,7 @@ Parameters: none
 
 Return type: _OS_
 
-## @out-file
+## @out-file ⛔
 
 Returns an object providing details about the output file currently being processed.
 
@@ -86,7 +88,7 @@ Parameters: none
 
 Return type: _File_
 
-## @pc
+## @pc ⛔
 
 Returns the text of the delimiter used to close a placeholder. By default this is `}}`,
 
@@ -96,7 +98,7 @@ Parameters: none
 
 Return type: _Text_
 
-## @po
+## @po ⛔
 
 Returns the text of the delimiter used to open a placeholder. By default this is `{{`,
 
@@ -106,7 +108,7 @@ Parameters: none
 
 Return type: _Text_
 
-## @project-dir
+## @project-dir ⛔
 
 Returns an object describing the project directory. Defaults to the directory from where any variables definition file was loaded, but can be overridden on the command line.
 
@@ -116,7 +118,7 @@ Parameters: none
 
 Return type: _Directory_
 
-## @var
+## @var ⛔
 
 Returns the value of a variable name and returns its value.
 
@@ -134,7 +136,7 @@ Parameters: name of variable of type _Text_
 
 Return type: _Text_
 
-## @version
+## @version ⛔
 
 Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
 
@@ -142,7 +144,7 @@ Parameters: none
 
 Return type: _Text_
 
-## @work-dir
+## @work-dir ⛔
 
 Returns an object describing the program's working directory.
 
