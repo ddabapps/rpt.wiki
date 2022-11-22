@@ -60,4 +60,4 @@ Use filters to extract various pieces of information, such as folder names, vers
 
 The default string value is a description of the Windows version.
 
-Return type: _Object_
+Return type: _Windows_
