@@ -1,5 +1,7 @@
 # Introduction to placeholders
 
+> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+
 > _rpt_'s placeholders are heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters).
 
 Placeholders are, by default, delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder.
