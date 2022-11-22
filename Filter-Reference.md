@@ -1,3 +1,5 @@
 # Filter Reference
 
+> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+
 ⚒️  _**HOLDING PAGE: Check back later**_
