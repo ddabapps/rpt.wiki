@@ -12,13 +12,23 @@ Use filters to extract the required information.
 
 Parameters: none
 
+Return type: _Config_
+
 ## @include
 
 Returns the content of the file whose name is passed as a parameter. The included file may contain placeholders.
 
 Parameters: file name, type _Text_.
 
-Return type: _Config_
+Return type: _Text_
+
+## @include-relative
+
+Returns the content of the file whose name, relative to the project directory (see `@program-dir`), is passed as a parameter. The included file may contain placeholders.
+
+Parameters: file name, type _Text_.
+
+Return type: _Text_
 
 ## @in-file
 
