@@ -40,6 +40,24 @@ Here are some example placeholders that use filters:
 3. `{{ @cmd | foo: 'some text, 42 | bar }}` - This example is similar to 2 abovw except that this time filter `foo` takes a string and a numeric parameter.
 4. `{{ @cmd | foo {{ param-variable }}, {{ @param-cmd }} }}` - Here we have an example that further illustrates _rpt_'s recursive nature. Filter `foo` takes two parameters, both of which have their values given by placeholders, `param-variable` and `@param-cmd` respectively.
 
+## Comments
+
+There is one special placeholder for adding comments to a text file that will be stripped from the rendered version. Comments take the form:
+
+```text
+{{{ comment text here }}}
+```
+
+Everything between the opening `{` and closing `}`, inclusive is removed from output. Note that any whitespace surrounding the comment is retained. This means that text like this:
+
+```text
+Lorem ipsum {{{ profound comment }}} sit amet.
+```
+
+Will be rendered with two spaces between "sit" and "amet".
+
+There is a special case where where if a comment placeholder is placed on a line on its own (except for white space) then the whole line will be stripped.
+
 ## Examples
 
 Here are a few examples how source text is transformed after running _rpt_.
