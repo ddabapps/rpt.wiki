@@ -20,6 +20,16 @@ Use filters to format the date as required.
 
 Return type: _DateTime_
 
+## @os
+
+Returns an object giving information about the operating system on which the program is being run.
+
+Use filters to extract various pieces of information, such as folder names, version data, etc.
+
+The default string value is a description of the Windows version.
+
+Return type: _OS_
+
 ## @outfile
 
 Returns an object providing details about the output file currently being processed.
@@ -51,13 +61,3 @@ Return type: _Text_
 Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
 
 Return type: _Text_
-
-## @windows
-
-Returns an object giving information about the Windows operating system on which the program is being run.
-
-Use filters to extract various pieces of information, such as folder names, version data, etc.
-
-The default string value is a description of the Windows version.
-
-Return type: _Windows_
