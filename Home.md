@@ -2,6 +2,8 @@
 
 This is the home of documentation for _rpt_.
 
+> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+
 _rpt_ is a command line utility that recursively replaces placeholders in a text document with text represented by the placeholders.
 
 Placeholders are embedded in a source document and _rpt_ processes that document, replacing all placeholders with their values and writes the result out to a different file. The names of the files are passed to _rpt_ on the command line.
