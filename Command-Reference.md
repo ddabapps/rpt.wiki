@@ -16,15 +16,15 @@ Parameters: none
 
 Return type: _Config_
 
-## @dquo ⛔
+## ~~@dquo ⛔~~
 
-Returns a double quote character.
+~~Returns a double quote character.~~
 
-Used for inserting double quote characters into double quoted literal text.
+~~Used for inserting double quote characters into double quoted literal text.~~
 
-Parameters: none
+~~Parameters: none~~
 
-Return type: _Text_
+~~Return type: _Text_~~
 
 ## @include ⛔
 
@@ -128,15 +128,15 @@ Parameters: none
 
 Return type: _Directory_
 
-## @squo ⛔
+## ~~@squo ⛔~~
 
-Returns a single quote character.
+~~Returns a single quote character.~~
 
-Used for inserting sjngle quote characters into single quoted literal text.
+~~Used for inserting sjngle quote characters into single quoted literal text.~~
 
-Parameters: none
+~~Parameters: none~~
 
-Return type: _Text_
+~~Return type: _Text_~~
 
 ## @var ⛔
 
