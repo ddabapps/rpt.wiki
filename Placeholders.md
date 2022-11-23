@@ -10,13 +10,13 @@ Placeholders are, by default, delimited by pairs of opening and closing curly br
 
 > The delimiters can be changed using a configuration option if desired.
 
-The content is made up of one or two parts - the _input_ part and the optional _filter_ part.
+The content is made up of one or two parts - the _source_ part and the optional _filter_ part.
 
-## Input
+## Source
 
-At its simplest, the placeholder just contains the an input part, which is either a variable name, a command or literal text. A variable name is a simple identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. A command is an identifier preceded by an `@` character. Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it is entered using either a `{{ @squo }}` or `{{ @dquo }}` placeholder.
+At its simplest, the placeholder just contains an source part, which is either a variable name, a command or literal text. A variable name is a simple identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. A command is an identifier preceded by an `@` character. Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it must be preceded by a backslash `\` character (`\'` or `\"`). Similarly to enter a backslash it must be doubled (`\\`).
 
-If the input is a variable then its value is set at run time in one of three ways:
+If the source is a variable then its value is set at run time in one of three ways:
 
 1. By reading it from a file.
 2. By getting it from an environment variable.
@@ -24,9 +24,9 @@ If the input is a variable then its value is set at run time in one of three way
 
 The first option is the simplest to use.
 
-When the input is a command then it's value is obtained by calling a predefined internal function of _rpt_.
+When the source is a command then it's value is obtained by calling a predefined internal function of _rpt_.
 
-When the input is literal text then it's value is the text itself. What's the point of that. Not much as it stands, but it can be used with filters (see below).
+When the source is literal text then it's value is the text itself. What's the point of that? Not much as it stands, but it can be used with filters (see below).
 
 Here are three examples of simple placeholders:
 
@@ -36,7 +36,7 @@ Here are three examples of simple placeholders:
 
 ## Filters
 
-An input's value can be manipulated by passing the value through one or more filters. Filters are predefined functions that can be chained together. They are delimited by `>` characters. Data is piped from left to right through the filters. Some filters take one or more parameters (see below).
+A source value can be manipulated by passing the value through one or more filters. Filters are predefined functions that can be chained together. They are delimited by `>` characters. Data is piped from left to right through the filters. Some filters take one or more parameters (see below).
 
 Here are some example placeholders that use simple filters:
 
@@ -141,7 +141,7 @@ Donec tristique pharetra odio.
 
 ### Example #4
 
-Here's a simple example that illustrates the use of plain text as input. For a change we'' use the `|` character instead of `>` as the filter delimiter:
+Here's a simple example that illustrates the use of plain text as placeholder source. For a change we use the `|` character instead of `>` as the filter delimiter:
 
 ```text
 lower {{ "upper" | to-upper }} lower
