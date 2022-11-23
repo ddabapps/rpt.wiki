@@ -26,6 +26,16 @@ Return type: _Config_
 
 ~~Return type: _Text_~~
 
+## @echo ⛔
+
+Returns the value of its sole parameter.
+
+This command is used under the cover to process string literal sources in placeholders. It need not (but can) be called directly. A string literal source, say `"some text"` is actually an alias for `@echo < "some text"`.
+
+Parameters: text to be processed, type _Text_
+
+Return type _Text_
+
 ## @include ⛔
 
 Returns the content of the file whose name is passed as a parameter. The included file may contain placeholders.
