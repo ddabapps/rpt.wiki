@@ -126,25 +126,25 @@ Parameters: none
 
 Return type: _File_
 
-## @pc ⛔
+## ~~@pc ⛔~~
 
-Returns the text of the delimiter used to close a placeholder. By default this is `}}`,
+~~Returns the text of the delimiter used to close a placeholder. By default this is `}}`.~~
 
-This command is provided to enable text that matches a closing delimiter to be rendered in output without being interpreted as the end of a placeholder in the input.
+~~This command is provided to enable text that matches a closing delimiter to be rendered in output without being interpreted as the end of a placeholder in the input.~~
 
-Parameters: none
+~~Parameters: none~~
 
-Return type: _Text_
+~~Return type: _Text_~~
 
-## @po ⛔
+## ~~@po ⛔~~
 
-Returns the text of the delimiter used to open a placeholder. By default this is `{{`,
+~~Returns the text of the delimiter used to open a placeholder. By default this is `{{`.~~
 
-This command is provided to enable text that matches an opening delimiter to be rendered in output without being interpreted as the start of a placeholder in the input.
+~~This command is provided to enable text that matches an opening delimiter to be rendered in output without being interpreted as the start of a placeholder in the input.~~
 
-Parameters: none
+~~Parameters: none~~
 
-Return type: _Text_
+~~Return type: _Text_~~
 
 ## @project-dir ⛔
 
@@ -168,9 +168,9 @@ Return type: _Directory_
 
 ## @var ⛔
 
-Returns the value of a variable name and returns its value.
+Returns the value of the variable whose name is passed as a parameter.
 
-This command is used under the cover to process variable names and need not (but can) be called directly. A variable name token, say `myvar` is actually an alias for `@var < myvar`.
+This command is used under the cover to process variable names and need not (but can) be called directly. A variable name, say `myvar` is actually an alias for `@var < "myvar"`.
 
 As an aside, this means that you can get the name of a variable from a placeholder by using:
 
