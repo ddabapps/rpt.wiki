@@ -12,15 +12,14 @@ or
 
 in BNF:
 
-    <placeholder>           ::= "{{" <source-section> [ <filter-chain> ] "}}"
-    <source-section>        ::= <source> [ <args-pipe> <args> ]
+    <placeholder>           ::= "{{" <source> [ <filter-chain> ] "}}" 
     <source>                ::= <variable> | <command> | <string-literal>
     <filter-chain>          ::= <filter-pipe> <filter-section> [ <filter-chain> ]
     <filter-section>        ::= <filter> [ <args-pipe> <args> ]
     <args>                  ::= <arg> [ "," <args> ]
     <arg>                   ::= <literal-arg> | <placeholder>
     <variable>              ::= <token>
-    <command>               ::= "@" <token>
+    <command>               ::= "@" <token> [ <args-pipe> <args> ]
     <filter>                ::= <token>
     <token>                 ::= <letter> [ <token-body> ]
     <token-body>            ::= (<letter> | <digit> | "_" | "-") [ <token-body> ]
