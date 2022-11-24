@@ -16,6 +16,7 @@ The supported types are given in the following table. Each type has a default st
 | _Directory_ | Represents a directory in the file system | Full path to the directory |
 | _OS_        | Object describing the underlying operating system | OS version |
 | ~~_Config_~~    | ~~Object giving access to program configuration~~ | ~~Empty string (there's no one sensible default)~~ |
+| _Any_       | Wraps any of the other data types. | The default string of the wrapped data type. |
 | _Null_      | A null object. Has no value or attributes. | Empty string. |
 
 The pseudo type _Number_ is used in the documentation. It is used to mean either an _Int_ or a _Float_.
