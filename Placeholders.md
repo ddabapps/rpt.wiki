@@ -6,25 +6,35 @@ Placeholders are written using a mini language called _Treacle_.
 
 > _Treacle_ is heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Liquid_ does much more than simple placeholder replacement though, so think of _Treacle_ as a thicker version of _Liquid_. 😃
 
-Placeholders are, by default, delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder.
-
-> The delimiters can be changed using a configuration option if desired.
+Placeholders are, delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder. Placeholders may span more than one line wherever white space is permitted.
 
 The content is made up of one or two parts - the _source_ part and the optional _filter_ part.
 
 ## Source
 
-At its simplest, the placeholder just contains an source part, which is either a variable name, a command or literal text. A variable name is a simple identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. A command is an identifier preceded by an `@` character. Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it must be preceded by a backslash `\` character (`\'` or `\"`). Similarly to enter a backslash it must be doubled (`\\`).
+At its simplest, the placeholder just contains an source part, which is either a variable name, a command or literal text.
 
-If the source is a variable then its value is set at run time in one of three ways:
+### Variables
 
-1. By reading it from a file.
-2. By getting it from an environment variable.
+A variable name is a identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. Its value is set at run time in one of three ways:
+
+1. By getting it from an environment variable. An environment variable of the firm `RPTVAR_xxx` creates a variable named `xxx.`
+2. By reading it from a variable definition file.
 3. By defining it on the command line.
 
-The first option is the simplest to use.
+Variables defined in the order given, with any later definition overriding an earlier definition for variables of the same name.
 
-When the source is a command then it's value is obtained by calling a predefined internal function of _rpt_.
+The second option is the simplest to use.
+
+### Commands
+
+A command is an identifier preceded by an `@` character. A command's value is obtained by calling a predefined internal function of _rpt_.
+
+Some commands are used on their own, while others take parameters (see below).
+
+### Literal text
+
+Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it must be preceded by a backslash `\` character (`\'` or `\"`). Similarly to enter a backslash it must be doubled (`\\`).
 
 When the source is literal text then it's value is the text itself. What's the point of that? Not much as it stands, but it can be used with filters (see below).
 
@@ -41,7 +51,8 @@ A source value can be manipulated by passing the value through one or more filte
 Here are some example placeholders that use simple filters:
 
 1. `{{ my-variable > foo }}` - The value of `my-variable` is passed through filter `foo` to get the text that replaces the placeholder.
-2. `{{ my-variable > foo > bar }}` - The value of `my-variable` is first passed through filter `foo` then its output is passed through filter `bar` that outputs the value used to replace the placeholder.
+2. `{{ @cmd > foo > bar }}` - The value of command `@cmd` is first passed through filter `foo` then its output is passed through filter `bar` that outputs the value used to replace the placeholder.
+3. `{{ "plain text" > foo }} - The text `plain text` is piped into filter `foo` which processes the text and returns the result.
 
 🗒️ You may use `|` in place of `>` to make the placeholder look more like _Liquid_.
 
@@ -54,7 +65,6 @@ Here are some placeholders that use parameters:
 1. `{{ @cmd > foo < 'some text', 42 > bar }}` - The output of `@cmd` is piped to the `foo` filter, which accepts two parameters, the text `some text` and the integer `42`. The output of `foo` is then piped to `bar` which finally returns the replacement text.
 2. `{{ @cmd > foo < {{ param-variable }}, {{ @param-cmd }} }}` - Here we have an example that further illustrates _rpt_'s recursive nature. Filter `foo` takes two parameters, both of which have their values given by placeholders, `param-variable` and `@param-cmd` respectively.
 3. `{{ @cmd < 'some text', 42 > foo }}` - Here `@cmd` itself takes two parameters then pipes the resulting output to filter `foo`.
-4. `{{ "plain text" > foo }} - The text `plain text` is piped into filter `foo` which processes the text and returns the result.
 
 🗒️ You may use `:` in place of `<` to make the placeholder look more like _Liquid_.
 
@@ -64,6 +74,14 @@ There is one special placeholder for adding comments to a text file that will be
 
 ```text
 {{{ comment text here }}}
+```
+
+Comments can span lines like this:
+
+```text
+{{{ multi
+Line comment
+}}}
 ```
 
 Everything between the opening `{` and closing `}`, inclusive is removed from output. Note that any whitespace surrounding the comment is retained. This means that text like this:
