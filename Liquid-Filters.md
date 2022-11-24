@@ -1,5 +1,9 @@
 # Liquid Filters
 
+> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+
+⚒️  _**MORE TO COME: Check back later**_
+
 The filters listed on this page are based on, and have similar syntax and purpose to, [Liquid](https://shopify.github.io/liquid/) filters.
 
 > Not all liquid filters are implemented.
