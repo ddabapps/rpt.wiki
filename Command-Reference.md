@@ -6,15 +6,15 @@ All predefined `@` commands are listed here.
 
 > Command labelled ⛔ are not yet implemented.
 
-## @config ⛔
+~~## @config ⛔~~
 
-Returns an object containing the program's configuration options.
+~~Returns an object containing the program's configuration options.~~
 
-Use filters to extract the required information.
+~~Use filters to extract the required information.~~
 
-Parameters: none
+~~Parameters: none~~
 
-Return type: _Config_
+~~Return type: _Config_~~
 
 ## ~~@dquo ⛔~~
 
