@@ -16,20 +16,24 @@ Parameters: _none_
 
 Input type: _numberish_
 
-Output type: _number_
+Output type: _Number_ (_Int_ if input was, or was converted to, _Int_ or _Float_ if input was, or was converted to,  _Float_)
 
-Example (from the [Liquid docs](https://shopify.github.io/liquid/filters/abs/)):
+Example (based on the [Liquid docs](https://shopify.github.io/liquid/filters/abs/)):
 
 ```text
 {{ -17 | abs }}
+{{ -56.42 }}
 {{ 4 | abs }}
+{{ "42" | abs }}
 ```
 
 Outputs
 
 ```text
 17
+56.42
 4
+42
 ```
 
 ## append ⛔
@@ -54,6 +58,32 @@ Outputs
 /my/fancy/url.html
 ```
 
+## downcase ⛔
+
+Converts each character of text from the input into lower case.
+
+Any type other than text is first converted to text and then processed.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example (from the [Liquid docs](https://shopify.github.io/liquid/filters/downcase/)):
+
+```text
+{{ "Parker Moore" | downcase }}
+{{ "apple" | downcase }}
+```
+
+Outputs
+
+```text
+parker moore
+apple
+```
+
 ## sink ⛔
 
 Swallows all its input and returns an empty string. Aimed for use with some special filters that create side affects where no output is required.
@@ -61,3 +91,29 @@ Swallows all its input and returns an empty string. Aimed for use with some spec
 Input type: _anything_
 
 Output type: _null_
+
+## upcase ⛔
+
+Converts each character of text from the input into upper case.
+
+Any type other than text is first converted to text and then processed.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example (from the [Liquid docs](https://shopify.github.io/liquid/filters/upcase/)):
+
+```text
+{{ "Parker Moore" | upcase }}
+{{ "APPLE" | downcase }}
+```
+
+Outputs
+
+```text
+PARKER MOORE
+APPLE
+```
