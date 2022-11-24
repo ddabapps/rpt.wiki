@@ -30,11 +30,29 @@ All predefined `@` commands are listed here.
 
 Returns the value of its sole parameter.
 
-This command is used under the cover to process string literal sources in placeholders. It need not (but can) be called directly. A string literal source, say `"some text"` is actually an alias for `@echo < "some text"`.
+This command is used under the cover to process string literal and numeric sources in placeholders. It need not (but can) be called directly.
 
-Parameters: text to be processed, type _Text_
+Parameters: value to be processed, any type
 
-Return type _Text_
+Return type: same type as parameter
+
+For example the following placeholders:
+
+```text
+{{ 'example text' }}
+{{ 42 }}
+{{ 5.6 }}
+```
+
+are equivalent to
+
+```text
+{{ @echo < 'example text' }}
+{{ @echo 42 }}
+{{ @echo 5.6 }}
+```
+
+respectively.
 
 ## @include ⛔
 
