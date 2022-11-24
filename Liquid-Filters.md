@@ -1,0 +1,120 @@
+# Liquid Filters
+
+The filters listed on this page are based on, and have similar syntax and purpose to, [Liquid](https://shopify.github.io/liquid/) filters.
+
+> Not all liquid filters are implemented.
+
+The examples included with many of the filters are copied from the Liquid documentation.
+
+A link to the original Liquid documentation is included with each filter.
+
+----
+
+## [abs](https://shopify.github.io/liquid/filters/abs/) ⛔
+
+Returns the absolute value of a numberish value provided on its input. If the input is not numberish then an error is reported.
+
+Parameters: _none_
+
+Input type: _numberish_
+
+Output type: _Number_ (_Int_ if input was, or was converted to, _Int_ or _Float_ if input was, or was converted to,  _Float_)
+
+Example:
+
+```text
+{{ -17 | abs }}
+{{ -56.42 }}
+{{ 4 | abs }}
+{{ "42" | abs }}
+```
+
+Outputs
+
+```text
+17
+56.42
+4
+42
+```
+
+----
+
+## [append](https://shopify.github.io/liquid/filters/append/) ⛔
+
+Appends the text given as a parameter to the input and returns the result.
+
+Parameter: text to be appended, type _textish_.
+
+Input type: _textish_
+
+Output type: _text_
+
+Example:
+
+```text
+{{ "/my/fancy/url" | append: ".html" }}
+```
+
+Outputs
+
+```text
+/my/fancy/url.html
+```
+----
+
+## [downcase](https://shopify.github.io/liquid/filters/downcase/) ⛔
+
+Converts each character of text from the input into lower case.
+
+Any type other than text is first converted to text and then processed.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "Parker Moore" | downcase }}
+{{ "apple" | downcase }}
+```
+
+Outputs
+
+```text
+parker moore
+apple
+```
+
+----
+
+## [upcase](https://shopify.github.io/liquid/filters/upcase/) ⛔
+
+Converts each character of text from the input into upper case.
+
+Any type other than text is first converted to text and then processed.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "Parker Moore" | upcase }}
+{{ "APPLE" | downcase }}
+```
+
+Outputs
+
+```text
+PARKER MOORE
+APPLE
+```
+
+----
