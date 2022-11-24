@@ -26,7 +26,8 @@ in BNF:
     <token-body>            ::= (<letter> | <digit> | "_" | "-") [ <token-body> ]
     <literal-value>         ::= <quoted-string> | <integer> | <float>
     <integer>               ::= [ <number-sign> ] <digits>
-    <float>                 ::= <integer> "." <digits>
+    <float>                 ::= <integer> "." <digits> [ <exponent> ]
+    <exponent>              ::= ( "e" | "E" ) <integer>
     <number-sign>           ::= "+" | "-"
     <digits>                ::= <digit> [ <digits> ]
     <quoted-string>         ::= <single-quoted-string> | <double-quoted-string>
