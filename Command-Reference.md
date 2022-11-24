@@ -6,7 +6,7 @@ All predefined `@` commands are listed here.
 
 > Command labelled ⛔ are not yet implemented.
 
-~~## @config ⛔~~
+## ~~@config ⛔~~
 
 ~~Returns an object containing the program's configuration options.~~
 
