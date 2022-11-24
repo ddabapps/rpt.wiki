@@ -8,7 +8,7 @@ Filters take output piped to them from the left in a placeholder statement, proc
 
 Each filter takes data of one or more data types and output the data in (potentially) other data types.
 
-Internally, filters are implemented as commands that take one parameter, the input, and return the output. For this reason any `@` command that takes a sole parameter can also act as a filters.
+Internally, filters are implemented as commands that take one parameter, the input, and return the output. For this reason any `@` command that takes a sole parameter can also act as a filter.
 
 Data types ending in "ish" mean that either the data type or a value that can be converted to the type are accepted. For example "numberish" means either a number or something else that is then  converted to a number, say a text value or "1.5".
 
