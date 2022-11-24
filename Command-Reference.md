@@ -172,6 +172,8 @@ Returns the value of the variable whose name is passed as a parameter.
 
 This command is used under the cover to process variable names and need not (but can) be called directly. A variable name, say `myvar` is actually an alias for `@var < "myvar"`.
 
+If the named variable does not exist then `@var` returns _Null_.
+
 As an aside, this means that you can get the name of a variable from a placeholder by using:
 
 ```text
@@ -182,7 +184,7 @@ where `alias` is a variable whose value is the name of the variable we want! Of 
 
 Parameters: name of variable of type _Text_
 
-Return type: _Text_
+Return type: _Text_ or _Null_
 
 ## @version ⛔
 
