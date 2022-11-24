@@ -13,23 +13,25 @@ or
 in BNF:
 
     <placeholder>           ::= "{{" <source> [ <filter-chain> ] "}}" 
-    <source>                ::= <variable> | <command> | <string-literal>
-    <filter-chain>          ::= <filter-pipe> <filter-section> [ <filter-chain> ]
-    <filter-section>        ::= <filter> [ <args-pipe> <args> ]
+    <source>                ::= <variable> | <command> | <literal-value>
+    <filter-chain>          ::= <filter-pipe> <filter> [ <args-group> ]
+                                  [ <filter-chain> ]
+    <args-group>            ::= <args-pipe> <args>
     <args>                  ::= <arg> [ "," <args> ]
-    <arg>                   ::= <literal-arg> | <placeholder>
+    <arg>                   ::= <literal-value> | <placeholder>
     <variable>              ::= <token>
-    <command>               ::= "@" <token> [ <args-pipe> <args> ]
+    <command>               ::= "@" <token> [ <args-group> ]
     <filter>                ::= <token>
     <token>                 ::= <letter> [ <token-body> ]
     <token-body>            ::= (<letter> | <digit> | "_" | "-") [ <token-body> ]
-    <literal-arg>           ::= <string-literal> | <integer-literal>
-    <integer-literal>       ::= [ <number-sign> ] <digits>
+    <literal-value>         ::= <quoted-string> | <integer> | <float>
+    <integer>               ::= [ <number-sign> ] <digits>
+    <float>                 ::= <integer> "." <digits>
     <number-sign>           ::= "+" | "-"
     <digits>                ::= <digit> [ <digits> ]
-    <string-literal>        ::= <single-quoted-literal> | <double-quoted-literal>
-    <single-quoted-literal> ::= <single-quote> [ <escaped-text ] <single-quote>
-    <double-quoted-literal> ::= <double-quote> [ <escaped-text ] <double-quote>
+    <quoted-string>         ::= <single-quoted-string> | <double-quoted-string>
+    <single-quoted-string>  ::= <single-quote> [ <escaped-text> ] <single-quote>
+    <double-quoted-string>  ::= <double-quote> [ <escaped-text> ] <double-quote>
     <filter-pipe>           ::= ">" | "|"
     <args-pipe>             ::= "<" | ":"
     <escaped-text>          ::= (<non-escaping-char> | <escape-sequence>)
