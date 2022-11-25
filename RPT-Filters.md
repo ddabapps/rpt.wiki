@@ -6,6 +6,21 @@
 
 The filters listed on this page are unique to _rpt_, they are not copies of Liquid filters.
 
+## File Filters
+
+File filters all take a File object as input. They are
+
+| Filter              | Parameters | Input Type | Output Type | Notes |
+|---------------------|------------|------------|-------------|-------|
+| file-name ⛔        | none       | Date       | Text        | File name without path. |
+| file-path ⛔        | none       | Date       | Text        | Full path to file. This is the DateTime default text. |
+| file-dir ⛔         | none       | Date       | Directory   | Directory containing file. |
+| file-ext ⛔         | none       | Date       | Text        | File extension, if any. |
+| file-base-name ⛔   | none       | Date       | Text        | File name without path or extension. |
+| file-mod-date ⛔    | none       | Date       | DateTime    | Date & time file was last modified. |
+| file-create-date ⛔ | none       | Date       | DateTime    | Date & time file was created. |
+| file-access-date ⛔ | none       | Date       | DateTime    | Date & time file was last accessed. |
+
 ## Miscellaneous Filters
 
 ### set-var ⛔
