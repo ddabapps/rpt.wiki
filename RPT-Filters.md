@@ -8,18 +8,31 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 
 ## File Filters
 
-File filters all take a File object as input. They are
+File filters all take a File object as input. They are:
 
 | Filter              | Parameters | Input Type | Output Type | Notes |
 |---------------------|------------|------------|-------------|-------|
-| file-name ⛔        | none       | Date       | Text        | File name without path. |
-| file-path ⛔        | none       | Date       | Text        | Full path to file. This is the DateTime default text. |
-| file-dir ⛔         | none       | Date       | Directory   | Directory containing file. |
-| file-ext ⛔         | none       | Date       | Text        | File extension, if any. |
-| file-base-name ⛔   | none       | Date       | Text        | File name without path or extension. |
-| file-mod-date ⛔    | none       | Date       | DateTime    | Date & time file was last modified. |
-| file-create-date ⛔ | none       | Date       | DateTime    | Date & time file was created. |
-| file-access-date ⛔ | none       | Date       | DateTime    | Date & time file was last accessed. |
+| file-name ⛔        | none       | File       | Text        | File name without path. |
+| file-path ⛔        | none       | File       | Text        | Full path to file. This is the _File_ default text. |
+| file-dir ⛔         | none       | File       | Directory   | Directory containing file. |
+| file-ext ⛔         | none       | File       | Text        | File extension, if any. |
+| file-base-name ⛔   | none       | File       | Text        | File name without path or extension. |
+| file-mod-date ⛔    | none       | File       | DateTime    | Date & time file was last modified. |
+| file-create-date ⛔ | none       | File       | DateTime    | Date & time file was created. |
+| file-access-date ⛔ | none       | File       | DateTime    | Date & time file was last accessed. |
+
+## Directory filters
+
+Directory filters all take a Directory object as input. They are:
+
+| Filter              | Parameters | Input Type | Output Type | Notes |
+|---------------------|------------|------------|-------------|-------|
+| dir-name ⛔         | none       | Directory  | Text        | Name of directory without path. |
+| dir-path ⛔         | none       | Directory  | Text        | Full path to directory. This is the _Directory_ default text. |
+| dir-parent ⛔       | none       | Directory  | Directory   | Directory's parent directory. _Null_ if directory has no parent. |
+| dir-mod-date ⛔     | none       | Directory  | Date        | Date & time directory was last modified. |
+| dir-create-date ⛔  | none       | Directory  | Date        | Date & time directory was created. |
+| dir-access-date ⛔  | none       | Directory  | Date        | Date & time directory was last accessed. |
 
 ## Miscellaneous Filters
 
