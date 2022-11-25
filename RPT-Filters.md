@@ -14,11 +14,9 @@ Sets the value of the variable named in the parameter to the value of the filter
 
 If the variable does not exist it is created, otherwise any existing value is overwritten.
 
-The variable name must have _Text_ type, for example a quoted string. If an actual, unquoted, variable name is specified then the _value_, not the name, of that variable will be used as the variable name. Be careful!
+The variable name must have a valid name. It must have _Text_ type, for example a quoted string. If an actual, unquoted, variable name is specified then the _value_, not the name, of that variable will be used as the variable name. Be careful!
 
 To prevent the variable's value from being returned from the placeholder pipe the value to a `sink` filter.
-
-The variable name must be a valid token otherwise an error will be generated.
 
 Parameter: Name of variable, type _Text_
 
