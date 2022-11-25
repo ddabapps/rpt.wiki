@@ -14,6 +14,7 @@ The supported types are given in the following table. Each type has a default st
 | _DateTime_  | Representation of a date and time | The ISO standard date string |
 | _File_      | Represents a file in the file system | Full path to the file |
 | _Directory_ | Represents a directory in the file system | Full path to the directory |
+| _URL_       | Represents a URL | Complete URL |
 | _OS_        | Object describing the underlying operating system | OS version |
 | ~~_Config_~~    | ~~Object giving access to program configuration~~ | ~~Empty string (there's no one sensible default)~~ |
 | _Any_       | Wraps any of the other data types. | The default string of the wrapped data type. |
