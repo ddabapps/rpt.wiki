@@ -11,6 +11,7 @@ The supported types are given in the following table. Each type has a default st
 | _Text_      | Plain text strings | The text itself |
 | _Int_       | 32 bit integer value | Integer as a base 10 string |
 | _Float_     | Floating point number | Floating point value rendered to full precision. Very large or small values may use scientific notation. |
+| _Boolean_   | Boolean value: values are specified using commands `@true` and `@false` | "1" for true and "0" for false |
 | _DateTime_  | Representation of a date and time | The ISO standard date string |
 | _File_      | Represents a file in the file system | Full path to the file |
 | _Directory_ | Represents a directory in the file system | Full path to the directory |
