@@ -67,6 +67,18 @@ Outputs
 ```
 ----
 
+## [date](https://shopify.github.io/liquid/filters/date/) ⛔
+
+Formats a _DateTime_ as a _Text_ value according to the format string passed as a parameter. The format string has the same syntax as [strftime](https://man7.org/linux/man-pages/man3/strftime.3.html).
+
+Parameter: date formatting string, type _Text_.
+
+Input type: _DateTime_
+
+Output type: _Text_
+
+----
+
 ## [downcase](https://shopify.github.io/liquid/filters/downcase/) ⛔
 
 Converts each character of text from the input into lower case.
