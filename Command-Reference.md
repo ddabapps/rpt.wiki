@@ -52,6 +52,14 @@ are equivalent to
 
 respectively.
 
+## @env ⛔
+
+Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't exist the an empty string is returned.
+
+Parameter: Name of the environment variable, type _Text_.
+
+Return type: _Text_
+
 ## @false ⛔
 
 Returns a _Boolean_ false value.
