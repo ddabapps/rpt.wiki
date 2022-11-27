@@ -50,9 +50,14 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | pad-left ⛔         | (x) Int, (y) Text | Text    | Text        | Pads the input text on the left to a maximum width of (x) characters. The text is padded with text (y), which should normally be a single character. |
 | pad-right ⛔        | (x) Int, (y) Text | Text    | Text        | Pads the input text on the right to a maximum width of (x) characters. The text is padded with text (y), which should normally be a single character. |
 | fmt-float ⛔        | (x) Text | Float | Text | Formats the input float per format string (x). The format string is the same as that used by the [Delphi Pascal Format function](https://docwiki.embarcadero.com/Libraries/Alexandria/en/System.SysUtils.Format), except that only the `e`, `f`, `g`, `m` & `n` value types may be used. |
-| fmt-date ⛔         | (x) Text       | DateTime   | Text         | Formats date and date according to format string (x). The format string is the same as that used by the [Delphi Pascal DateTimeToString function](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.DateTimeToString). |
+| fmt-date ⛔         | (x) Text       | DateTime   | Text         | Formats date on input according to format string (x). The format string is the same as that used by the [Delphi Pascal DateTimeToString function](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.DateTimeToString). |
+| int-to-hex ⛔       | (x) Int        | Int        | Text         | Converts input Int to hexadecimal format, with the minimum number of digits specified by (x). Values that are shorter than (x) are left padded with zeros. |
 
+## Conversion Filters
 
+| Filter              | Parameters | Input Type | Output Type | Notes |
+|---------------------|------------|------------|-------------|-------|
+| parse-int ⛔        | none       | Textish    | Int or Null | Parses the input _Text_ as an integer. If the conversion fails then _Null) is returned. |
 
 ## File Filters
 
