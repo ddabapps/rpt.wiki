@@ -6,6 +6,14 @@ All predefined `@` commands are listed here.
 
 > Command labelled ⛔ are not yet implemented.
 
+## bool ⛔
+
+Converts the parameter into a Boolean value, depending on the parameter's truthiness. Truthy and falsy values for different types are described on the [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) page.
+
+Parameter: the value to that is to be converted, _Any_ type.
+
+Return type: _Boolean_
+
 ## ~~@config ⛔~~
 
 ~~Returns an object containing the program's configuration options.~~
@@ -53,6 +61,16 @@ are equivalent to
 ```
 
 respectively.
+
+## @false ⛔
+
+Returns a _Boolean_ false value.
+
+This command is useful in arguments whenever a _Boolean_ false value is required.
+
+Parameters: none
+
+Return type: _Boolean_
 
 ## @include ⛔
 
@@ -165,6 +183,16 @@ Return type: _Directory_
 ~~Parameters: none~~
 
 ~~Return type: _Text_~~
+
+## @true ⛔
+
+Returns a _Boolean_ true value.
+
+This command is useful in arguments whenever a _Boolean_ true value is required.
+
+Parameters: none
+
+Return type: _Boolean_
 
 ## @var ⛔
 
