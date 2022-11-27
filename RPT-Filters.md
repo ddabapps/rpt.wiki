@@ -6,6 +6,15 @@
 
 The filters listed on this page are unique to _rpt_, they are not copies of Liquid filters.
 
+## Mathematical Filters
+
+| Filter              | Parameters | Input Type | Output Type | Notes |
+|---------------------|------------|------------|-------------|-------|
+| div ⛔              | Int        | Int        | Int         | Returns the input divided by the parameter using integer division. Parameter must not be zero. |
+| divide ⛔           | Int or Float | Int or Float | Float   | Returns the input divided by the parameter floating point division. The parameter must not be zero. |
+
+> **NOTE:** `div` and `divide` are both subtlety different to the Liquid `divided_by` filter.
+
 ## Date Filters
 
 | Filter              | Parameters | Input Type | Output Type | Notes |
@@ -27,12 +36,23 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | iso-datetime ⛔     | Boolean    | DateTime   | Text        | Date and time value in [ISO 8601](https://en.m.wikipedia.org/wiki/ISO_8601) format. If the parameter is true then date is in UTC format, else date is in local time for the current locale. The UTC form of this function is the _DateTime_ default string. |
 | am-pm ⛔            | none       | DateTime   | Text         | AM or PM indicator in current locale. |
 | time-am-pm ⛔       | none       | DateTime   | Text         | Time rendered using 12 hr clock with AM or PM indicator in current locale. |
-| fmt-date ⛔         | Text       | DateTime   | Text         | Formats date and date according to format string specified in parameter. The format string is the same as that used by the [Delphi Pascal DateTimeToString function](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.DateTimeToString). |
 | utc-to-local ⛔     | none       | DateTime   | DateTime     | Converts a _DateTime_ in UTC to a local _DateTime_ in the current locale. |
 | local-to-utc ⛔     | none       | DateTime   | DateTime     | Converts a local _DateTime_ in the current locale to a _DateTime_ in UTC. |
 | era ⛔              | none       | DateTime   | Int          | Era number. |
 | era-name ⛔         | none       | DateTime   | Text         | Full name of era. |
 | era-abbrev ⛔       | none       | DateTime   | Text         | Abbreviated name of era. |
+
+
+## Formatting filters
+
+| Filter              | Parameters | Input Type | Output Type | Notes |
+|---------------------|------------|------------|-------------|-------|
+| pad-left ⛔         | (x) Int, (y) Text | Text    | Text        | Pads the input text on the left to a maximum width of (x) characters. The text is padded with text (y), which should normally be a single character. |
+| pad-right ⛔        | (x) Int, (y) Text | Text    | Text        | Pads the input text on the right to a maximum width of (x) characters. The text is padded with text (y), which should normally be a single character. |
+| fmt-float ⛔        | (x) Text | Float | Text | Formats the input float per format string (x). The format string is the same as that used by the [Delphi Pascal Format function](https://docwiki.embarcadero.com/Libraries/Alexandria/en/System.SysUtils.Format), except that only the `e`, `f`, `g`, `m` & `n` value types may be used. |
+| fmt-date ⛔         | (x) Text       | DateTime   | Text         | Formats date and date according to format string (x). The format string is the same as that used by the [Delphi Pascal DateTimeToString function](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.DateTimeToString). |
+
+
 
 ## File Filters
 
