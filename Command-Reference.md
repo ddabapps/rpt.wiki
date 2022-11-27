@@ -24,16 +24,6 @@ Return type: _Boolean_
 
 ~~Return type: _Config_~~
 
-## ~~@dquo ⛔~~
-
-~~Returns a double quote character.~~
-
-~~Used for inserting double quote characters into double quoted literal text.~~
-
-~~Parameters: none~~
-
-~~Return type: _Text_~~
-
 ## @echo ⛔
 
 Returns the value of its sole parameter.
@@ -173,16 +163,6 @@ Use filters to extract detailed directory information.
 Parameters: none
 
 Return type: _Directory_
-
-## ~~@squo ⛔~~
-
-~~Returns a single quote character.~~
-
-~~Used for inserting sjngle quote characters into single quoted literal text.~~
-
-~~Parameters: none~~
-
-~~Return type: _Text_~~
 
 ## @true ⛔
 
