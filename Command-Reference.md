@@ -92,11 +92,11 @@ Returns an object providing details about the input text file currently being pr
 
 Use filters to extract detailed file information.
 
-> If input is being read from standard input rather than a file then a special object with default string `<stdin>` will be returned.
+If input is being read from standard input rather than a file then _Null_ will be returned.
 
 Parameters: none
 
-Return type: _File_
+Return type: _File_ or _Null_
 
 ## @install-dir ⛔
 
@@ -136,11 +136,11 @@ Returns an object providing details about the output file currently being proces
 
 Use filters to extract detailed file information.
 
-> If input is being written to standard output rather than a file then a special object with default string `<stdout>` will be returned.
+If input is being written to standard output rather than a file then _Null_ will be returned.
 
 Parameters: none
 
-Return type: _File_
+Return type: _File_ or _Null_
 
 ## ~~@pc ⛔~~
 
