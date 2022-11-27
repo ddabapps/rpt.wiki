@@ -6,6 +6,34 @@
 
 The filters listed on this page are unique to _rpt_, they are not copies of Liquid filters.
 
+## Date Filters
+
+| Filter              | Parameters | Input Type | Output Type | Notes |
+|---------------------|------------|------------|-------------|-------|
+| year ⛔             | none       | DateTime   | Int         | Year number. |
+| month ⛔            | none       | DateTime   | Int         | Month number within year (1..12). |
+| day ⛔              | none       | DateTime   | Int         | Day of month (1..31). |
+| hour ⛔             | none       | DateTime   | Int         | Hour of day (1..24). |
+| minute ⛔           | none       | DateTime   | Int         | Minute of hour (0..59). |
+| second ⛔           | none       | DateTime   | Int         | Second of minute (0..59). |
+| millis ⛔           | none       | DateTime   | Int         | Millisecond of minute (0..999). |
+| day-of-week ⛔      | none       | DateTime   | Int         | Day of week (1..7) per [ISO 8601](https://en.m.wikipedia.org/wiki/ISO_8601). |
+| day-of-year ⛔      | none       | DateTime   | Int         | Day of year per [ISO 8601](https://en.m.wikipedia.org/wiki/ISO_8601). |
+| week-of-year ⛔     | none       | DateTime   | Int         | Week of year per [ISO 8601](https://en.m.wikipedia.org/wiki/ISO_8601). |
+| month-name ⛔       | none       | DateTime   | Text        | Full name of month in current locale. |
+| month-abbrev ⛔     | none       | DateTime   | Text        | Abbreviated name of month in current locale. |
+| day-name ⛔         | none       | DateTime   | Text        | Full name of day of week in current locale. |
+| day-abbrev ⛔       | none       | DateTime   | Text        | Abbreviated name of day of week in current locale. |
+| iso-datetime ⛔     | Boolean    | DateTime   | Text        | Date and time value in [ISO 8601](https://en.m.wikipedia.org/wiki/ISO_8601) format. If the parameter is true then date is in UTC format, else date is in local time for the current locale. The UTC form of this function is the _DateTime_ default string. |
+| am-pm ⛔            | none       | DateTime   | Text         | AM or PM indicator in current locale. |
+| time-am-pm ⛔       | none       | DateTime   | Text         | Time rendered using 12 hr clock with AM or PM indicator in current locale. |
+| fmt-date ⛔         | Text       | DateTime   | Text         | Formats date and date according to format string specified in parameter. The format string is the same as that used by the [Delphi Pascal DateTimeToString function](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.DateTimeToString). |
+| utc-to-local ⛔     | none       | DateTime   | DateTime     | Converts a _DateTime_ in UTC to a local _DateTime_ in the current locale. |
+| local-to-utc ⛔     | none       | DateTime   | DateTime     | Converts a local _DateTime_ in the current locale to a _DateTime_ in UTC. |
+| era ⛔              | none       | DateTime   | Int          | Era number. |
+| era-name ⛔         | none       | DateTime   | Text         | Full name of era. |
+| era-abbrev ⛔       | none       | DateTime   | Text         | Abbreviated name of era. |
+
 ## File Filters
 
 File filters all take a File object as input. They are:
