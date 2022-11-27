@@ -67,6 +67,34 @@ Outputs
 ```
 ----
 
+## [ceil](https://shopify.github.io/liquid/filters/ceil/) ⛔
+
+Rounds an input _Float_ up to the nearest whole number.
+
+Parameter: none.
+
+Input type: _Floatish_
+
+Output type: _Int_
+
+Example:
+
+```text
+{{ 1.2 | ceil }}
+{{ 2.0 | ceil }}
+{{ 183.357 | ceil }}
+```
+
+Outputs:
+
+```text
+2
+2
+184
+```
+
+---
+
 ## [date](https://shopify.github.io/liquid/filters/date/) ⛔
 
 Formats a _DateTime_ as a _Text_ value according to the format string passed as a parameter. The format string has the same syntax as [strftime](https://man7.org/linux/man-pages/man3/strftime.3.html).
@@ -103,6 +131,62 @@ Outputs
 ```text
 parker moore
 apple
+```
+
+----
+
+## [floor](https://shopify.github.io/liquid/filters/floor/) ⛔
+
+Rounds an input _Float_ down to the nearest whole number.
+
+Parameter: none.
+
+Input type: _Floatish_
+
+Output type: _Int_
+
+Example:
+
+```text
+{{ 1.2 | floor }}
+{{ 2.0 | floor }}
+{{ 183.357 | floor }}
+```
+
+Outputs:
+
+```text
+1
+2
+183
+```
+
+----
+
+## [round](https://shopify.github.io/liquid/filters/round/) ⛔
+
+Rounds an input _Float_ off to the nearest whole number or, if an argument is provided, to the specified number of decimal places.
+
+Parameter: number of decimal places to round to (optional: default is 0), Type _Int_.
+
+Input type: _Floatish_
+
+Output type: _Int_
+
+Example:
+
+```text
+{{ 1.2 | round }}
+{{ 2.7 | round }}
+{{ 183.357 | round: 2 }}
+```
+
+Output:
+
+```text
+1
+3
+183.36
 ```
 
 ----
