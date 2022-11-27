@@ -6,7 +6,7 @@ All predefined `@` commands are listed here.
 
 > Command labelled ⛔ are not yet implemented.
 
-## bool ⛔
+## @bool ⛔
 
 Converts the parameter into a Boolean value, depending on the parameter's truthiness. Truthy and falsy values for different types are described on the [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) page.
 
