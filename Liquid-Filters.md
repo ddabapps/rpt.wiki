@@ -177,6 +177,29 @@ Outputs:
 
 ----
 
+## [prepend](https://shopify.github.io/liquid/filters/prepend/) ⛔
+
+Preends the text given as a parameter to the input and returns the result.
+
+Parameter: text to be prepended, type _textish_.
+
+Input type: _textish_
+
+Output type: _text_
+
+Example:
+
+```text
+{{ "apples, oranges, and bananas" | prepend: "Some fruit: " }}
+```
+
+Outputs
+
+```text
+Some fruit: apples, oranges, and bananas
+```
+----
+
 ## [round](https://shopify.github.io/liquid/filters/round/) ⛔
 
 Rounds an input _Float_ off to the nearest whole number or, if an argument is provided, to the specified number of decimal places.
