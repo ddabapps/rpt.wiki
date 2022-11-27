@@ -105,6 +105,20 @@ Input type: _DateTime_
 
 Output type: _Text_
 
+Example (assuming `@now` is returning `2015-07-17`):
+
+```text
+{{ @now | date: "%a, %b %d, %y" }}
+{{ @now | date: "%Y" }}
+```
+
+Outputs:
+
+```text
+Fri, Jul 17, 15
+2015
+```
+
 ----
 
 ## [downcase](https://shopify.github.io/liquid/filters/downcase/) ⛔
