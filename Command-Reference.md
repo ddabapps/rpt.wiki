@@ -142,26 +142,6 @@ Parameters: none
 
 Return type: _File_ or _Null_
 
-## ~~@pc ⛔~~
-
-~~Returns the text of the delimiter used to close a placeholder. By default this is `}}`.~~
-
-~~This command is provided to enable text that matches a closing delimiter to be rendered in output without being interpreted as the end of a placeholder in the input.~~
-
-~~Parameters: none~~
-
-~~Return type: _Text_~~
-
-## ~~@po ⛔~~
-
-~~Returns the text of the delimiter used to open a placeholder. By default this is `{{`.~~
-
-~~This command is provided to enable text that matches an opening delimiter to be rendered in output without being interpreted as the start of a placeholder in the input.~~
-
-~~Parameters: none~~
-
-~~Return type: _Text_~~
-
 ## @project-dir ⛔
 
 Returns an object describing the project directory. Defaults to the directory from where any variables definition file was loaded, but can be overridden on the command line.
