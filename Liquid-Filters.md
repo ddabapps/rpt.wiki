@@ -14,9 +14,9 @@ A link to the original Liquid documentation is included with each filter.
 
 ----
 
-## [abs](https://shopify.github.io/liquid/filters/abs/) ⛔
+## [abs](https://shopify.github.io/liquid/filters/abs/)
 
-Returns the absolute value of a numberish value provided on its input. If the input is not numberish then an error is reported.
+⛔ Returns the absolute value of a numberish value provided on its input. If the input is not numberish then an error is reported.
 
 Parameters: _none_
 
@@ -44,9 +44,9 @@ Outputs
 
 ----
 
-## [append](https://shopify.github.io/liquid/filters/append/) ⛔
+## [append](https://shopify.github.io/liquid/filters/append/)
 
-Appends the text given as a parameter to the input and returns the result.
+⛔ Appends the text given as a parameter to the input and returns the result.
 
 Parameter: text to be appended, type _textish_.
 
@@ -67,9 +67,9 @@ Outputs
 ```
 ----
 
-## [ceil](https://shopify.github.io/liquid/filters/ceil/) ⛔
+## [ceil](https://shopify.github.io/liquid/filters/ceil/)
 
-Rounds an input _Float_ up to the nearest whole number.
+⛔ Rounds an input _Float_ up to the nearest whole number.
 
 Parameter: none.
 
@@ -95,9 +95,9 @@ Outputs:
 
 ---
 
-## [date](https://shopify.github.io/liquid/filters/date/) ⛔
+## [date](https://shopify.github.io/liquid/filters/date/)
 
-Formats a _DateTime_ as a _Text_ value according to the format string passed as a parameter. The format string has the same syntax as [strftime](https://man7.org/linux/man-pages/man3/strftime.3.html).
+⛔ Formats a _DateTime_ as a _Text_ value according to the format string passed as a parameter. The format string has the same syntax as [strftime](https://man7.org/linux/man-pages/man3/strftime.3.html).
 
 Parameter: date formatting string, type _Text_.
 
@@ -121,9 +121,9 @@ Fri, Jul 17, 15
 
 ----
 
-## [downcase](https://shopify.github.io/liquid/filters/downcase/) ⛔
+## [downcase](https://shopify.github.io/liquid/filters/downcase/)
 
-Converts each character of text from the input into lower case.
+⛔ Converts each character of text from the input into lower case.
 
 Any type other than text is first converted to text and then processed.
 
@@ -149,9 +149,9 @@ apple
 
 ----
 
-## [floor](https://shopify.github.io/liquid/filters/floor/) ⛔
+## [floor](https://shopify.github.io/liquid/filters/floor/)
 
-Rounds an input _Float_ down to the nearest whole number.
+⛔ Rounds an input _Float_ down to the nearest whole number.
 
 Parameter: none.
 
@@ -177,9 +177,9 @@ Outputs:
 
 ----
 
-## [prepend](https://shopify.github.io/liquid/filters/prepend/) ⛔
+## [prepend](https://shopify.github.io/liquid/filters/prepend/)
 
-Preends the text given as a parameter to the input and returns the result.
+⛔ Prepends the text given as a parameter to the input and returns the result.
 
 Parameter: text to be prepended, type _textish_.
 
@@ -200,9 +200,9 @@ Some fruit: apples, oranges, and bananas
 ```
 ----
 
-## [round](https://shopify.github.io/liquid/filters/round/) ⛔
+## [round](https://shopify.github.io/liquid/filters/round/)
 
-Rounds an input _Float_ off to the nearest whole number or, if an argument is provided, to the specified number of decimal places.
+⛔ Rounds an input _Float_ off to the nearest whole number or, if an argument is provided, to the specified number of decimal places.
 
 Parameter: number of decimal places to round to (optional: default is 0), Type _Int_.
 
@@ -228,9 +228,9 @@ Output:
 
 ----
 
-## [upcase](https://shopify.github.io/liquid/filters/upcase/) ⛔
+## [upcase](https://shopify.github.io/liquid/filters/upcase/)
 
-Converts each character of text from the input into upper case.
+⛔ Converts each character of text from the input into upper case.
 
 Any type other than text is first converted to text and then processed.
 
