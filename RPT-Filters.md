@@ -106,9 +106,9 @@ Directory filters all take a Directory object as input. They are:
 
 ## Miscellaneous Filters
 
-### set-var ⛔
+### set-var
 
-Sets the value of the variable named in the parameter to the value of the filter's input & returns the same value.
+⛔ Sets the value of the variable named in the parameter to the value of the filter's input & returns the same value.
 
 If the variable does not exist it is created, otherwise any existing value is overwritten.
 
@@ -136,9 +136,9 @@ Sets variable `foo` to have value "Lorem ipsum dolor" and returns _Null_ from th
 
 Assuming variable `foo` has value "bar" then the above placeholder sets the variable `bar` (not `foo`) to "Duis volutpat sapien". This time the placeholder also returns "Duis volutpat sapien".
 
-### sink ⛔
+### sink
 
-Swallows all its input and returns an empty string. Aimed for use with some special filters that create side affects where no output is required.
+⛔ Swallows all its input and returns an empty string. Aimed for use with some special filters that create side affects where no output is required.
 
 Input type: _anything_
 
