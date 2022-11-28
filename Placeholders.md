@@ -4,7 +4,7 @@
 
 Placeholders are written using a mini language called _Treacle_.
 
-> _Treacle_ is heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Liquid_ does much more than simple placeholder replacement though, so think of _Treacle_ as a thicker version of _Liquid_. 😃
+> _Treacle_ is heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Liquid_ does much more than simple placeholder replacement though, so think of _Treacle_ as a version of _Liquid_ that's a bit _thick_. That's "thick" as it is used in British slang to mean [stupid](https://dictionary.cambridge.org/dictionary/english/thick).
 
 Placeholders are, delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder. Placeholders may span more than one line wherever white space is permitted.
 
@@ -35,6 +35,10 @@ Some commands are used on their own, while others take parameters (see below).
 ### Literal text
 
 Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it must be preceded by a backslash `\` character (`\'` or `\"`). Similarly to enter a backslash it must be doubled (`\\`).
+
+String literals can not be split across lines. It is a syntax error not to close a string literal before the end of a line. To enclose a line feed or carriage return within a string literal use the C style `\n` for a line feed (ASCII 10) and `\r` for a carriage return (ASCII 13).
+
+To embed a tab in a string literal use `\t`.
 
 When the source is literal text then it's value is the text itself. What's the point of that? Not much as it stands, but it can be used with filters (see below).
 
