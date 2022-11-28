@@ -16,6 +16,7 @@ The supported types are given in the following table. Each type has a default st
 | _File_      | Represents a file in the file system | Full path to the file | Always truthy |
 | _Directory_ | Represents a directory in the file system | Full path to the directory | Always truthy |
 | _URL_       | Represents a URL | Complete URL | Always truthy |
+| _Array_     | Array of values of a single type | Concatenation, comma separated, of the default text values of the array elements, surrounded by square brackets | Truthy if at least one element is truthy. |
 | _OS_        | Object describing the underlying operating system | OS version | Always truthy |
 | ~~_Config_~~    | ~~Object giving access to program configuration~~ | ~~Empty string (there's no one sensible default)~~ | ~~Always truthy~~ |
 | _Any_       | Wraps any of the other data types. | The default string of the wrapped data type. | Truthy if the wrapped data type is truthy |
