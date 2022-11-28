@@ -6,7 +6,7 @@
 
 The filters listed on this page are based on, and have similar syntax and purpose to, [Liquid](https://shopify.github.io/liquid/) filters.
 
-> Not all liquid filters are implemented.
+> Not all liquid filters will necessarily be implemented. Those filters listed here that are not yet implemented are marked with a ⛔ symbol.
 
 The examples included with many of the filters are copied from the Liquid documentation.
 
