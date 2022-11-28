@@ -6,17 +6,17 @@ All predefined `@` commands are listed here.
 
 > Command labelled ⛔ are not yet implemented.
 
-## @bool ⛔
+## @bool
 
-Converts the parameter into a Boolean value, depending on the parameter's truthiness. Truthy and falsy values for different types are described on the [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) page.
+⛔ Converts the parameter into a Boolean value, depending on the parameter's truthiness. Truthy and falsy values for different types are described on the [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) page.
 
 Parameter: the value to that is to be converted, _Any_ type.
 
 Return type: _Boolean_
 
-## ~~@config ⛔~~
+## ~~@config~~
 
-~~Returns an object containing the program's configuration options.~~
+~~⛔ Returns an object containing the program's configuration options.~~
 
 ~~Use filters to extract the required information.~~
 
@@ -24,9 +24,9 @@ Return type: _Boolean_
 
 ~~Return type: _Config_~~
 
-## @echo ⛔
+## @echo
 
-Returns the value of its sole parameter.
+⛔ Returns the value of its sole parameter.
 
 This command is used under the cover to process string literal and numeric sources in placeholders. It need not (but can) be called directly.
 
@@ -52,17 +52,17 @@ are equivalent to
 
 respectively.
 
-## @env ⛔
+## @env
 
-Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't exist the an empty string is returned.
+⛔ Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't exist the an empty string is returned.
 
 Parameter: Name of the environment variable, type _Text_.
 
 Return type: _Text_
 
-## @false ⛔
+## @false
 
-Returns a _Boolean_ false value.
+⛔ Returns a _Boolean_ false value.
 
 This command is useful in arguments whenever a _Boolean_ false value is required.
 
@@ -70,25 +70,25 @@ Parameters: none
 
 Return type: _Boolean_
 
-## @include ⛔
+## @include
 
-Returns the content of the file whose name is passed as a parameter. The included file may contain placeholders.
-
-Parameters: file name, type _Text_.
-
-Return type: _Text_
-
-## @include-relative ⛔ 
-
-Returns the content of the file whose name, relative to the project directory (see `@program-dir`), is passed as a parameter. The included file may contain placeholders.
+⛔ Returns the content of the file whose name is passed as a parameter. The included file may contain placeholders.
 
 Parameters: file name, type _Text_.
 
 Return type: _Text_
 
-## @in-file ⛔
+## @include-relative
 
-Returns an object providing details about the input text file currently being processed.
+⛔ Returns the content of the file whose name, relative to the project directory (see `@program-dir`), is passed as a parameter. The included file may contain placeholders.
+
+Parameters: file name, type _Text_.
+
+Return type: _Text_
+
+## @in-file
+
+⛔ Returns an object providing details about the input text file currently being processed.
 
 Use filters to extract detailed file information.
 
@@ -98,9 +98,9 @@ Parameters: none
 
 Return type: _File_ or _Null_
 
-## @install-dir ⛔
+## @install-dir
 
-Returns an object describing the directory where _rpt_ is installed.
+⛔ Returns an object describing the directory where _rpt_ is installed.
 
 Use filters to extract detailed file information.
 
@@ -108,9 +108,9 @@ Parameters: none
 
 Return type: _Directory_
 
-## @now ⛔
+## @now
 
-Returns the date and time that _rpt_ was executed.
+⛔ Returns the date and time that _rpt_ was executed.
 
 Use filters to format the date as required.
 
@@ -118,9 +118,9 @@ Parameters: none
 
 Return type: _DateTime_
 
-## @os ⛔
+## @os
 
-Returns an object giving information about the operating system on which the program is being run.
+⛔ Returns an object giving information about the operating system on which the program is being run.
 
 Use filters to extract various pieces of information, such as folder names, version data, etc.
 
@@ -130,9 +130,9 @@ Parameters: none
 
 Return type: _OS_
 
-## @out-file ⛔
+## @out-file
 
-Returns an object providing details about the output file currently being processed.
+⛔ Returns an object providing details about the output file currently being processed.
 
 Use filters to extract detailed file information.
 
@@ -142,9 +142,9 @@ Parameters: none
 
 Return type: _File_ or _Null_
 
-## @project-dir ⛔
+## @project-dir
 
-Returns an object describing the project directory. Defaults to the directory from where any variables definition file was loaded, but can be overridden on the command line.
+⛔ Returns an object describing the project directory. Defaults to the directory from where any variables definition file was loaded, but can be overridden on the command line.
 
 Use filters to extract detailed directory information.
 
@@ -152,9 +152,9 @@ Parameters: none
 
 Return type: _Directory_
 
-## @true ⛔
+## @true
 
-Returns a _Boolean_ true value.
+⛔ Returns a _Boolean_ true value.
 
 This command is useful in arguments whenever a _Boolean_ true value is required.
 
@@ -162,9 +162,9 @@ Parameters: none
 
 Return type: _Boolean_
 
-## @var ⛔
+## @var
 
-Returns the value of the variable whose name is passed as a parameter.
+⛔ Returns the value of the variable whose name is passed as a parameter.
 
 This command is used under the cover to process variable names and need not (but can) be called directly. A variable name, say `myvar` is actually an alias for `@var < "myvar"`.
 
@@ -182,17 +182,17 @@ Parameters: name of variable of type _Text_
 
 Return type: _Text_ or _Null_
 
-## @version ⛔
+## @version
 
-Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
+⛔ Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
 
 Parameters: none
 
 Return type: _Text_
 
-## @work-dir ⛔
+## @work-dir
 
-Returns an object describing the program's working directory.
+⛔ Returns an object describing the program's working directory.
 
 Use filters to extract detailed directory information.
 
