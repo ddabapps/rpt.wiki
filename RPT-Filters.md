@@ -6,6 +6,8 @@
 
 The filters listed on this page are unique to _rpt_, they are not copies of Liquid filters.
 
+> Filters that are not yet implemented are marked with a ⛔ symbol.
+
 ## Mathematical Filters
 
 | Filter              | Parameters | Input Type | Output Type | Notes |
