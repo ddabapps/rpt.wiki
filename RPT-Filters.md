@@ -55,11 +55,26 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | fmt-date ⛔         | (x) Text       | DateTime   | Text         | Formats date on input according to format string (x). The format string is the same as that used by the [Delphi Pascal DateTimeToString function](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.DateTimeToString). |
 | int-to-hex ⛔       | (x) Int        | Int        | Text         | Converts input Int to hexadecimal format, with the minimum number of digits specified by (x). Values that are shorter than (x) are left padded with zeros. |
 
-## Conversion Filters
+## Type Conversion Filters
 
 | Filter              | Parameters | Input Type | Output Type | Notes |
 |---------------------|------------|------------|-------------|-------|
-| parse-int ⛔        | none       | Textish    | Int or Null | Parses the input _Text_ as an integer. If the conversion fails then _Null) is returned. |
+| parse-int ⛔        | none       | Textish    | Int or Null | Parses the input _Text_ as an integer. If the conversion fails then _Null_ is returned. |
+| parse-float ⛔      | none       | Text or Int | Float or Null | Parses the input as a floating point value. _Text_ input is converted a float if possible, otherwise _Null_ is returned. _Int_ values always converted. |
+| parse_data ⛔       | none       | Textish    | DateTime or Null | Parses the input _Text_ as a _DateTime_ value. If the conversion fails then _Null_ is returned. |
+| hex-to-int ⛔       | none       | Text       | Int or Null | Converts the input hexadecimal _Text_ into an integer. If the conversion fails then _Null_ is returned. |
+| to-string ⛔        | none       | Any        | Text | Converts any type to _Text_ in the default format for the type. |
+| to-file ⛔          | none       | Text       | File or Null | Converts the input _Text_ value to a _File_ object, providing the input is a valid file path. _Null_ is returned otherwise. |
+| to-dir ⛔           | none       | Text       | Directory or Null | Converts the input _Text_ value to a _Directory_ object, providing the input is a valid directory path. _Null_ is returned otherwise. |
+
+## Unit Conversion Filters
+
+| Filter              | Parameters | Input Type | Output Type | Notes |
+|---------------------|------------|------------|-------------|-------|
+| c-to-f ⛔           | none       | Int or Float | Float | Converts the input number from degrees Centigrade to degrees Fahrenheit. |
+| f-to-c ⛔           | none       | Int or Float | Float | Converts the input number from degrees Fahrenheit to degrees Centigrade. |
+| c-to-k ⛔           | none       | Int or Float | Float or Null | Converts the input number from degrees Centigrade to Kelvin. If the input value is less than -273.15℃ then _Null_ is returned. |
+| k-to-c ⛔           | none       | Int or Float | Float or Null | Converts the input number from Kelvin to degrees Centigrade. If the input value is less than 0K then _Null_ is returned. |
 
 ## File Filters
 
