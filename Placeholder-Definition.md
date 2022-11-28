@@ -43,9 +43,10 @@ in BNF:
     <escaped-text>          ::= (<non-escaping-char> | <escape-sequence>)
                                   [ <escaped-text> ]
     <escape-sequence>       ::= "\" <escaping-char>
-    <escaping-char>         ::= "\" | <single-quote> | <double-quote>
+    <escaping-char>         ::= "\" | <single-quote> | <double-quote> 
+                                  | "n" | "r" | "t"
     <non-escaping-char>     ::= Any character except an <escaping-char> or a
                                 control character
     <digit>                 ::= Any digit
-    <single-quote>          ::= "'"
-    <double-quote>          ::= """
+    <single-quote>          ::= U+0027
+    <double-quote>          ::= U+0022
