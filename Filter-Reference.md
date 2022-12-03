@@ -16,3 +16,7 @@ Note that all data types are "textish" because they can always be rendered as te
 
 * [Liquid Filters](https://github.com/delphidabbler/rpt/wiki/Liquid-Filters) - filters that are clones of Liquid filters.
 * [_rpt_ Filters](https://github.com/delphidabbler/rpt/wiki/RPT-Filters) - filters unique to _rpt_.
+
+## 💭 Add Ons
+
+Enable new filters to be added using Python?
