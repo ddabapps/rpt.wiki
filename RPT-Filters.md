@@ -61,7 +61,8 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 |---------------------|------------|------------|-------------|-------|
 | parse-int ⛔        | none       | Textish    | Int or Null | Parses the input _Text_ as an integer. If the conversion fails then _Null_ is returned. |
 | parse-float ⛔      | none       | Text or Int | Float or Null | Parses the input as a floating point value. _Text_ input is converted a float if possible, otherwise _Null_ is returned. _Int_ values always converted. |
-| parse_data ⛔       | none       | Textish    | DateTime or Null | Parses the input _Text_ as a _DateTime_ value. If the conversion fails then _Null_ is returned. |
+| parse-date ⛔       | none       | Textish    | DateTime or Null | Parses the input _Text_ as a _DateTime_ value. If the conversion fails then _Null_ is returned. |
+| parse-bool ⛔       | none       | Any        | Boolean | Parses the input as a Boolean value. Always returns the truthiness value as defined for the input type. |* 
 | hex-to-int ⛔       | none       | Text       | Int or Null | Converts the input hexadecimal _Text_ into an integer. If the conversion fails then _Null_ is returned. |
 | to-string ⛔        | none       | Any        | Text | Converts any type to _Text_ in the default format for the type. |
 | to-file ⛔          | none       | Text       | File or Null | Converts the input _Text_ value to a _File_ object, providing the input is a valid file path. _Null_ is returned otherwise. |
@@ -118,9 +119,9 @@ To prevent the variable's value from being returned from the placeholder pipe th
 
 Parameter: Name of variable, type _Text_
 
-Input type: _Text_
+Input type: _anything_
 
-Output type: _Text_
+Output type: same as input type
 
 Examples:
 
@@ -135,6 +136,12 @@ Sets variable `foo` to have value "Lorem ipsum dolor" and returns _Null_ from th
 ```
 
 Assuming variable `foo` has value "bar" then the above placeholder sets the variable `bar` (not `foo`) to "Duis volutpat sapien". This time the placeholder also returns "Duis volutpat sapien".
+
+```text
+{{ "FA42" > hex-to-int > set-var < "foo" }}
+```
+
+Here `set-var` gets an _Int_ value from the preceding filter and stores it in variable `foo`, which will then have type _Int_. The value is also returned from the placeholder.
 
 ### sink
 
