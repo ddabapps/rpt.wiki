@@ -12,7 +12,7 @@ The content is made up of one or two parts - the _source_ part and the optional 
 
 ## Source
 
-At its simplest, the placeholder just contains an source part, which is either a variable name, a command or literal text.
+At its simplest, the placeholder just contains an source part, which is either a variable name, a command or a literal value.
 
 ### Variables
 
@@ -33,7 +33,13 @@ A command is an identifier preceded by an `@` character. A command's value is ob
 
 Some commands are used on their own, while others take parameters (see below).
 
-### Literal text
+### Literal value
+
+When the source is a literal value then it's value is the value itself. What's the point of that? Not much as it stands, but it can be used with filters (see below).
+
+There are two types of literal value: text and numeric.
+
+#### Text literals
 
 Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it must be preceded by a backslash `\` character (`\'` or `\"`). Similarly to enter a backslash it must be doubled (`\\`).
 
@@ -41,13 +47,20 @@ String literals can not be split across lines. It is a syntax error not to close
 
 To embed a tab in a string literal use `\t`.
 
-When the source is literal text then it's value is the text itself. What's the point of that? Not much as it stands, but it can be used with filters (see below).
+#### Numeric literals
 
-Here are three examples of simple placeholders:
+Numeric literals decimal numbers that may be integers, such as `42`, or real (floating point) numbers such as `-42.56`. To force a whole number to be treated as a real number, include a decimal point followed by a zero, so `42` is an integer while `42.0` is a real number.
+
+Real numbers may also be entered in scientific format, for example 0.56e-42 and 10E6. Either `E` or `e` can be used to prefix the exponent.
+
+#### Literal value examples
+
+Here are four examples of simple placeholders:
 
 1. `{{ my-variable }}` - replaced by value of `my-variable`
 2. `{{ @cmd }}` - replaced by the output the `@cmd` command
-3. `{{ "pointless" }}` - replaced by the enclosed text, i.e. `pointless`
+3. `{{ 42 }}` - replaced by the text representation of the given value, i.e. `42`
+4. `{{ "pointless" }}` - replaced by the text `pointless`
 
 ## Filters
 
@@ -57,7 +70,7 @@ Here are some example placeholders that use simple filters:
 
 1. `{{ my-variable > foo }}` - The value of `my-variable` is passed through filter `foo` to get the text that replaces the placeholder.
 2. `{{ @cmd > foo > bar }}` - The value of command `@cmd` is first passed through filter `foo` then its output is passed through filter `bar` that outputs the value used to replace the placeholder.
-3. `{{ "plain text" > foo }} - The text `plain text` is piped into filter `foo` which processes the text and returns the result.
+3. `{{ "plain text" > foo }}` - The text `plain text` is piped into filter `foo` which processes the text and returns the result.
 
 🗒️ You may use `|` in place of `>` to make the placeholder look more like _Liquid_.
 
