@@ -16,11 +16,12 @@ At its simplest, the placeholder just contains an source part, which is either a
 
 ### Variables
 
-A variable name is a identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. Its value is set at run time in one of three ways:
+A variable name is an identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. Its value is set at run time in one of four ways:
 
 1. By getting it from an environment variable. An environment variable of the firm `RPTVAR_xxx` creates a variable named `xxx.`
 2. By reading it from a variable definition file.
 3. By defining it on the command line.
+4. By defining it within a placeholder using the special [`set-var`](https://github.com/delphidabbler/rpt/wiki/RPT-Filters#set-var) filter. (See below for an explanation of filters).
 
 Variables defined in the order given, with any later definition overriding an earlier definition for variables of the same name.
 
