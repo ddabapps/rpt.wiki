@@ -86,6 +86,14 @@ Here are some placeholders that use parameters:
 
 🗒️ You may use `:` in place of `<` to make the placeholder look more like _Liquid_.
 
+## Return value & type
+
+Each placeholder returns a value. The value is the output of the last filter in the placeholder, or if there are no filters, the output of the source.
+
+The data type of the returned value is that of the last filter's output, or of the source output if there are no filters.
+
+When a placeholder is resolved recursively then the returned data type is used. When a placeholder is called directly from within a document then the data is converted to text using the default text conversion method for the data type. For details of default text conversions see [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types).
+
 ## Comments
 
 There is one special placeholder for adding comments to a text file that will be stripped from the rendered version. Comments take the form:
