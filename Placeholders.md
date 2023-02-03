@@ -51,7 +51,7 @@ To embed a tab in a string literal use `\t`.
 
 Numeric literals decimal numbers that may be integers, such as `42`, or real (floating point) numbers such as `-42.56`. To force a whole number to be treated as a real number, include a decimal point followed by a zero, so `42` is an integer while `42.0` is a real number.
 
-Real numbers may also be entered in scientific format, for example 0.56e-42 and 10E6. Either `E` or `e` can be used to prefix the exponent.
+Real numbers may also be entered in scientific format, for example `0.56e-42` and `10E6`. Either `E` or `e` can be used to prefix the exponent.
 
 #### Literal value examples
 
