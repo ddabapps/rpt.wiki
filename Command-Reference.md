@@ -60,6 +60,17 @@ Parameters: none
 
 Return type: _Boolean_
 
+## @if
+
+⛔ Returns the value of either the 2nd or 3rd parameter depending on the truthiness of the 1st parameter.
+
+Parameters:
+1. parameter to test for truthiness, type _Any_.
+2. parameter whose value is returned if parameter 1 is truthy, type _Any_.
+3. parameter whose value is returned if parameter 1 is falsey, type _Any_. (May be omitted, in which case _Null_ is returned.)
+
+Return type: _Any_.
+
 ## @include
 
 ⛔ Returns the content of the file whose name is passed as a parameter. The included file may contain placeholders.
