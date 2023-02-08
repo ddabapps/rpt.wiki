@@ -20,7 +20,6 @@ The supported types are given in the following table. Each type has a default st
 | _URL_ ⛔       | Represents a URL | Complete URL | Always truthy |
 | _Array_ ⛔     | Array of values of a single type | Concatenation, comma separated, of the default text values of the array elements, surrounded by square brackets | Truthy iff at least one element is truthy. |
 | _OS_ ⛔        | Object describing the underlying operating system | OS version | Always truthy |
-| ~~_Config_~~ ⛔ | ~~Object giving access to program configuration~~ | ~~Empty string (there's no one sensible default)~~ | ~~Always truthy~~ |
 | _Any_ ⛔       | Wraps any of the other data types. | The default string of the wrapped data type. | Truthy iff the wrapped data type is truthy |
 | _Null_ ⛔      | A null object. Has no value or attributes. | Empty string. | Always falsey |
 
