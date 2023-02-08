@@ -14,21 +14,11 @@ Parameter: the value to that is to be converted, _Any_ type.
 
 Return type: _Boolean_
 
-## ~~@config~~
-
-~~⛔ Returns an object containing the program's configuration options.~~
-
-~~Use filters to extract the required information.~~
-
-~~Parameters: none~~
-
-~~Return type: _Config_~~
-
 ## @echo
 
 ⛔ Returns the value of its sole parameter.
 
-This command is used under the cover to process string literal and numeric sources in placeholders. It need not (but can) be called directly.
+This command is used under the cover to process string literal and numeric literal sources in placeholders. It need not (but can) be called directly.
 
 Parameters: value to be processed, any type
 
@@ -54,11 +44,11 @@ respectively.
 
 ## @env
 
-⛔ Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't exist the an empty string is returned.
+⛔ Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't exist then _Null_ is returned.
 
 Parameter: Name of the environment variable, type _Text_.
 
-Return type: _Text_
+Return type: _Text_ or _Null_
 
 ## @false
 
@@ -80,7 +70,7 @@ Return type: _Text_
 
 ## @include-relative
 
-⛔ Returns the content of the file whose name, relative to the project directory (see `@program-dir`), is passed as a parameter. The included file may contain placeholders.
+⛔ Returns the content of the file whose name, relative to the project directory (see `@project-dir`), is passed as a parameter. The included file may contain placeholders.
 
 Parameters: file name, type _Text_.
 
