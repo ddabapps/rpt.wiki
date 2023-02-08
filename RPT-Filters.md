@@ -145,7 +145,7 @@ Here `set-var` gets an _Int_ value from the preceding filter and stores it in va
 
 ### sink
 
-⛔ Swallows all its input and returns an empty string. Aimed for use with some special filters that create side affects where no output is required.
+⛔ Swallows all its input and returns _Null_. Aimed for use with some special filters that create side affects where no output is required.
 
 Input type: _anything_
 
