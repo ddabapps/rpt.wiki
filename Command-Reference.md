@@ -18,7 +18,7 @@ Return type: _Boolean_
 
 ⛔ Returns the value of its sole parameter.
 
-This command is used under the cover to process string literal and numeric literal sources in placeholders. It need not (but can) be called directly.
+This command is used under the cover to process string literal, numeric literal, variable and recursive placeholder sources in placeholders. It need not (but can) be called directly.
 
 Parameters: value to be processed, any type
 
@@ -30,14 +30,18 @@ For example the following placeholders:
 {{ 'example text' }}
 {{ 42 }}
 {{ 5.6 }}
+{{ my_variable }}
+{{ {{ @command > inner_filter }} > outer_filter }}
 ```
 
 are equivalent to
 
 ```text
 {{ @echo < 'example text' }}
-{{ @echo 42 }}
-{{ @echo 5.6 }}
+{{ @echo < 42 }}
+{{ @echo < 5.6 }}
+{{ @echo < my_variable }}
+{{ @echo < {{ @command > inner_filter }} > outer_filter }}
 ```
 
 respectively.
