@@ -14,7 +14,7 @@ Arguments (arg) are optional. If they are omitted then the preceding `:` or `<` 
 
 There can be zero or more filters chained together. If there are no filters then the `|` or `>` must be omitted. A filter is either a predefined filter, or can be an @command that takes one argument. The command's argument is supplied by the input to the filter and its output is piped out of the filter.
 
-in BNF:
+in BNFish notation:
 
     <placeholder>           ::= "{{" <source> [ <filter-chain> ] "}}" 
     <source>                ::= <variable> | <command> | <literal-value>
