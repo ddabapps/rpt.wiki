@@ -2,7 +2,7 @@
 
 > ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️
 
-A treacle place holder has the following form:
+A _Treacle_ place holder has the following form:
 
     {{ source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN }}
 
@@ -10,9 +10,9 @@ or
 
     {{ source: arg1,arg2,argN | filter1: arg1,arg2,argN | filterN: arg1,argN }}
 
-Arguments (arg) are optional. If they are omitted then the preceding `:` or `<` must also be omitted. There is no limit to the number of arguments. Only `@` command sources and filters take arguments. The number and type of arguments depends on the command or filter they are being used with. An argument is either given a literal value or it can take its value from a placeholder. A variable name can also be specified as an argument. This is a shorthand for `{{ variable-name }}`
+Arguments (arg) are optional. If they are omitted then the preceding `:` or `<` must also be omitted. There is no limit to the number of arguments. Only `@` command sources and filters take arguments. The number and type of arguments depends on the command or filter they are being used with. An argument is either given a literal value or it can take its value from a placeholder or a named variable.
 
-There can be zero or more filters chained together. If there are no filters then the `|` or `>` must be omitted. A filter is either a predefined filter, or can be an @command that takes one argument. The command's argument is supplied by the input to the filter and its output is piped out of the filter.
+There can be zero or more filters chained together. If there are no filters then the `|` or `>` must be omitted. Filters transform the value piped in and the transformed value is piped out.
 
 in BNFish notation:
 
