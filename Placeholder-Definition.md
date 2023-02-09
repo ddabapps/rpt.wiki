@@ -47,7 +47,7 @@ in BNFish notation:
     <escape-sequence>       ::= "\" <escaping-char>
     <escaping-char>         ::= "\" | <single-quote> | <double-quote> 
                                   | "n" | "r" | "t"
-    <non-escaping-char>     ::= Any character except an <escaping-char> or a
+    <non-escaping-char>     ::= Any Unicode character except an <escaping-char> or a
                                 control character
     <digit>                 ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
     <single-quote>          ::= U+0027
