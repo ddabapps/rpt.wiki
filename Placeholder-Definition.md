@@ -18,6 +18,7 @@ in BNF:
 
     <placeholder>           ::= "{{" <source> [ <filter-chain> ] "}}" 
     <source>                ::= <variable> | <command> | <literal-value>
+                                  | <placeholder>
     <filter-chain>          ::= <filter-pipe> <filter> [ <args-group> ]
                                   [ <filter-chain> ]
     <args-group>            ::= <args-pipe> <args>
@@ -36,10 +37,11 @@ in BNF:
     <number-sign>           ::= "+" | "-"
     <digits>                ::= <digit> [ <digits> ]
     <quoted-string>         ::= <single-quoted-string> | <double-quoted-string>
-    <single-quoted-string>  ::= <single-quote> [ <escaped-text> ] <single-quote>
-    <double-quoted-string>  ::= <double-quote> [ <escaped-text> ] <double-quote>
+    <single-quoted-string>  ::= <single-quote> [ <content-text> ] <single-quote>
+    <double-quoted-string>  ::= <double-quote> [ <content-text> ] <double-quote>
     <filter-pipe>           ::= ">" | "|"
     <args-pipe>             ::= "<" | ":"
+    <content-text>          ::= (<escaped-text> | <placeholder>) [ <content-text> ]
     <escaped-text>          ::= (<non-escaping-char> | <escape-sequence>)
                                   [ <escaped-text> ]
     <escape-sequence>       ::= "\" <escaping-char>
@@ -47,6 +49,6 @@ in BNF:
                                   | "n" | "r" | "t"
     <non-escaping-char>     ::= Any character except an <escaping-char> or a
                                 control character
-    <digit>                 ::= Any digit
+    <digit>                 ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
     <single-quote>          ::= U+0027
     <double-quote>          ::= U+0022
