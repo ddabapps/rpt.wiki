@@ -228,7 +228,7 @@ Example:
 
 ```text
 {{ "Parker Moore" | upcase }}
-{{ "APPLE" | downcase }}
+{{ "APPLE" | upcase }}
 ```
 
 Outputs
