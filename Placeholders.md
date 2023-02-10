@@ -6,15 +6,15 @@ Placeholders are written using a mini language called _Treacle_.
 
 > _Treacle_ is heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Liquid_ does much more than simple placeholder replacement though, so think of _Treacle_ as a version of _Liquid_ that's a bit _thick_. That's "thick" as it is used in British slang to mean [stupid](https://dictionary.cambridge.org/dictionary/english/thick).
 
-Placeholders are, delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder. Placeholders may span more than one line wherever white space is permitted.
+Placeholders are delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder. Placeholders may span more than one line wherever white space is permitted.
 
 The content is made up of one or two parts - the _source_ part and the optional _filter_ part.
 
 ## Source
 
-At its simplest, the placeholder just contains an source part, which is either a variable name, a command or a literal value.
+At its simplest, the placeholder just contains an source part, which is either a variable name, a command, a literal value or the value returned by another, nssted, placeholder.
 
-### Variables
+### Variable sources
 
 A variable name is an identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. Its value is set at run time in one of four ways:
 
@@ -27,13 +27,17 @@ Variables defined in the order given, with any later definition overriding an ea
 
 The second option is the simplest to use.
 
-### Commands
+The value of the variable is used as the placeholder source.
+
+### Command sources
 
 A command is an identifier preceded by an `@` character. A command's value is obtained by calling a predefined internal function of _rpt_.
 
 Some commands are used on their own, while others take parameters (see below).
 
-### Literal value
+The return value of the command is used as the placeholder source.
+
+### Literal value sources
 
 When the source is a literal value then it's value is the value itself. What's the point of that? Not much as it stands, but it can be used with filters (see below).
 
@@ -47,20 +51,31 @@ String literals can not be split across lines. It is a syntax error not to close
 
 To embed a tab in a string literal use `\t`.
 
+A text literal may contain embedded placeholders.
+
+The value of a text literal is used as the placeholder source after replacing an6 escape characters with their associated characters and after replacing any embedded placeholders with their return values.
+
 #### Numeric literals
 
 Numeric literals decimal numbers that may be integers, such as `42`, or real (floating point) numbers such as `-42.56`. To force a whole number to be treated as a real number, include a decimal point followed by a zero, so `42` is an integer while `42.0` is a real number.
 
 Real numbers may also be entered in scientific format, for example `0.56e-42` and `10E6`. Either `E` or `e` can be used to prefix the exponent.
 
-#### Literal value examples
+The value of a numeric literal is used unchanged as the placeholder source.
 
-Here are four examples of simple placeholders:
+### Nested placeholder sources
+
+Th3 source of one placeholder can come from the output of another placeholder. The use cases for this are arcane, and unless filters are used, pointless.
+
+### Simple placeholder examples
+
+Here are five examples of simple placeholders:
 
 1. `{{ my-variable }}` - replaced by value of `my-variable`
 2. `{{ @cmd }}` - replaced by the output the `@cmd` command
 3. `{{ 42 }}` - replaced by the text representation of the given value, i.e. `42`
 4. `{{ "pointless" }}` - replaced by the text `pointless`
+5. `{{ {{ 'pointless' }} }}` - also replaced by the text `pointless`
 
 ## Filters
 
