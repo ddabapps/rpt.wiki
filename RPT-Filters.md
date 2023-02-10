@@ -119,6 +119,8 @@ Directory filters all take a Directory object as input. They are:
 | lte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is less than or equal to the parameter and `@false` if not. |
 | gt ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than the parameter and `@false` if not. |
 | gte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than or equal to the parameter and `@false` if not. |
+| eq-text ⛔ | Text | Text | Boolean | Performs a case insensitive comparison of the input text with the text parameter and returns `@true` if they  are equal or `@false` if not. |
+| neq-text ⛔ | Text | Text | Boolean | Performs a case insensitive comparison of the input text with the text parameter and returns `@false` if they  are equal or `@true` if not. |
 
 
 ## Miscellaneous Filters
