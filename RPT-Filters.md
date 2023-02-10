@@ -62,7 +62,8 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | parse-int ⛔        | none       | Textish    | Int or Null | Parses the input _Text_ as an integer. If the conversion fails then _Null_ is returned. |
 | parse-float ⛔      | none       | Text or Int | Float or Null | Parses the input as a floating point value. _Text_ input is converted a float if possible, otherwise _Null_ is returned. _Int_ values always converted. |
 | parse-date ⛔       | none       | Textish    | DateTime or Null | Parses the input _Text_ as a _DateTime_ value. If the conversion fails then _Null_ is returned. |
-| parse-bool ⛔       | none       | Any        | Boolean | Parses the input as a Boolean value. Always returns the truthiness value as defined for the input type. |* 
+| parse-bool ⛔       | none       | Any        | Boolean | Parses the input as a Boolean value. Always returns the truthiness value as defined for the input type. |
+| int-to-float ⛔     | none       | Int        | Float | Converts the input Int to a Float. | 
 | hex-to-int ⛔       | none       | Text       | Int or Null | Converts the input hexadecimal _Text_ into an integer. If the conversion fails then _Null_ is returned. |
 | to-string ⛔        | none       | Any        | Text | Converts any type to _Text_ in the default format for the type. |
 | to-file ⛔          | none       | Text       | File or Null | Converts the input _Text_ value to a _File_ object, providing the input is a valid file path. _Null_ is returned otherwise. |
