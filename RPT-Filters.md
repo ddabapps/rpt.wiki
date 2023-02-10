@@ -107,13 +107,18 @@ Directory filters all take a Directory object as input. They are:
 
 ## Comparison filters
 
-| Filter              | Parameters | Input Type | Output Type | Notes |
-|---------------------|------------|------------|-------------|-------|
-| if ⛔               | (a) Any, (b) Any | Any  | Any         | If filter input is truthy then (a) is copied to output else (b) is copied to output. Type of output is the same as that of copied parameter. |
-| eq ⛔               | Text       | Text       | Boolean     | Performs a case sensitive comparison of the input text with the text parameter and returns `@true` if they  are equal or `@false` if not. |
-| eq ⛔               | Numeric    | Numeric    | Boolean     | Compares the input Text with the parameter and returns `@true` if they are equal or `@false` if not. If the input is Int and the parameter is Float, or vice versa, then the Int value is converted to a Float first. |
-| eq ⛔               | Boolean    | Boolean    | Boolean     | Compares the input Boolean with the parameter and returns `@true` if they are equal or `@false` if not. |
-| eq ⛔               | DateTime   | DateTime   | Boolean     | Compares the input DateTime with the parameter and returns `@true` if they are equal or `@false` if not. |
+| Filter | Parameters | Input Type | Output Type | Notes |
+|--------|------------|------------|-------------|-------|
+| if ⛔ | (a) Any, (b) Any | Any  | Any | If filter input is truthy then (a) is copied to output else (b) is copied to output. Type of output is the same as that of copied parameter. |
+| eq ⛔ | Text | Text | Boolean | Performs a case sensitive comparison of the input text with the text parameter and returns `@true` if they  are equal or `@false` if not. |
+| eq ⛔ | Numeric | Numeric | Boolean | Compares the input Text with the parameter and returns `@true` if they are equal or `@false` if not. If the input is Int and the parameter is Float, or vice versa, then the Int value is converted to a Float first. |
+| eq ⛔ | Boolean | Boolean | Boolean | Compares the input Boolean with the parameter and returns `@true` if they are equal or `@false` if not. |
+| eq ⛔ | DateTime | DateTime | Boolean | Compares the input DateTime with the parameter and returns `@true` if they are equal or `@false` if not. |
+| neq ⛔ | Text, Numeric, Boolean & DateTime | Text, Numeric, Boolean & DateTime | Boolean | Similar to `eq` for each of the given types except that `@false` is returned when the input equals the parameter and `@true` if not. |
+| lt ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is less than the parameter and `@false` if not. |
+| lte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is less or equal to than the parameter and `@false` if not. |
+| gt ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than to than the parameter and `@false` if not. |
+| gte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than or equal to than the parameter and `@false` if not. |
 
 
 ## Miscellaneous Filters
