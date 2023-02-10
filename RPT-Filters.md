@@ -126,7 +126,8 @@ Directory filters all take a Directory object as input. They are:
 | gte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than or equal to the parameter and `@false` if not. |
 | eq-text ⛔ | Text | Text | Boolean | Performs a case insensitive comparison of the input text with the text parameter and returns `@true` if they  are equal or `@false` if not. |
 | neq-text ⛔ | Text | Text | Boolean | Performs a case insensitive comparison of the input text with the text parameter and returns `@false` if they  are equal or `@true` if not. |
-
+| is-null ⛔ | none | Any | Boolean | Checks if the type of the input is Null and returns `@true` if so and `@false` if not. |
+| is-empty ⛔ | none | Text, Boolean & Null | Boolean | Checks if the input is empty. Returns `@true` if Text input is an empty string, if Boolean input is a `@false` or if input is Null, otherwise returns `@false`. |
 
 ## Miscellaneous Filters
 
