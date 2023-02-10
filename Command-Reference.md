@@ -94,6 +94,11 @@ Parameters:
 3. parameter whose value is returned if parameter 1 is falsey, type _Any_. (May be omitted, in which case _Null_ is returned.)
 
 Return type: _Any_.
+For example, given a variable `us-english`, the following placeholder outputs `color` if `us-english` is truthy or `colour` if `us-english` is falsey:
+
+```text
+{{ @if < us-english,'color','colour' }}
+```
 
 ## @include
 
