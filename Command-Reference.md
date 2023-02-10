@@ -14,6 +14,26 @@ Parameter: the value to that is to be converted, _Any_ type.
 
 Return type: _Boolean_
 
+## @concat
+
+⛔ Returns a concatenation of all its parameters. Each parameter is converted to text using its data type's default text converter and is then appended to the text to be output. Parameters are processed from left to right, with the text value of the first parameter being the first text in the output.
+
+Where only one parameter is provided it is converted to text and returned.
+
+Note that `@concat` with one parameter differs from `@echo` in that `@echo` performs no type conversion while `@concat` converts the parameter to _Text_.
+
+Parameters: one or more of _Any_ type.
+
+Return type: _Text_
+
+For example:
+
+```text
+{{ @concat < 42, {{ 'foo' > to_upper }}, 56.9 }}
+```
+
+returns `42FOO56.9` (assuming that `to_upper` is a filter that converts its input to upper case).
+
 ## @echo
 
 ⛔ Returns the value of its sole parameter.
