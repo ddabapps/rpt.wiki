@@ -105,6 +105,12 @@ Directory filters all take a Directory object as input. They are:
 | dir-create-date ⛔  | none       | Directory  | Date        | Date & time directory was created. |
 | dir-access-date ⛔  | none       | Directory  | Date        | Date & time directory was last accessed. |
 
+## Comparison filters
+
+| Filter              | Parameters | Input Type | Output Type | Notes |
+|---------------------|------------|------------|-------------|-------|
+| if ⛔               | (a) Any, (b) Any | Any   | Any | If filter input is truthy then (a) is copied to output else (b) is copied to output. Type of output is the same as that of copied parameter. |
+
 ## Miscellaneous Filters
 
 ### set-var
