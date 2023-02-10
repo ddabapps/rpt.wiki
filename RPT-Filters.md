@@ -116,9 +116,9 @@ Directory filters all take a Directory object as input. They are:
 | eq ⛔ | DateTime | DateTime | Boolean | Compares the input DateTime with the parameter and returns `@true` if they are equal or `@false` if not. |
 | neq ⛔ | Text, Numeric, Boolean & DateTime | Text, Numeric, Boolean & DateTime | Boolean | Similar to `eq` for each of the given types except that `@false` is returned when the input equals the parameter and `@true` if not. |
 | lt ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is less than the parameter and `@false` if not. |
-| lte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is less or equal to than the parameter and `@false` if not. |
-| gt ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than to than the parameter and `@false` if not. |
-| gte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than or equal to than the parameter and `@false` if not. |
+| lte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is less than or equal to the parameter and `@false` if not. |
+| gt ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than the parameter and `@false` if not. |
+| gte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than or equal to the parameter and `@false` if not. |
 
 
 ## Miscellaneous Filters
