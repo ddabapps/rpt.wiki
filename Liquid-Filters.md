@@ -164,6 +164,32 @@ Outputs:
 183
 ```
 
+## [plus](https://shopify.github.io/liquid/filters/plus/)
+
+⛔ Adds the number given as a parameter to the input number and outputs the result.
+
+Parameter: number to be added to input, type _Numeric_.
+
+Input type: _Numeric_
+
+Output type: _Int_ if both the input and parameter are _Int_, otherwise _Float_.
+
+Example:
+
+```text
+{{ 4 | plus: 2 }}
+{{ 16.0 | plus: 4.2 }}
+{{ 183.357 | plus: 12 }}
+```
+
+Outputs
+
+```text
+6
+20.2
+195.357
+```
+
 ## [prepend](https://shopify.github.io/liquid/filters/prepend/)
 
 ⛔ Prepends the text given as a parameter to the input and returns the result.
