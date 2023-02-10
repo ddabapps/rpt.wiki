@@ -105,7 +105,7 @@ Directory filters all take a Directory object as input. They are:
 | dir-create-date ⛔  | none       | Directory  | Date        | Date & time directory was created. |
 | dir-access-date ⛔  | none       | Directory  | Date        | Date & time directory was last accessed. |
 
-## Comparison filters
+## Comparison & Logical filters
 
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
