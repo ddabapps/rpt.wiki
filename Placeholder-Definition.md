@@ -37,11 +37,10 @@ in BNFish notation:
     <number-sign>           ::= "+" | "-"
     <digits>                ::= <digit> [ <digits> ]
     <quoted-string>         ::= <single-quoted-string> | <double-quoted-string>
-    <single-quoted-string>  ::= <single-quote> [ <content-text> ] <single-quote>
-    <double-quoted-string>  ::= <double-quote> [ <content-text> ] <double-quote>
+    <single-quoted-string>  ::= <single-quote> [ <escaped-text> ] <single-quote>
+    <double-quoted-string>  ::= <double-quote> [ <escaped-text> ] <double-quote>
     <filter-pipe>           ::= ">" | "|"
     <args-pipe>             ::= "<" | ":"
-    <content-text>          ::= (<escaped-text> | <placeholder>) [ <content-text> ]
     <escaped-text>          ::= (<non-escaping-char> | <escape-sequence>)
                                   [ <escaped-text> ]
     <escape-sequence>       ::= "\" <escaping-char>
