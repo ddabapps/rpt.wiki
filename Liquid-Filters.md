@@ -12,8 +12,6 @@ The examples included with many of the filters are copied from the Liquid docume
 
 A link to the original Liquid documentation is included with each filter.
 
-----
-
 ## [abs](https://shopify.github.io/liquid/filters/abs/)
 
 ⛔ Returns the absolute value of a numberish value provided on its input. If the input is not numberish then an error is reported.
@@ -42,8 +40,6 @@ Outputs
 42
 ```
 
-----
-
 ## [append](https://shopify.github.io/liquid/filters/append/)
 
 ⛔ Appends the text given as a parameter to the input and returns the result.
@@ -65,7 +61,6 @@ Outputs
 ```text
 /my/fancy/url.html
 ```
-----
 
 ## [ceil](https://shopify.github.io/liquid/filters/ceil/)
 
@@ -93,8 +88,6 @@ Outputs:
 184
 ```
 
----
-
 ## [date](https://shopify.github.io/liquid/filters/date/)
 
 ⛔ Formats a _DateTime_ as a _Text_ value according to the format string passed as a parameter. The format string has the same syntax as [strftime](https://man7.org/linux/man-pages/man3/strftime.3.html).
@@ -118,8 +111,6 @@ Outputs:
 Fri, Jul 17, 15
 2015
 ```
-
-----
 
 ## [downcase](https://shopify.github.io/liquid/filters/downcase/)
 
@@ -147,8 +138,6 @@ parker moore
 apple
 ```
 
-----
-
 ## [floor](https://shopify.github.io/liquid/filters/floor/)
 
 ⛔ Rounds an input _Float_ down to the nearest whole number.
@@ -175,8 +164,6 @@ Outputs:
 183
 ```
 
-----
-
 ## [prepend](https://shopify.github.io/liquid/filters/prepend/)
 
 ⛔ Prepends the text given as a parameter to the input and returns the result.
@@ -198,7 +185,6 @@ Outputs
 ```text
 Some fruit: apples, oranges, and bananas
 ```
-----
 
 ## [round](https://shopify.github.io/liquid/filters/round/)
 
@@ -226,8 +212,6 @@ Output:
 183.36
 ```
 
-----
-
 ## [upcase](https://shopify.github.io/liquid/filters/upcase/)
 
 ⛔ Converts each character of text from the input into upper case.
@@ -253,5 +237,3 @@ Outputs
 PARKER MOORE
 APPLE
 ```
-
-----
