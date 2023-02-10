@@ -209,3 +209,21 @@ The text in the placeholder is simply converted to upper case resulting in this 
 ```text
 lower UPPER lower
 ```
+
+### Example #5
+
+Given that the character sequences `{{` and `{{{` are interpreted by _rpt_ as placeholders, how do you include those sequences in your output unchanged? The following input does the job:
+
+```text
+This is a simple placeholder: {{ "{{" }} @command > filter }}.
+```
+
+This is rendered as:
+
+```text
+This is a simple placeholder: {{ @command > filter }}.
+```
+
+This works because `{{ "{{" }}` takes the text literal `"{{"` as its source and returns it from the placeholder as `{{`, which replaces the placeholder. The rest of the line after the placeholder is output literally. Note that the `}}` sequence is output literally because it is not matched with an opening `{{`.
+
+The comment placeholder opener, `{{{`, is dealt with similarly using the placeholder `{{ "{{{" }}`.
