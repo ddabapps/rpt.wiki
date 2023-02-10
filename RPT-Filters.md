@@ -110,6 +110,10 @@ Directory filters all take a Directory object as input. They are:
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
 | if ⛔ | (a) Any, (b) Any | Any  | Any | If filter input is truthy then (a) is copied to output else (b) is copied to output. Type of output is the same as that of copied parameter. |
+| not ⛔ | none | Any | Boolean | Inverts the logical value of the input. If input is truthy then `@false` is returned or if the input is falsey then `@true` is returned. |
+| and ⛔ | Any | Any | Boolean | Performs a logical _and_ operation on the truthiness of the input and the parameter and returns it. |
+| or ⛔ | Any | Any | Boolean | Performs a logical _or_ operation on the truthiness of the input and the parameter and returns it. |
+| xor ⛔ | Any | Any | Boolean | Performs a logical _xor_ operation on the truthiness of the input and the parameter and returns it. |
 | eq ⛔ | Text | Text | Boolean | Performs a case sensitive comparison of the input text with the text parameter and returns `@true` if they  are equal or `@false` if not. |
 | eq ⛔ | Numeric | Numeric | Boolean | Compares the input Text with the parameter and returns `@true` if they are equal or `@false` if not. If the input is Int and the parameter is Float, or vice versa, then the Int value is converted to a Float first. |
 | eq ⛔ | Boolean | Boolean | Boolean | Compares the input Boolean with the parameter and returns `@true` if they are equal or `@false` if not. |
