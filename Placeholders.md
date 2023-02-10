@@ -51,9 +51,7 @@ String literals can not be split across lines. It is a syntax error not to close
 
 To embed a tab in a string literal use `\t`.
 
-A text literal may contain embedded placeholders.
-
-The value of a text literal is used as the placeholder source after replacing an6 escape characters with their associated characters and after replacing any embedded placeholders with their return values.
+The value of a text literal is used as the placeholder source after replacing any escape characters with their associated characters.
 
 #### Numeric literals
 
@@ -65,7 +63,7 @@ The value of a numeric literal is used unchanged as the placeholder source.
 
 ### Nested placeholder sources
 
-Th3 source of one placeholder can come from the output of another placeholder. The use cases for this are arcane, and unless filters are used, pointless.
+The source of one placeholder can come from the output of another placeholder. The use cases for this are arcane, and unless filters are used, pointless.
 
 ### Simple placeholder examples
 
