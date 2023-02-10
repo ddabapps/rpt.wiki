@@ -164,6 +164,32 @@ Outputs:
 183
 ```
 
+## [minus](https://shopify.github.io/liquid/filters/minus/)
+
+⛔ Subtracts the number given as a parameter from the input number and outputs the result.
+
+Parameter: number to be subtracted from input, type _Numeric_.
+
+Input type: _Numeric_
+
+Output type: _Int_ if both the input and parameter are _Int_, otherwise _Float_.
+
+Example:
+
+```text
+{{ 4 | minus: 2 }}
+{{ 16.9 | minus: 4.2 }}
+{{ 183.357 | minus: 12 }}
+```
+
+Outputs
+
+```text
+2
+12.7
+171.357
+```
+
 ## [plus](https://shopify.github.io/liquid/filters/plus/)
 
 ⛔ Adds the number given as a parameter to the input number and outputs the result.
