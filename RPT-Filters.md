@@ -67,6 +67,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | to-string ⛔        | none       | Any        | Text | Converts any type to _Text_ in the default format for the type. |
 | to-file ⛔          | none       | Text       | File or Null | Converts the input _Text_ value to a _File_ object, providing the input is a valid file path. _Null_ is returned otherwise. |
 | to-dir ⛔           | none       | Text       | Directory or Null | Converts the input _Text_ value to a _Directory_ object, providing the input is a valid directory path. _Null_ is returned otherwise. |
+| null ⛔             | none       | Any        | Null | Returns a null value regardless of input. The main use case is to optionally return a null value from one branch of an `@if` command. Note: to unconditionally return Null from a placeholder use the `;` operator instead of this filter. |
 | is-null ⛔          | none       | Any        | Boolean | Checks if the type of the input is Null and returns `@true` if so and `@false` if not. |
 | is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
 | is-float ⛔         | none        | Any        | Boolean | Checks if the type of the input is Float and returns `@true` if so and `@false` if not. |
