@@ -15,8 +15,9 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | div ⛔              | Int        | Int        | Int         | Returns the input divided by the parameter using integer division. The parameter must not be zero. |
 | divide ⛔           | Int or Float | Int or Float | Float   | Returns the input divided by the parameter using floating point division. The parameter must not be zero. |
 | mod ⛔              | Int        | Int        | Int         | Returns the remainder after dividing the input by the parameter using integer division. The parameter must not be zero. |
+| clamp ⛔            | (min) Numeric, (max) Numeric | Numeric | Numeric | Clamps the input value between (min) and (max). If input is less than (min) then (min) is returned. If input is greater than (max) then (max) is returned. Otherwise input is returned. If all of input, (min) and (max) are type Int then output is also Int, otherwise output has type Float. |
 
-> **NOTE:** `div` and `divide` are both subtlety different to the Liquid `divided_by` filter. Similarly `mod` differs from the Liquid `modulus` filter.
+> **NOTE:** `div` and `divide` are both subtlety different to the Liquid `divided_by` filter. Similarly `mod` differs from the Liquid `modulo` filter.
 
 ## Date Filters
 
