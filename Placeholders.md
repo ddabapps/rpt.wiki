@@ -121,11 +121,11 @@ The data type of the returned value is that of the last filter's output, the sou
 
 When a placeholder is resolved recursively then the returned data type is used. When a placeholder is called directly from within a document then the data is converted to text using the default text conversion method for the data type. Note that a _Null_ output is rendered as an empty string. For details of other default text conversions see [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types).
 
-In the special case where where a placeholder returns null, false or an empty string, _and_ it is is placed on a line on its own (except for white space), then the whole line will be stripped. For example:
+In the special case where where a placeholder returns null, _and_ it is placed on a line on its own (except for white space), then the whole line will be stripped. For example:
 
 ```text
 Lorem
-{{ "" }}
+{{ "" ; }}
   {{ @cmd ; }}
 Ipsum
 ```
