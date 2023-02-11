@@ -96,6 +96,38 @@ Outputs
 7.0
 ```
 
+## [at_most](https://shopify.github.io/liquid/filters/at_most/)
+
+⛔ Limits a number to a maximum value. This filter outputs the smaller of the input number and the parameter.
+
+Parameter: maximum number to be output, _Numeric_
+
+Input type: _Numeric_
+
+Output type: _Numeric_ (_Int_ if both the input and parameter have type _Int_, otherwise _Float_.)
+
+Example:
+
+```text
+{{ 4 | at_most: 5 }}
+{{ 4 | at_most: 3 }}
+{{ 5.2 | at_most: 4.8 }}
+{{ 5.2 | at_most: 5.9 }}
+{{ 5 | at_most: 6.8 }}
+{{ 7.9 | at_most: 6 }}
+```
+
+Outputs
+
+```text
+4
+3
+4.8
+5.2
+5.0
+6.0
+```
+
 ## [ceil](https://shopify.github.io/liquid/filters/ceil/)
 
 ⛔ Rounds an input _Float_ up to the nearest whole number.
