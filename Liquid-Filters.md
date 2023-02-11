@@ -353,6 +353,8 @@ Outputs
 
 ⚠️ The Liquid documentation for this filter does not state whether the divisor must be an integer. However all the given examples use an integer divisor, implying this may be required. This is the approach taken by the _rpt_ implementation.
 
+See also the similar _rpt_ `mod` filter.
+
 ## [plus](https://shopify.github.io/liquid/filters/plus/)
 
 ⛔ Adds the number given as a parameter to the input number and outputs the result.
