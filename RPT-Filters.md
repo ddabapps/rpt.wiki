@@ -19,6 +19,12 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 
 > **NOTE:** `div` and `divide` are both subtlety different to the Liquid `divided_by` filter. Similarly `mod` differs from the Liquid `modulo` filter.
 
+## Text Filters
+
+| Filter | Parameters | Input Type | Output Type | Notes |
+|--------|------------|------------|-------------|-------|
+| capitalize-first ⛔ | none | Text | Text | Makes the first character of the input text string capitalized and outputs the result. Leaves the rest of the input unchanged. See also the similar, but different, Liquid [`capitalize`](https://github.com/delphidabbler/rpt/wiki/Liquid-Filters#capitalize) filter. |
+
 ## Date Filters
 
 | Filter              | Parameters | Input Type | Output Type | Notes |
