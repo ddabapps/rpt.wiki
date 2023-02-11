@@ -264,6 +264,32 @@ Output:
 183.36
 ```
 
+## [times](https://shopify.github.io/liquid/filters/times/)
+
+⛔ Multiplies the number given as a parameter by the input number and outputs the result.
+
+Parameter: number to be multiplied by input, type _Numeric_.
+
+Input type: _Numeric_
+
+Output type: _Int_ if both the input and parameter are _Int_, otherwise _Float_.
+
+Example:
+
+```text
+{{ 3 | times: 2 }}
+{{ 24.7 | times: 7.3 }}
+{{ 183.357 | times: 12 }}
+```
+
+Outputs
+
+```text
+6
+180.31
+2200.284
+```
+
 ## [upcase](https://shopify.github.io/liquid/filters/upcase/)
 
 ⛔ Converts each character of text from the input into upper case.
