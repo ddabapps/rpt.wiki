@@ -12,10 +12,11 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 
 | Filter              | Parameters | Input Type | Output Type | Notes |
 |---------------------|------------|------------|-------------|-------|
-| div ⛔              | Int        | Int        | Int         | Returns the input divided by the parameter using integer division. Parameter must not be zero. |
-| divide ⛔           | Int or Float | Int or Float | Float   | Returns the input divided by the parameter floating point division. The parameter must not be zero. |
+| div ⛔              | Int        | Int        | Int         | Returns the input divided by the parameter using integer division. The parameter must not be zero. |
+| divide ⛔           | Int or Float | Int or Float | Float   | Returns the input divided by the parameter using floating point division. The parameter must not be zero. |
+| mod ⛔              | Int        | Int        | Int         | Returns the remainder after dividing the input by the parameter using integer division. The parameter must not be zero. |
 
-> **NOTE:** `div` and `divide` are both subtlety different to the Liquid `divided_by` filter.
+> **NOTE:** `div` and `divide` are both subtlety different to the Liquid `divided_by` filter. Similarly `mod` differs from the Liquid `modulus` filter.
 
 ## Date Filters
 
