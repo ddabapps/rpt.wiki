@@ -94,6 +94,7 @@ Parameters:
 3. parameter whose value is returned if parameter 1 is falsey, type _Any_. (May be omitted, in which case _Null_ is returned.)
 
 Return type: _Any_.
+
 For example, given a variable `us-english`, the following placeholder outputs `color` if `us-english` is truthy or `colour` if `us-english` is falsey:
 
 ```text
@@ -147,6 +148,32 @@ Use filters to format the date as required.
 Parameters: none
 
 Return type: _DateTime_
+
+## @null
+
+⛔ Returns the null value.
+
+The main use case for this command is for use in variable assignments to clear a variable's value, i.e to unset the variable.
+
+Parameters: none
+
+Return type: _Null_
+
+Here is an example of unsetting variable `foo`:
+
+```text
+{{ foo := 42 ; }}
+foo is {{ @if {{ foo > is-null }}, "unset", foo }}
+{{ foo := @null ; }}
+foo is now {{ @if {{ foo > is-null }}, "unset", foo }}
+```
+
+Assuming filter `is-null` returns true iff its input is _Null_, the above code renders as:
+
+```text
+foo is 42
+foo is now unset
+```
 
 ## @os
 
