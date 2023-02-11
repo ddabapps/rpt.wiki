@@ -128,6 +128,30 @@ Outputs
 6.0
 ```
 
+## [capitalize](https://shopify.github.io/liquid/filters/capitalize/)
+
+⛔ Makes the first character of a string capitalized and converts the remaining characters to lowercase.
+
+Parameters: none
+
+Input type: Textish
+
+Output type: Text
+
+Example:
+
+```text
+{{ "title" | capitalize }}
+{{ "my GREAT title" | capitalize }}
+```
+
+Outputs
+
+```text
+Title
+My great title
+```
+
 ## [ceil](https://shopify.github.io/liquid/filters/ceil/)
 
 ⛔ Rounds an input _Float_ up to the nearest whole number.
