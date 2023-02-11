@@ -123,7 +123,7 @@ Directory filters all take a Directory object as input. They are:
 
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
-| if ⛔ | (a) Any, (b) Any | Any  | Any | If filter input is truthy then (a) is copied to output else (b) is copied to output. Type of output is the same as that of copied parameter. |
+| if ⛔ | (a) Any, (b) Any | Any  | Any | If filter input is truthy then (a) is copied to output else (b) is copied to output. Type of output is the same as that of copied parameter. Parameter (b) may be omitted, in which case Null is returned if input is falsey. |
 | not ⛔ | none | Any | Boolean | Inverts the logical value of the input. If input is truthy then `@false` is returned or if the input is falsey then `@true` is returned. |
 | and ⛔ | Any | Any | Boolean | Performs a logical _and_ operation on the truthiness of the input and the parameter and returns it. |
 | or ⛔ | Any | Any | Boolean | Performs a logical _or_ operation on the truthiness of the input and the parameter and returns it. |
