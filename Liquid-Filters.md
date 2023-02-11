@@ -233,6 +233,36 @@ Outputs
 171.357
 ```
 
+## [modulo](https://shopify.github.io/liquid/filters/modulo/)
+
+⛔ Returns the remainder of a division operation. The number input to the filter is divided by the number passed as a parameter.
+
+If the input is an integer then the output is also an integer, otherwise the output is floating point.
+
+Parameter: the divisor (must no be zero), type _Int_.
+
+Input type: _Int_ or _Float_
+
+Output type: _Int_ or _Float_ (same type as input)
+
+Example:
+
+```text
+{{ 3 | modulo: 2 }}
+{{ 24 | modulo: 7 }}
+{{ 183.357 | modulo: 12 }}
+```
+
+Outputs
+
+```text
+1
+3
+3.357
+```
+
+⚠️ The Liquid documentation for this filter does not state whether the divisor must be an integer. However all the given examples use an integer divisor, implying this may be required. This is the approach taken by the _rpt_ implementation.
+
 ## [plus](https://shopify.github.io/liquid/filters/plus/)
 
 ⛔ Adds the number given as a parameter to the input number and outputs the result.
@@ -267,7 +297,7 @@ Parameter: text to be prepended, type _textish_.
 
 Input type: _textish_
 
-Output type: _text_
+Output type: _Text_
 
 Example:
 
