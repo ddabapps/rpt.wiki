@@ -29,7 +29,7 @@ in BNFish notation:
 
     <placeholder>           ::= "{{" [ <assignment> ] <source> [ <filter-chain> ]
                                   [ ";" ] "}}"
-    <assignment>            ::= <variable> "::="
+    <assignment>            ::= <variable> ":="
     <source>                ::= <variable> | <command> | <literal-value>
                                   | <placeholder>
     <filter-chain>          ::= <filter-pipe> <filter> [ <args-group> ]
