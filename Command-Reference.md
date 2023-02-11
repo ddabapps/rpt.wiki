@@ -14,6 +14,14 @@ Parameter: the value to that is to be converted, _Any_ type.
 
 Return type: _Boolean_
 
+For example, consider the following code where `foo` is a variable:
+
+```text
+{{ bar := @bool < foo ; }}
+```
+
+`bar` will be set to `@true` if `foo` = `42` (i.e. truthy) while `bar` will be set to `@false` if `foo` = `0` (i.e. falsey).
+
 ## @concat
 
 ⛔ Returns a concatenation of all its parameters. Each parameter is converted to text using its data type's default text converter and is then appended to the text to be output. Parameters are processed from left to right, with the text value of the first parameter being the first text in the output.
