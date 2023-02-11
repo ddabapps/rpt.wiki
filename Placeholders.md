@@ -8,7 +8,7 @@ Placeholders are written using a mini language called _Treacle_.
 
 Placeholders are delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder. Placeholders may span more than one line wherever white space is permitted.
 
-The content is made up of one or two parts - the _source_ part and the optional _filter_ part.
+The content is made up of one or two main parts - the _source_ part and the optional _filter_ part. There is a third, optional, _assignment_ part that can be used to set variable values (see below).
 
 ## Source
 
@@ -18,14 +18,12 @@ At its simplest, the placeholder just contains an source part, which is either a
 
 A variable name is an identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. Its value is set at run time in one of four ways:
 
-1. By getting it from an environment variable. An environment variable of the firm `RPTVAR_xxx` creates a variable named `xxx.`
+1. By getting it from an environment variable. An environment variable of the form `RPTVAR_xxx` creates a variable named `xxx.`
 2. By reading it from a variable definition file.
 3. By defining it on the command line.
-4. By defining it within a placeholder using the special [`set-var`](https://github.com/delphidabbler/rpt/wiki/RPT-Filters#set-var) filter. (See below for an explanation of filters).
+4. By defining it within a placeholder using the `:=` operator, for example `{{ var := 42; }}`.
 
-Variables defined in the order given, with any later definition overriding an earlier definition for variables of the same name.
-
-The second option is the simplest to use.
+Variables are defined in the order given, with any later definition overriding an earlier definition for variables of the same name.
 
 The value of the variable is used as the placeholder source.
 
@@ -99,13 +97,45 @@ Here are some placeholders that use parameters:
 
 🗒️ You may use `:` in place of `<` to make the placeholder look more like _Liquid_.
 
+## Assignment
+
+Variables can be given values within placeholders using the `:=` assignment operator. If the variable already exists then its value is overwritten. If the variable does not exist then it is created with the given value. The variable is set to the value of the placeholder's source _before_ passing through any filters.
+
+To apply filters to the source before assigning to a variable use a nested placeholder as the source.
+
+Note that, by default, the value assigned to the variable is passed through any filters and returned from the placeholder as normal. See below for details of how to use the `;` operator to prevent the placeholder from returning anything.
+
+Here are some example assignment placeholders:
+
+1. `{{ foo := 42 }}` - variable `foo` is given the integer value `42`. The placeholder returns `42`.
+2. `{{ foo := 56 ; }}` - variable `foo` is given the integer value `56`. The placeholder returns _Null_.
+3. `{{ bar := "alice" > upcase }}` - variable `bar` is assigned value `alice`. The placeholder returns `ALICE` (assuming `upcase` converts its input to upper case).
+4. `{{ bar := {{ "bob" > upcase }} ; }}` - variable `bar` is assigned value `BOB`. The placeholder returns _Null_.
+
+
 ## Return value & type
 
-Each placeholder returns a value. The value is the output of the last filter in the placeholder, or if there are no filters, the output of the source.
+By default each placeholder returns a value. The value is the output of the last filter in the placeholder, or if there are no filters, the output of the source. However the placeholder can be forced to return a null value by inserting a `;` character before the placeholder's closing `}}`.
 
-The data type of the returned value is that of the last filter's output, or of the source output if there are no filters.
+The data type of the returned value is that of the last filter's output, the source output if there are no filters or null if the output suppression operator (`;`) has been used.
 
-When a placeholder is resolved recursively then the returned data type is used. When a placeholder is called directly from within a document then the data is converted to text using the default text conversion method for the data type. For details of default text conversions see [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types).
+When a placeholder is resolved recursively then the returned data type is used. When a placeholder is called directly from within a document then the data is converted to text using the default text conversion method for the data type. Note that a _Null_ output is rendered as an empty string. For details of other default text conversions see [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types).
+
+In the special case where where a placeholder returns null, false or an empty string, _and_ it is is placed on a line on its own (except for white space), then the whole line will be stripped. For example:
+
+```text
+Lorem
+{{ "" }}
+  {{ @cmd ; }}
+Ipsum
+```
+
+Renders as:
+
+```text
+Lorem
+Ipsum
+```
 
 ## Comments
 
@@ -123,7 +153,7 @@ Line comment
 }}}
 ```
 
-Everything between the opening `{` and closing `}`, inclusive is removed from output. Note that any whitespace surrounding the comment is retained. This means that text like this:
+Everything between the opening `{` and closing `}`, inclusive is removed from output (strictly speaking the placeholder returns _Null_). Note that any whitespace surrounding the comment is retained. This means that text like this:
 
 ```text
 Lorem ipsum {{{ profound comment }}} sit amet.
@@ -131,7 +161,25 @@ Lorem ipsum {{{ profound comment }}} sit amet.
 
 Will be rendered with two spaces between "sit" and "amet".
 
-There is a special case where where if a comment placeholder is placed on a line on its own (except for white space) then the whole line will be stripped.
+Note that, because the comment placeholder returns _Null_, the special case discussed above applies when the placeholder is placed on a line (or lines) on its own: i.e the whole line is deleted. For example:
+
+```text
+Lorem
+{{{ comment 1 }}}
+Ipsum
+  {{{ comment 
+  number
+2 }}}
+Delorum
+```
+
+Renders as
+
+```text
+Lorem
+Ipsum
+Delorum
+```
 
 ## Examples
 
