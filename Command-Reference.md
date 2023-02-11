@@ -163,9 +163,9 @@ Here is an example of unsetting variable `foo`:
 
 ```text
 {{ foo := 42 ; }}
-foo is {{ @if {{ foo > is-null }}, "unset", foo }}
+foo is {{ @if < {{ foo > is-null }}, "unset", foo }}
 {{ foo := @null ; }}
-foo is now {{ @if {{ foo > is-null }}, "unset", foo }}
+foo is now {{ @if < {{ foo > is-null }}, "unset", foo }}
 ```
 
 Assuming filter `is-null` returns true iff its input is _Null_, the above code renders as:
