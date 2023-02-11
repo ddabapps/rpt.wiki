@@ -243,7 +243,7 @@ Notes:
         {{ 42.5 | divided_by: 7 }}
         {{ 42.5 | divided_by: 7.0 | floor }}
 
-3. See also the less complicated _rpt_ `div` (integer division) and `divide` (floating point division) filters.
+3. 👀 See also the less complicated _rpt_ `div` (integer division) and `divide` (floating point division) filters.
 
 ## [downcase](https://shopify.github.io/liquid/filters/downcase/)
 
@@ -353,7 +353,7 @@ Outputs
 
 ⚠️ The Liquid documentation for this filter does not state whether the divisor must be an integer. However all the given examples use an integer divisor, implying this may be required. This is the approach taken by the _rpt_ implementation.
 
-See also the similar _rpt_ `mod` filter.
+👀 See also the similar _rpt_ `mod` filter.
 
 ## [plus](https://shopify.github.io/liquid/filters/plus/)
 
