@@ -275,3 +275,23 @@ This is a simple placeholder: {{ @command > filter }}.
 This works because `{{ "{{" }}` takes the text literal `"{{"` as its source and returns it from the placeholder as `{{`, which replaces the placeholder. The rest of the line after the placeholder is output literally. Note that the `}}` sequence is output literally because it is not matched with an opening `{{`.
 
 The comment placeholder opener, `{{{`, is dealt with similarly using the placeholder `{{ "{{{" }}`.
+
+### Example #6
+
+Say you want to include a blank line in your text if and only if the variable `want-blank` is truthy. Here's a way to use the fact that placeholders on a line of their own delete the line when _Null_ is returned:
+
+```text
+Lorem
+{{ @if < want-blank, "", @null }}
+Ipsum
+```
+
+If `want-blank` is truthy then the placeholder returns an empty string, which means the placeholder is replaced by nothing and the following new line is written, resulting in a blank line. But, when `want-blank` is falsey, the placeholder returns null, causing the placeholder and the line containing it to be deleted.
+
+In fact, because `@if` returns null by default if its third parameter is omitted, the code above can be shortened as follows (although the intent of the code is now less clear):
+
+```text
+Lorem
+{{ @if < want-blank, "" }}
+Ipsum
+```
