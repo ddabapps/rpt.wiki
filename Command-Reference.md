@@ -94,16 +94,19 @@ Return type: _Boolean_
 
 ## @if
 
-⛔ Returns the value of either the 2nd or 3rd parameter depending on the truthiness of the 1st parameter.
+⛔ Returns the value of the 2nd parameter if the 1st parameter is truthy or returns the 3rd parameter otherwise.
+
+This command is equivalent to the `@unless` command with its first parameter logically negated.
 
 Parameters:
+
 1. parameter to test for truthiness, type _Any_.
 2. parameter whose value is returned if parameter 1 is truthy, type _Any_.
 3. parameter whose value is returned if parameter 1 is falsey, type _Any_. (May be omitted, in which case _Null_ is returned.)
 
-Return type: _Any_.
+Return type: _Any_ (The type is that of the returned parameter).
 
-For example, given a variable `us-english`, the following placeholder outputs `color` if `us-english` is truthy or `colour` if `us-english` is falsey:
+For example, given a variable `us-english`, the following placeholder outputs `color` if `us-english` is truthy or `colour` otherwise:
 
 ```text
 {{ @if < us-english,'color','colour' }}
@@ -227,6 +230,26 @@ Parameters: none
 
 Return type: _Boolean_
 
+## @unless
+
+⛔ Returns the value of the 2nd or parameter unless the 1st parameter is truthy in which case the 3rd parameter is output.
+
+This command is equivalent to the `@if` command with its first parameter logically negated.
+
+Parameters:
+
+1. parameter to test for truthiness, type _Any_.
+2. parameter whose value is returned if parameter 1 is falsey, type _Any_.
+3. parameter whose value is returned if parameter 1 is truthy, type _Any_. (May be omitted, in which case _Null_ is returned.)
+
+Return type: _Any_ (Same type as returned parameter).
+
+For example, given a variable `us-english`, the following placeholder outputs `colour` unless `us-english` is truthy in which case `color` is  output:
+
+```text
+{{ @unless < us-english,'colour','color' }}
+```
+
 ## @var
 
 ⛔ Returns the value of the variable whose name is passed as a parameter.
@@ -238,8 +261,8 @@ If the named variable does not exist then `@var` returns _Null_.
 As an aside, this means that you can get the name of a variable from a placeholder by using:
 
 ```text
-  {{ @var < {{ alias }} }}
-  ```
+{{ @var < {{ alias }} }}
+```
 
 where `alias` is a variable whose value is the name of the variable we want! Of course `alias` could be passed through filters to get the desired name.
 
