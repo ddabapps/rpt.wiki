@@ -17,7 +17,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | mod ⛔              | Int        | Int        | Int         | Returns the remainder after dividing the input by the parameter using integer division. The parameter must not be zero. |
 | clamp ⛔            | (min) Numeric, (max) Numeric | Numeric | Numeric | Clamps the input value between (min) and (max). If input is less than (min) then (min) is returned. If input is greater than (max) then (max) is returned. Otherwise input is returned. If all of input, (min) and (max) are type Int then output is also Int, otherwise output has type Float. |
 
-> **NOTE:** `div` and `divide` are both subtlety different to the Liquid `divided_by` filter. Similarly `mod` differs from the Liquid `modulo` filter.
+> **NOTE:** `div` and `divide` are both subtlety different to the Liquid [`divided_by`](https://github.com/delphidabbler/rpt/wiki/Liquid-Filters#divided_by) filter. Similarly `mod` differs from the Liquid [`modulo`](https://github.com/delphidabbler/rpt/wiki/Liquid-Filters#modulo) filter.
 
 ## Text Filters
 
