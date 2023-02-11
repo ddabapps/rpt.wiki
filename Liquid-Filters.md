@@ -4,11 +4,13 @@
 
 ⚒️  _**MORE TO COME: Check back later**_
 
-The filters listed on this page are based on, and have similar syntax and purpose to, [Liquid](https://shopify.github.io/liquid/) filters.
+The filters listed on this page are based on, and have similar syntax and purpose to, [Liquid](https://shopify.github.io/liquid/) filters. They are not guaranteed to work in exactly the same way as the Liquid versions, but they emulate the behaviour as closely as is practical.
 
-> Not all liquid filters will necessarily be implemented. Those filters listed here that are not yet implemented are marked with a ⛔ symbol.
+🗒️ Not all liquid filters will necessarily be implemented.
 
-The examples included with many of the filters are copied from the Liquid documentation.
+🗒️ Those filters listed here that are not yet implemented are marked with a ⛔ symbol.
+
+The examples included with many of the filters are copied or adapted from the Liquid documentation and so use the Liquid `|` pipe and `:` parameter symbols instead of the `>` and `<` symbols normally used by _rpt_.
 
 A link to the original Liquid documentation is included with each filter.
 
