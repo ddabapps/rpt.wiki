@@ -44,8 +44,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | era-name ⛔         | none       | DateTime   | Text         | Full name of era. |
 | era-abbrev ⛔       | none       | DateTime   | Text         | Abbreviated name of era. |
 
-
-## Formatting filters
+## Formatting Filters
 
 | Filter              | Parameters | Input Type | Output Type | Notes |
 |---------------------|------------|------------|-------------|-------|
@@ -55,7 +54,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | fmt-date ⛔         | (x) Text       | DateTime   | Text         | Formats date on input according to format string (x). The format string is the same as that used by the [Delphi Pascal DateTimeToString function](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.DateTimeToString). |
 | int-to-hex ⛔       | (x) Int        | Int        | Text         | Converts input Int to hexadecimal format, with the minimum number of digits specified by (x). Values that are shorter than (x) are left padded with zeros. |
 
-## Type Conversion Filters
+## Type Conversion & Checking Filters
 
 | Filter              | Parameters | Input Type | Output Type | Notes |
 |---------------------|------------|------------|-------------|-------|
@@ -68,6 +67,17 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | to-string ⛔        | none       | Any        | Text | Converts any type to _Text_ in the default format for the type. |
 | to-file ⛔          | none       | Text       | File or Null | Converts the input _Text_ value to a _File_ object, providing the input is a valid file path. _Null_ is returned otherwise. |
 | to-dir ⛔           | none       | Text       | Directory or Null | Converts the input _Text_ value to a _Directory_ object, providing the input is a valid directory path. _Null_ is returned otherwise. |
+| is-null ⛔          | none       | Any        | Boolean | Checks if the type of the input is Null and returns `@true` if so and `@false` if not. |
+| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
+| is-float ⛔         | none        | Any        | Boolean | Checks if the type of the input is Float and returns `@true` if so and `@false` if not. |
+| is-numeric ⛔       | none        | Any        | Boolean | Checks if the type of the input is Numeric (i.e. Int or Float) and returns `@true` if so and `@false` if not. |
+| is-datetime ⛔      | none        | Any        | Boolean | Checks if the type of the input is DateTime and returns `@true` if so and `@false` if not. |
+| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
+| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
+| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
+| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
+| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
+| is-empty ⛔         | none        | Text, Boolean & Null | Boolean | Checks if the input is empty. Returns `@true` if Text input is an empty string, if Boolean input is a `@false` or if input is Null, otherwise returns `@false`. |
 
 ## Unit Conversion Filters
 
@@ -93,7 +103,7 @@ File filters all take a File object as input. They are:
 | file-create-date ⛔ | none       | File       | DateTime    | Date & time file was created. |
 | file-access-date ⛔ | none       | File       | DateTime    | Date & time file was last accessed. |
 
-## Directory filters
+## Directory Filters
 
 Directory filters all take a Directory object as input. They are:
 
@@ -106,7 +116,7 @@ Directory filters all take a Directory object as input. They are:
 | dir-create-date ⛔  | none       | Directory  | Date        | Date & time directory was created. |
 | dir-access-date ⛔  | none       | Directory  | Date        | Date & time directory was last accessed. |
 
-## Comparison & Logical filters
+## Comparison & Logical Filters
 
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
@@ -126,8 +136,6 @@ Directory filters all take a Directory object as input. They are:
 | gte ⛔ | Text, Numeric, & DateTime | Text, Numeric & DateTime | Boolean | Similar to `eq` for each of the given types except that `@true` is returned when the input is greater than or equal to the parameter and `@false` if not. |
 | eq-text ⛔ | Text | Text | Boolean | Performs a case insensitive comparison of the input text with the text parameter and returns `@true` if they  are equal or `@false` if not. |
 | neq-text ⛔ | Text | Text | Boolean | Performs a case insensitive comparison of the input text with the text parameter and returns `@false` if they  are equal or `@true` if not. |
-| is-null ⛔ | none | Any | Boolean | Checks if the type of the input is Null and returns `@true` if so and `@false` if not. |
-| is-empty ⛔ | none | Text, Boolean & Null | Boolean | Checks if the input is empty. Returns `@true` if Text input is an empty string, if Boolean input is a `@false` or if input is Null, otherwise returns `@false`. |
 
 ## Miscellaneous Filters
 
