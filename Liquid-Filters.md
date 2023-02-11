@@ -112,6 +112,49 @@ Fri, Jul 17, 15
 2015
 ```
 
+## [divided_by](https://shopify.github.io/liquid/filters/divided_by/)
+
+⛔ Divides the number on the input by the number passed as a parameter.
+
+The result is of the same type as the divisor (i.e. the parameter). So if the divisor is an integer then the result will be rounded down to the nearest integer. In the case where the divisor is floating point then the result will also be floating point, with no rounding.
+
+Parameter: the divisor (must not be 0), type _Int_ or _Float_
+
+Input type: _Int_ or _Float_
+
+Output type: _Int_ or _Float_ (same as parameter)
+
+Example:
+
+```text
+{{ 20 | divided_by: 7 }}
+{{ 20 | divided_by: 7.0 }}
+{{ 25.5 | divided_by: 8 }}
+{{ 25.5 | divided_by: 8.7 }}
+```
+
+Outputs
+
+```text
+2
+2.8571428571
+3
+2.9310344828
+```
+
+Notes:
+
+1. To force floating point division when the parameter is an integer use an embedded placeholder with the _rpt_ `int-to-float` filter, as follows:
+
+        {{ 20 | divided_by: {{ 7 | int-to-float }} }}
+
+2. Dividing a floating point value by an integer is equivalent to doing a floating point division and taking the floor of the result. So the following two placeholders will return the same result:
+
+        {{ 42.5 | divided_by: 7 }}
+        {{ 42.5 | divided_by: 7.0 | floor }}
+
+3. See also the less complicated _rpt_ `div` (integer division) and `divide` (floating point division) filters.
+
 ## [downcase](https://shopify.github.io/liquid/filters/downcase/)
 
 ⛔ Converts each character of text from the input into lower case.
