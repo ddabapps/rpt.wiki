@@ -44,6 +44,14 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | era ⛔              | none       | DateTime   | Int          | Era number. |
 | era-name ⛔         | none       | DateTime   | Text         | Full name of era. |
 | era-abbrev ⛔       | none       | DateTime   | Text         | Abbreviated name of era. |
+| inc-day ⛔          | Int        | DateTime   | DateTime     | Outputs date from input shifted by number of days specified by parameter. |
+| inc-hour ⛔         | Int        | DateTime   | DateTime     | Outputs date from input shifted by number of hours specified by parameter. |
+| inc-millis ⛔       | Int        | DateTime   | DateTime     | Outputs date from input shifted by number of milliseconds specified by parameter. |
+| inc-minute ⛔       | Int        | DateTime   | DateTime     | Outputs date from input shifted by number of minutes specified by parameter. |
+| inc-month ⛔        | Int        | DateTime   | DateTime     | Outputs date from input shifted by number of months specified by parameter. |
+| inc-second ⛔       | Int        | DateTime   | DateTime     | Outputs date from input shifted by number of seconds specified by parameter. |
+| inc-week ⛔         | Int        | DateTime   | DateTime     | Outputs date from input shifted by number of weeks specified by parameter. |
+| inc-year ⛔         | Int        | DateTime   | DateTime     | Outputs date from input shifted by number of years specified by parameter. |
 
 ## Formatting Filters
 
