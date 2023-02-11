@@ -64,6 +64,38 @@ Outputs
 /my/fancy/url.html
 ```
 
+## [at_least](https://shopify.github.io/liquid/filters/at_least/)
+
+⛔ Limits a number to a minimum value. This filter outputs the larger of the input number and the parameter.
+
+Parameter: minimum number to be output, _Numeric_
+
+Input type: _Numeric_
+
+Output type: _Numeric_ (_Int_ if both the input and parameter have type _Int_, otherwise _Float_.)
+
+Example:
+
+```text
+{{ 4 | at_least: 5 }}
+{{ 4 | at_least: 3 }}
+{{ 5.2 | at_least: 5.1 }}
+{{ 5.2 | at_least: 5.9 }}
+{{ 5.2 | at_least: 6 }}
+{{ 7 | at_least: 6.5 }}
+```
+
+Outputs
+
+```text
+5
+4
+5.2
+5.9
+6.0
+7.0
+```
+
 ## [ceil](https://shopify.github.io/liquid/filters/ceil/)
 
 ⛔ Rounds an input _Float_ up to the nearest whole number.
