@@ -72,11 +72,13 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | is-float ⛔         | none        | Any        | Boolean | Checks if the type of the input is Float and returns `@true` if so and `@false` if not. |
 | is-numeric ⛔       | none        | Any        | Boolean | Checks if the type of the input is Numeric (i.e. Int or Float) and returns `@true` if so and `@false` if not. |
 | is-datetime ⛔      | none        | Any        | Boolean | Checks if the type of the input is DateTime and returns `@true` if so and `@false` if not. |
-| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
-| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
-| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
-| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
-| is-int ⛔           | none        | Any        | Boolean | Checks if the type of the input is Int and returns `@true` if so and `@false` if not. |
+| is-boolean ⛔       | none        | Any        | Boolean | Checks if the type of the input is Boolean and returns `@true` if so and `@false` if not. |
+| is-text ⛔          | none        | Any        | Boolean | Checks if the type of the input is Text and returns `@true` if so and `@false` if not. |
+| is-file ⛔          | none        | Any        | Boolean | Checks if the type of the input is File and returns `@true` if so and `@false` if not. |
+| is-directory ⛔     | none        | Any        | Boolean | Checks if the type of the input is Directory and returns `@true` if so and `@false` if not. |
+| is-url ⛔           | none        | Any        | Boolean | Checks if the type of the input is URL and returns `@true` if so and `@false` if not. |
+| is-array ⛔         | none        | Any        | Boolean | Checks if the type of the input is Array and returns `@true` if so and `@false` if not. |
+| is-os ⛔            | none        | Any        | Boolean | Checks if the type of the input is OS and returns `@true` if so and `@false` if not. |
 | is-empty ⛔         | none        | Text, Boolean & Null | Boolean | Checks if the input is empty. Returns `@true` if Text input is an empty string, if Boolean input is a `@false` or if input is Null, otherwise returns `@false`. |
 
 ## Unit Conversion Filters
