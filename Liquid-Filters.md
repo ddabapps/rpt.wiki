@@ -326,6 +326,71 @@ parker moore
 apple
 ```
 
+## [escape](https://shopify.github.io/liquid/filters/escape/)
+
+⛔ Escapes input text by replacing characters with HTML entities (so that the text is valid for use in HTML). It doesn’t change input that doesn't have anything to escape.
+
+⚠️ Passing already escaped text through `escape` will escape the introductory `&` characters of HTML entities. To avoid this use `escape_once` instead.
+
+🗒️ _rpt_ implementation notes:
+
+1. Only those characters that have special meaning in HTML and XHTML are converted. Other characters that may have equivalent HTML entities are passed through unchanged.
+2. Like _Liquid_, `&#39` is used for single quotes to avoid a potential problem using the symbolic entity `&apos;` with Internet Explorer 🙁.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "Have you read 'James & the Giant Peach'?" | escape }}
+{{ "Tetsuro Takara" | escape }}
+{{ "A &amp; B" | escape }}
+```
+
+Outputs
+
+```text
+Have you read &#39;James &amp; the Giant Peach&#39;?
+Tetsuro Takara
+A &amp;amp; B
+```
+
+## [escape_once](https://shopify.github.io/liquid/filters/escape_once/)
+
+⛔ Escapes input text by replacing characters with HTML entities (so that the text is valid for use in HTML) without changing existing escaped entities. It doesn’t change input that doesn't have anything to escape.
+
+🗒️ _rpt_ implementation notes:
+
+1. Only those characters that have special meaning in HTML and XHTML are converted. Other characters that may have equivalent HTML entities are passed through unchanged.
+2. Like _Liquid_, `&#39` is used for single quotes to avoid a potential problem using the symbolic entity `&apos;` with Internet Explorer 🙁.
+3. Only those symbolic entities defined by W3C are preserved.
+4. Symbolic entities that omit the terminal `;` character are not preserved.
+5. All decimal and hexadecimal numeric entities are preserved.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Examples:
+
+```text
+{{ "1 < 2 & 3" | escape_once }}
+{{ "1 &lt; 2 &amp; 3" | escape_once }}
+```
+
+Outputs
+
+```text
+1 &lt; 2 &amp; 3
+1 &lt; 2 &amp; 3
+```
+
 ## [floor](https://shopify.github.io/liquid/filters/floor/)
 
 ⛔ Rounds an input _Float_ down to the nearest whole number.
