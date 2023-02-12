@@ -41,6 +41,8 @@ When the source is a literal value then it's value is the value itself. What's t
 
 There are two types of literal value: text and numeric.
 
+🗒️ Behind the scenes, literal value sources are converted into objects of the related data type. For a data type T, and a literal value L, the literal value is an alias for `{{ @construct < T,L }}`
+
 #### Text literals
 
 Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it must be preceded by a backslash `\` character (`\'` or `\"`). Similarly to enter a backslash it must be doubled (`\\`).
@@ -53,7 +55,7 @@ The value of a text literal is used as the placeholder source after replacing an
 
 #### Numeric literals
 
-Numeric literals decimal numbers that may be integers, such as `42`, or real (floating point) numbers such as `-42.56`. To force a whole number to be treated as a real number, include a decimal point followed by a zero, so `42` is an integer while `42.0` is a real number.
+Numeric literals are decimal numbers that may be integers, such as `42`, or real (floating point) numbers such as `-42.56`. To force a whole number to be treated as a real number, include a decimal point followed by a zero, so `42` is an integer while `42.0` is a real number.
 
 Real numbers may also be entered in scientific format, for example `0.56e-42` and `10E6`. Either `E` or `e` can be used to prefix the exponent.
 
