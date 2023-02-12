@@ -27,7 +27,7 @@ All data types are immutable.
 
 ☆ In addition to the constructor parameters listed in the table above, all data types have a copy constructor that takes an instance of the data type and creates a copy of it.
 
-⚠️ The _OS_ and _Null_ data types are singletons, i.e. only one instance of each object exists. The first call to `@os` or `@null` respectively creates the appropriate singleton instance. Subsequent calls to `@os` and `@null` simply return the same instance.
+⚠️ The _OS_ and _Null_ data types are singletons, i.e. only one instance of each object exists. The first call to `@os` or `@null` respectively creates the appropriate singleton instance. Subsequent calls to `@os` and `@null` simply return the same instance. The copy constructors for these types simply return the singleton instance.
 
 🗒️ The pseudo type _Number_ is used in the documentation. It is used to mean either an _Int_ or a _Float_.
 
