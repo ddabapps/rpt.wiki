@@ -575,7 +575,55 @@ Outputs
 Some fruit: apples, oranges, and bananas
 ```
 
-## [rstrip](https://shopify.github.io/liquid/filters/rstrip/)
+## [remove](https://shopify.github.io/liquid/filters/remove/)
+
+⛔ Removes every occurrence of the substring specfied in the parameter from the input string.
+
+Parameter: text to be removed, type _Textish_
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "I strained to see the train through the rain!" | remove: "rain" }}
+```
+
+Outputs
+
+```text
+I sted to see the t through the !
+```
+
+🗒 The _Liquid_ documentation has nothing to say about whether the text to be removed is case sensitive.
+
+## [remove_first](https://shopify.github.io/liquid/filters/remove_first/)
+
+⛔ Removes only the first occurrence of the substring specfied in the parameter from the input string.
+
+Parameter: text to be removed, type _Textish_
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "I strained to see the train through the rain!" | remove_first: "rain" }}
+```
+
+Outputs
+
+```text
+I sted to see the train through the rain!
+```
+
+🗒 The _Liquid_ documentation has nothing to say about whether the text to be removed is case sensitive.
+
+[rstrip](https://shopify.github.io/liquid/filters/rstrip/)
 
 ⛔ Removes all whitespace (tabs, spaces, and newlines) from the right side of input text. It does not affect spaces between words.
 
