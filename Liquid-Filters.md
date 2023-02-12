@@ -497,6 +497,36 @@ Outputs
 
 👀 See also the similar _rpt_ `mod` filter.
 
+## [newline_to_br](https://shopify.github.io/liquid/filters/newline_to_br/)
+
+⛔ Inserts an HTML line break (`<br />`) in front of each newline (`\n`) in a string.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "Lorem\nIpsum\nDelor" | newline_to_br }}
+```
+
+Outputs
+
+```text
+Lorem<br />
+Ipsum<br />
+Delor
+```
+
+where there is a newline after each `<br />`
+
+⚠️ This filter only works when the newline character is `\n`. If newlines are `\r\n` then the filter will interpose `<br />` between the `\r` and the `\n`. The _rpt_ `replace-newlines` filter can help here. For example the following placeholder places the `<br />` before `\r\n`:
+
+    {{ "Lorem\r\nIpsum\r\nDelor" | replace-newlines: "<br />\r\n" }}
+
 ## [plus](https://shopify.github.io/liquid/filters/plus/)
 
 ⛔ Adds the number given as a parameter to the input number and outputs the result.
