@@ -417,6 +417,28 @@ Outputs:
 183
 ```
 
+## [lstrip](https://shopify.github.io/liquid/filters/lstrip/)
+
+⛔ Removes all whitespace (tabs, spaces, and newlines) from the left side of input text. It does not affect spaces between words.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "          So much room for activities          " | lstrip }}!
+```
+
+Output
+
+```text
+So much room for activities          !
+```
+
 ## [minus](https://shopify.github.io/liquid/filters/minus/)
 
 ⛔ Subtracts the number given as a parameter from the input number and outputs the result.
@@ -523,6 +545,28 @@ Outputs
 Some fruit: apples, oranges, and bananas
 ```
 
+## [rstrip](https://shopify.github.io/liquid/filters/rstrip/)
+
+⛔ Removes all whitespace (tabs, spaces, and newlines) from the right side of input text. It does not affect spaces between words.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "          So much room for activities          " | rstrip }}!
+```
+
+Output
+
+```text
+          So much room for activities!
+```
+
 ## [round](https://shopify.github.io/liquid/filters/round/)
 
 ⛔ Rounds an input _Float_ off to the nearest whole number or, if an argument is provided, to the specified number of decimal places.
@@ -547,6 +591,28 @@ Output:
 1
 3
 183.36
+```
+
+## [strip](https://shopify.github.io/liquid/filters/strip/)
+
+⛔ Removes all whitespace (tabs, spaces, and newlines) from both the left and right sides of input text. It does not affect spaces between words.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "          So much room for activities          " | strip }}!
+```
+
+Output
+
+```text
+So much room for activities!
 ```
 
 ## [times](https://shopify.github.io/liquid/filters/times/)
