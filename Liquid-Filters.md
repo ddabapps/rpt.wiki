@@ -499,7 +499,9 @@ Outputs
 
 ## [newline_to_br](https://shopify.github.io/liquid/filters/newline_to_br/)
 
-⛔ Inserts an HTML line break (`<br />`) in front of each newline (`\n`) in a string.
+⛔ Inserts an HTML line break (`<br />`) in front of each newline in a string.
+
+🗒 The _Liquid_ documentation states that a newline is a `\n` character, but the _rpt_ implementation supports `\n`, `\r` & `\r\n` newline sequences, providing they are consistent throughout the text.
 
 Parameters: none
 
@@ -510,7 +512,7 @@ Output type: _Text_
 Example:
 
 ```text
-{{ "Lorem\nIpsum\nDelor" | newline_to_br }}
+{{ "Lorem\r\nIpsum\r\nDelor" | newline_to_br }}
 ```
 
 Outputs
@@ -521,11 +523,13 @@ Ipsum<br />
 Delor
 ```
 
-where there is a newline after each `<br />`
+⚠️ As noted, this filter only works when the newline characters are consistent throughout the text. If this is not the case then the _rpt_ `replace-newlines` filter can be used to ensure newlines are consistent. For example the following placeholder replaces both the `\n` and `\r\n` newlines with `<br />\r\n`:
 
-⚠️ This filter only works when the newline character is `\n`. If newlines are `\r\n` then the filter will interpose `<br />` between the `\r` and the `\n`. The _rpt_ `replace-newlines` filter can help here. For example the following placeholder places the `<br />` before `\r\n`:
+    {{ "Lorem\nIpsum\r\nDelor" | replace-newlines: "\r\n" | newline_to_br }}
 
-    {{ "Lorem\r\nIpsum\r\nDelor" | replace-newlines: "<br />\r\n" }}
+🗒 `newline_to_br` always uses the XHTML compliant `<br />` tag. If you want to use the HTML 4 & HTML 5 `<br>` tag instead then `replace-newlines` can help once again. Use:
+
+    {{ "Lorem\nIpsum\r\nDelor" | replace-newlines: "<br>\r\n" }}
 
 ## [plus](https://shopify.github.io/liquid/filters/plus/)
 
