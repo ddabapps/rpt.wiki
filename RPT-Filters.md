@@ -24,7 +24,8 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
 | capitalize-first ⛔ | none | Text | Text | Makes the first character of the input text string capitalized and outputs the result. Leaves the rest of the input unchanged. See also the similar, but different, Liquid [`capitalize`](https://github.com/delphidabbler/rpt/wiki/Liquid-Filters#capitalize) filter. |
-| replace-newlines ⛔ | Text | Text | Text | Replaces all newlines in input text with text passed in parameter. Newlines of form LF, CR & CRLF are all replaced. E.g. to standardise on Windows CRLF new lines set parameter to `"\r\n"`.|
+| newline-chars ⛔ | none | Text | Text | Detects type of newline character(s) used in input text, if any, and writes them to output. First newline found is assumed to be used consistently throughout text. Return value can be any of `\n`, `\r`, `\r\n` or, if text doesn't contain a newline, an empty string. |
+| replace-newlines ⛔ | Text | Text | Text | Replaces all newline character(s) in input text with text passed in parameter. Newlines of form LF, CR & CRLF are all replaced. E.g. to standardise on Windows CRLF new lines set parameter to `"\r\n"`.|
 | reverse-str ⛔ | none | Text | Text | Reverses text read from input. |
 
 ## Date Filters
