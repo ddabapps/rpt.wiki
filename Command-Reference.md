@@ -22,6 +22,8 @@ For example, consider the following code where `foo` is a variable:
 
 `bar` will be set to `@true` if `foo` = `42` (i.e. truthy) while `bar` will be set to `@false` if `foo` = `0` (i.e. falsey).
 
+🗒️ `{{ @bool < param }}` is shorthand for `{{ @construct < "Boolean",param }}`
+
 ## @concat
 
 ⛔ Returns a concatenation of all its parameters. Each parameter is converted to text using its data type's default text converter and is then appended to the text to be output. Parameters are processed from left to right, with the text value of the first parameter being the first text in the output.
@@ -220,6 +222,8 @@ foo is 42
 foo is now unset
 ```
 
+🗒️ `{{ @null }}` is shorthand for `{{ @construct < "Null" }}`
+
 ## @os
 
 ⛔ Returns an object giving information about the operating system on which the program is being run.
@@ -231,6 +235,8 @@ The default string value is a description of the Windows version.
 Parameters: none
 
 Return type: _OS_
+
+🗒️ `{{ @os }}` is shorthand for `{{ @construct < "OS" }}`
 
 ## @out-file
 
