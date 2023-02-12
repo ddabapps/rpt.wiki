@@ -202,6 +202,61 @@ Fri, Jul 17, 15
 2015
 ```
 
+## [default](https://shopify.github.io/liquid/filters/default/)
+
+⛔ Provides a default value for any input with no assigned value. The filter's parameter is output if the input is _Null_, false, or is the empty string.
+
+To allow the input to be false, and have that value not replaced with the default value, set the optional second parameter to true.
+
+Parameters: 
+
+1. The default value to use, type _Any_.
+2. Flag indicating whether to pass Boolean false values on input to output without replacement with the default value. Type _Boolean_. Optional: default is `@false`.
+
+Input type: _Any_
+
+Output type: _Any_
+
+⚠️ In Liquid (from v5.0.0) the optional 2nd parameter has to be named `allow_false`. Since _Treacle_ does not support named parameters, the Boolean parameter must be specified without naming it.
+
+Examples
+
+In this first example `product_price` starts off undefined, so the default value is used. is not defined, so the default value is used. `product_price` is then given a value so that value. Finally `product_price` is set to the empty string the default value is again used.
+
+```text
+{{ product_price | default: 2.99 }}
+{{ product_price := 4.99; }}
+{{ product_price | default: 2.99 }}
+{{ product_price := ""; }}
+{{ product_price | default: 2.99 }}
+```
+
+Outputs
+
+```text
+2.99
+4.99
+2.99
+```
+
+The following shows how to allow false to be passed through from input to output. In the 1st placeholder the input of `@false` causes the default value to be used. The 2nd placeholder passes `@false` through to output. The third placeholder once again outputs the default because the empty string is input: the 2nd parameter has no effect in this case.
+
+```text
+{{ @false | default: true }}
+{{ @false | default: true, true }}
+{{ "" | default: true, true }}
+```
+
+Outputs
+
+```text
+1
+0
+1
+```
+
+🗒️ _Treacle_ renders Boolean true and false as `1` and `0` respectively while _Liquid_ renders the values as `true` and `false`.
+
 ## [divided_by](https://shopify.github.io/liquid/filters/divided_by/)
 
 ⛔ Divides the number on the input by the number passed as a parameter.
