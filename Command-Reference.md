@@ -42,6 +42,40 @@ For example:
 
 returns `42FOO56.9` (assuming that `to_upper` is a filter that converts its input to upper case).
 
+## @construct
+
+⛔ Constructs and returns a new data object of a given type.
+
+Parameters
+
+1. The name of the type of object to be constructed. Must be the name of a supported type - see [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) for a list. Case is ignored. Type _Text_.
+2. Zero or more parameters to be passed to the constructor for the required data type. The number and type of parameters depends on the required object's data type.
+
+Return type: the type of the object being constructed.
+
+Examples
+
+```text
+{{ t := @construct("Text","Lorem ipsum") ; }}
+{{ f := @construct("File","C:\alice\bob\clara.txt") ; }}
+{{ d := @construct("DateTime", 2023,02,10,13,34) ; }}
+{{ t }} : {{ f > file-name }} : {{ d | month-name }}
+```
+
+Outputs
+
+```text
+Lorem ipsum : clara.txt : February
+```
+
+🗒️ Notes
+
+1. Using `@construct` to construct a _Text_ object as shown above is not strictly necessary since a literal string can simply be assigned to the variable, as in `{{ t := "Lorem ipsum"; }}`. However, behind the scenes _rpt_ translates the string literal assignment into a call to `@construct`. Other simple types, e.g. _Int_ and _Boolean_ can be easily constructed by direct assignment of a literal value, but more complex types, e.g. _File_ and _DateTime_, can only be constructed by calling `@construct`.
+
+2. Some filters can also be used to construct complex objects on the fly. For example, the following placeholder creates a _Directory_ object:
+
+        {{ d := {{ "C:\alice\bob" > to-dir }} ; }}
+
 ## @echo
 
 ⛔ Returns the value of its sole parameter.
