@@ -623,7 +623,7 @@ I sted to see the train through the rain!
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be removed is searched for case sensitively. The _rpt_ implementation assumes case is significant.
 
-[replace](https://shopify.github.io/liquid/filters/replace/)
+## [replace](https://shopify.github.io/liquid/filters/replace/)
 
 ⛔ Replaces every occurrence in input of the text in the first argument with the text in the second argument.
 
@@ -650,7 +650,7 @@ Take your protein pills and put your helmet on
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be replaced is searched for case sensitively. The _rpt_ implementation assumes case is significant.
 
-[replace_first](https://shopify.github.io/liquid/filters/replace_first/)
+## [replace_first](https://shopify.github.io/liquid/filters/replace_first/)
 
 ⛔ Replaces only the first occurrence in input of the text in the first argument with the text in the second argument.
 
@@ -666,7 +666,7 @@ Output type: _Text_
 Example
 
 ```text
-{{ "Take my protein pills and put my helmet on" | replace: "my", "your" }}
+{{ "Take my protein pills and put my helmet on" | replace_first: "my", "your" }}
 ```
 
 Outputs
