@@ -186,6 +186,22 @@ Parameters: none
 
 Return type: _Directory_
 
+## @newline
+
+⛔ Returns the default newline character sequence for the operating system, i.e. `\r\n` for Windows and `\n` for Linux/Unix based systems.
+
+Parameters: none
+
+Return type: _Text_
+
+The following example shows how to append the system newline to text:
+
+    {{ "Lorem ipsum" > append < {{ @newline }} }}
+
+This second example shows how to ensure all newlines in an included file are correct for the operating system:
+
+    {{ @include < "c:\myfile.txt" > replace-newlines < {{ @newline }} }}
+
 ## @now
 
 ⛔ Returns the date and time that _rpt_ was executed.
