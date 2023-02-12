@@ -623,7 +623,7 @@ I sted to see the train through the rain!
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be removed is case sensitive.
 
-[rstrip](https://shopify.github.io/liquid/filters/rstrip/)
+## [rstrip](https://shopify.github.io/liquid/filters/rstrip/)
 
 ⛔ Removes all whitespace (tabs, spaces, and newlines) from the right side of input text. It does not affect spaces between words.
 
