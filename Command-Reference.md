@@ -61,7 +61,7 @@ Examples
 {{ t := @construct < "Text", "Lorem ipsum" ; }}
 {{ f := @construct < "File", "C:\alice\bob\clara.txt" ; }}
 {{ d := @construct < "DateTime", 2023,02,10,13,34 ; }}
-{{ t }} : {{ f > file-name }} : {{ d | month-name }}
+{{ t }} : {{ f > fs-name }} : {{ d | month-name }}
 ```
 
 Outputs
