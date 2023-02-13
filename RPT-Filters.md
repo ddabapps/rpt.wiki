@@ -112,35 +112,22 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | c-to-k ⛔           | none       | Int or Float | Float or Null | Converts the input number from degrees Centigrade to Kelvin. If the input value is less than -273.15℃ then _Null_ is returned. |
 | k-to-c ⛔           | none       | Int or Float | Float or Null | Converts the input number from Kelvin to degrees Centigrade. If the input value is less than 0K then _Null_ is returned. |
 
-## File Filters
+## File System Filters
 
-File filters all take a File object as input. They are:
+File system filters operate of _File_ and/or _Directory_ objects.
 
-| Filter              | Parameters | Input Type | Output Type | Notes |
-|---------------------|------------|------------|-------------|-------|
-| file-name ⛔        | none       | File       | Text        | File name without path. |
-| file-path ⛔        | none       | File       | Text        | Full path to file. This is the _File_ default text. |
-| file-dir ⛔         | none       | File       | Directory   | Directory containing file. |
-| file-ext ⛔         | none       | File       | Text        | File extension, if any. |
-| file-base-name ⛔   | none       | File       | Text        | File name without path or extension. |
-| file-drive ⛔       | none       | File       | Text        | Drive on which file is located (returns empty string unless OS is Windows) |
-| file-mod-date ⛔    | none       | File       | DateTime    | Date & time file was last modified. |
-| file-create-date ⛔ | none       | File       | DateTime    | Date & time file was created. |
-| file-access-date ⛔ | none       | File       | DateTime    | Date & time file was last accessed. |
-
-## Directory Filters
-
-Directory filters all take a Directory object as input. They are:
-
-| Filter              | Parameters | Input Type | Output Type | Notes |
-|---------------------|------------|------------|-------------|-------|
-| dir-name ⛔         | none       | Directory  | Text        | Name of directory without path. |
-| dir-path ⛔         | none       | Directory  | Text        | Full path to directory. This is the _Directory_ default text. |
-| dir-parent ⛔       | none       | Directory  | Directory   | Directory's parent directory. _Null_ if directory has no parent. |
-| dir-drive ⛔        | none       | Directory  | Text        | Drive on which directory is located (returns empty string unless OS is Windows) |
-| dir-mod-date ⛔     | none       | Directory  | Date        | Date & time directory was last modified. |
-| dir-create-date ⛔  | none       | Directory  | Date        | Date & time directory was created. |
-| dir-access-date ⛔  | none       | Directory  | Date        | Date & time directory was last accessed. |
+| Filter | Parameters | Input Type | Output Type | Notes |
+|--------|------------|------------|-------------|-------|
+| fs-path ⛔ | none | File or Directory | Text | Full path to file or directory. 🗒 This is the default text for _File_ and _Directory_ objects. |
+| fs-name ⛔ | none | File or Directory | Text | Name of file or directory without path. |
+| fs-parent ⛔ | none | File or Directory | Directory | Parent directory of file of directory. |
+| fs-extension ⛔ | none | File or Directory | Text | Extension or file or directory. Empty string if no extension present. |
+| fs-base-name ⛔ | none | File or Directory | Text | Name of file or directory without path or extension. |
+| fs-drive ⛔ | none | File or Directory | Text | Drive on which file or directory is located (empty string on Linux/Unix based systems). |
+| fs-share ⛔ | none | File or Directory | Text | Name of network share on which file or directory is located (empty string on Linux/Unix based systems). |
+| fs-mod-date ⛔ | none | File or Directory | DateTime | Date & time file or directory was last modified. |
+| fs-create-date ⛔ | none | File or Directory | DateTime | Date & time file or directory was created. |
+| fs-access-date ⛔ | none | File or Directory | DateTime | Date & time file or directory was last accessed. |
 
 ## Comparison & Logical Filters
 
