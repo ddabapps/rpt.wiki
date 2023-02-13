@@ -137,7 +137,7 @@ Directory filters all take a Directory object as input. They are:
 | dir-name ⛔         | none       | Directory  | Text        | Name of directory without path. |
 | dir-path ⛔         | none       | Directory  | Text        | Full path to directory. This is the _Directory_ default text. |
 | dir-parent ⛔       | none       | Directory  | Directory   | Directory's parent directory. _Null_ if directory has no parent. |
-| dir-drive ⛔       | none       | File       | Text        | Drive on which directory is located (returns empty string unless OS is Windows) |
+| dir-drive ⛔        | none       | Directory  | Text        | Drive on which directory is located (returns empty string unless OS is Windows) |
 | dir-mod-date ⛔     | none       | Directory  | Date        | Date & time directory was last modified. |
 | dir-create-date ⛔  | none       | Directory  | Date        | Date & time directory was created. |
 | dir-access-date ⛔  | none       | Directory  | Date        | Date & time directory was last accessed. |
