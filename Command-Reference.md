@@ -6,6 +6,34 @@ All predefined `@` commands are listed here.
 
 > Command labelled ⛔ are not yet implemented.
 
+## @array
+
+⛔ Creates an array with an element for each parameter.
+
+Parameters: zero or more parameters, all of which must be the same type, where that type can be any type except _OS_ and _Null_.
+
+Output type: _Array_
+
+For example, the following placeholders return arrays of Text, Int and File objects, and finally an empty array.
+
+```text
+{{ @array < "Lorem", "ipsum", "delor" }}
+{{ @array < 1, 2, 3, 4, 5 }}
+{{ @array < {{ @construct < "File","c:\foo\bar.txt" }}, {{ @construct < "File","c:\alice\bob.txt" }} }}
+{{ @array }}
+```
+
+The output of the above placeholders is:
+
+```text
+["Lorem", "ipsum", "delor"]
+[1, 2, 3, 4, 5]
+["c:\foo\bar.txt", "c:\alice\bob.txt"]
+[]
+```
+
+🗒 `@array < a,b,c` is a shorthand for `@construct "Array", a,b,c`
+
 ## @bool
 
 ⛔ Converts the parameter into a Boolean value, depending on the parameter's truthiness. Truthy and falsy values for different types are described on the [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) page.
