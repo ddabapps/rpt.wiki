@@ -842,6 +842,8 @@ Example:
 
 ```text
 {{ "Ground control to Major Tom." | truncatewords: 3 }}
+{{ "Ground control to Major Tom." | truncatewords: 3, "--" }}
+{{ "Ground control to Major Tom." | truncatewords: 3, "" }}
 {{ "Ground control to Major Tom." | truncatewords: 3, " …" }}
 ```
 
@@ -849,9 +851,9 @@ Outputs
 
 ```text
 Ground control to...
-Ground control, and so on
-Ground control to Ma
-Ground control to M…
+Ground control to--
+Ground control to
+Ground control to …
 ```
 
 ## [upcase](https://shopify.github.io/liquid/filters/upcase/)
