@@ -128,6 +128,20 @@ Parameters: none
 
 Return type: _Boolean_
 
+## @file-path-sep
+
+Returns the file path separator used by the operating system. This is `\` on Windows and `/` on Unix/Linux based systems.
+
+Parameters: none
+
+Return type: _Text_
+
+In the following example directory `foo` and subdirectory `bar` are joined together into a relative path:
+
+    {{ "foo" > append < {{ @file-path-sep }} > append < "bar" }}
+
+This placeholder resolves as `foo\bar` on Windows and `foo/bar` on Linux.
+
 ## @if
 
 ⛔ Returns the value of the 2nd parameter if the 1st parameter is truthy or returns the 3rd parameter otherwise.
