@@ -359,6 +359,8 @@ Tetsuro Takara
 A &amp;amp; B
 ```
 
+💡 INFO TO HELP IMPLEMENT: see `escape_once` below.
+
 ## [escape_once](https://shopify.github.io/liquid/filters/escape_once/)
 
 ⛔ Escapes input text by replacing characters with HTML entities (so that the text is valid for use in HTML) without changing existing escaped entities. It doesn’t change input that doesn't have anything to escape.
@@ -390,6 +392,13 @@ Outputs
 1 &lt; 2 &amp; 3
 1 &lt; 2 &amp; 3
 ```
+
+💡 INFO TO HELP IMPLEMENT:
+
+* [Reserved characters](https://developer.mozilla.org/en-US/docs/Glossary/Entity)
+* [List of all symbolic entities](https://html.spec.whatwg.org/entities.json)
+* Lack of terminal `;`is a parse error.
+* Numeric entity format is `&#nnnn;` or `&#xhhhh;` where `nnnn` is the code point in decimal form, and `hhhh` is the code point in hexadecimal form.
 
 ## [floor](https://shopify.github.io/liquid/filters/floor/)
 
