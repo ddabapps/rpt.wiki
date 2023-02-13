@@ -751,6 +751,30 @@ Output
 So much room for activities!
 ```
 
+## [strip_newlines](https://shopify.github.io/liquid/filters/strip_newlines/)
+
+Removes any newline characters (line breaks) from the input string.
+
+🗒 In the _rpt_ implementation any of the newline sequences `\n`, `\r` & `\r\n` are removed.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "Alice\r\nand\nBob"|}}
+```
+
+Outputs
+
+```text
+AliceandBob
+```
+
 ## [times](https://shopify.github.io/liquid/filters/times/)
 
 ⛔ Multiplies the number given as a parameter by the input number and outputs the result.
