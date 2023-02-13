@@ -800,6 +800,34 @@ Outputs
 180.31
 2200.284
 ```
+## [truncate](https://shopify.github.io/liquid/filters/truncate/)
+
+Shortens a string down to the number of characters passed as the first parameter. If the specified number of characters is less than the length of the string, the text specified in the second parameter is appended to the string and is included in the character count.
+
+The second parameter can be omitted, in which case an ellipsis is appended.
+
+The display of any trailing characters can be avoided by passing an empty string as the second parameter.
+
+🗒 The _Liquid_ documentation describes the default appendix as the ellipsis character (`…`), but the related example shows the default ellipsis as being composed of 3 dots (`...`). The _rpt_ implementation follows that example and uses 3 dot characters by default. The 4th line of the example below shows the true ellipsis character being used.
+
+Example:
+
+```text
+{{ "Ground control to Major Tom." | truncate: 20 }}
+{{ "Ground control to Major Tom." | truncate: 25, ", and so on" }}
+{{ "Ground control to Major Tom." | truncate: 20, "" }}
+{{ "Ground control to Major Tom." | truncate: 20, "…" }}
+```
+
+Outputs
+
+```text
+Ground control to...
+Ground control, and so on
+Ground control to Ma
+Ground control to M…
+```
+
 
 ## [upcase](https://shopify.github.io/liquid/filters/upcase/)
 
