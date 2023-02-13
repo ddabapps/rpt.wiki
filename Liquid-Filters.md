@@ -828,6 +828,31 @@ Ground control to Ma
 Ground control to M…
 ```
 
+## [truncatewords](https://shopify.github.io/liquid/filters/truncatewords/)
+
+Shortens a string down to the number of words passed as the first parameter. If the specified number of words is less than the number of words in the string, the text specified in the second parameter is appended to the string.
+
+The second parameter can be omitted, in which case an ellipsis is appended.
+
+The display of any trailing characters can be avoided by passing an empty string as the second parameter.
+
+🗒 The _Liquid_ documentation describes the default appendix as the ellipsis character (`…`), but the related example shows the default ellipsis as being composed of 3 dots (`...`). The _rpt_ implementation follows that example and uses 3 dot characters by default. The 4th line of the example below shows the true ellipsis character being used.
+
+Example:
+
+```text
+{{ "Ground control to Major Tom." | truncatewords: 3 }}
+{{ "Ground control to Major Tom." | truncatewords: 3, " …" }}
+```
+
+Outputs
+
+```text
+Ground control to...
+Ground control, and so on
+Ground control to Ma
+Ground control to M…
+```
 
 ## [upcase](https://shopify.github.io/liquid/filters/upcase/)
 
