@@ -221,7 +221,7 @@ Output type: _Any_
 
 Examples
 
-In this first example `product_price` starts off undefined, so the default value is used. is not defined, so the default value is used. `product_price` is then given a value so that value. Finally `product_price` is set to the empty string the default value is again used.
+In this first example `product_price` starts off undefined, so the default value is used. `product_price` is then given a value so that value is used. Finally `product_price` is set to the empty string the default value is again used.
 
 ```text
 {{ product_price | default: 2.99 }}
