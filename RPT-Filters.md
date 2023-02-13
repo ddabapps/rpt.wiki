@@ -27,7 +27,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | newline-chars ⛔ | none | Text | Text | Detects type of newline character(s) used in input text, if any, and writes them to output. First newline found is assumed to be used consistently throughout text. Return value can be any of `\n`, `\r`, `\r\n` or, if text doesn't contain a newline, an empty string. |
 | replace-newlines ⛔ | Text | Text | Text | Replaces all newline character(s) in input text with text passed in parameter. Newlines of form LF, CR & CRLF are all replaced. E.g. to standardise on Windows CRLF new lines set parameter to `"\r\n"`.|
 | fixup-newlines ⛔ | none | Text| Text | Replaces all newline sequences in the input text with the correct newline for the operating system, i.e. `\r\n` in Windows or `\n` on Unix/Linux based systems. |
-| fixup-file-paths | none | Text | Text | Replaces all file path separators in the input with the correct separators for the operating system, i.e. `\` on Windows or `/` on Unix/Linux based systems. |
+| fixup-file-paths ⛔ | none | Text | Text | Replaces all file path separators in the input with the correct separators for the operating system, i.e. `\` on Windows or `/` on Unix/Linux based systems. |
 | reverse-str ⛔ | none | Text | Text | Reverses text read from input. |
 
 ## Date Filters
