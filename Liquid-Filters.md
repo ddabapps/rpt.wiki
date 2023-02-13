@@ -890,3 +890,50 @@ Outputs
 PARKER MOORE
 APPLE
 ```
+
+## [url_decode](https://shopify.github.io/liquid/filters/url_decode/)
+
+⛔ Decodes a string that has been encoded as a URL.
+
+Spaces are decoded correctly regardless of whether they were encoded as `+` or `%20`.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "%27Go%21%27+said+Alice" | url_decode }}
+{{ "%27Stop%21%27%20said%20Bob" | url_decode }}
+```
+
+Outputs
+
+```text
+'Go!' said Alice
+'Stop!' said Bob
+```
+
+## [url_encode](https://shopify.github.io/liquid/filters/url_encode/)
+
+⛔ Converts any URL-unsafe characters in a string into percent-encoded characters, except that spaces are encoded into `+` signs instead of being percent-encoded.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+```text
+{{ "john@example.com" | url_encode }}
+{{ "Tetsuro Takara" | url_encode }}
+```
+
+```text
+john%40example.com
+Tetsuro+Takara
+```
+
