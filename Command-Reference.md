@@ -150,19 +150,26 @@ For example, given a variable `us-english`, the following placeholder outputs `c
 
 ## @include
 
-⛔ Returns the content of the file whose name is passed as a parameter. The included file may contain placeholders.
+⛔ Returns the content of the file whose name or object is passed as a parameter. If the included file contains placeholders they are evaluated and resolved before `@include` returns.
 
-Parameters: file name, type _Text_.
+Parameters: type _Text_ (file name) or _File_ object.
 
 Return type: _Text_
 
 ## @include-relative
 
-⛔ Returns the content of the file whose name, relative to the project directory (see `@project-dir`), is passed as a parameter. The included file may contain placeholders.
+⛔ Returns the content of the file whose name, relative to the project directory, is passed as a parameter. If the included file contains placeholders they are evaluated and resolved before `@include-relative` returns.
 
-Parameters: file name, type _Text_.
+Parameters: relative file name, type _Text_.
 
 Return type: _Text_
+
+🗒 `@include-relative` is effectively shorthand for:
+
+    {{ file := @construct < "File", {{ @project-dir }}, rel-path ; }}
+    {{ @include < file }}
+
+where `rel-path` is the relative file name passed as a parameter.
 
 ## @in-file
 
