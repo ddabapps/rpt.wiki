@@ -123,6 +123,7 @@ File filters all take a File object as input. They are:
 | file-dir ⛔         | none       | File       | Directory   | Directory containing file. |
 | file-ext ⛔         | none       | File       | Text        | File extension, if any. |
 | file-base-name ⛔   | none       | File       | Text        | File name without path or extension. |
+| file-drive ⛔       | none       | File       | Text        | Drive on which file is located (returns empty string unless OS is Windows) |
 | file-mod-date ⛔    | none       | File       | DateTime    | Date & time file was last modified. |
 | file-create-date ⛔ | none       | File       | DateTime    | Date & time file was created. |
 | file-access-date ⛔ | none       | File       | DateTime    | Date & time file was last accessed. |
@@ -136,6 +137,7 @@ Directory filters all take a Directory object as input. They are:
 | dir-name ⛔         | none       | Directory  | Text        | Name of directory without path. |
 | dir-path ⛔         | none       | Directory  | Text        | Full path to directory. This is the _Directory_ default text. |
 | dir-parent ⛔       | none       | Directory  | Directory   | Directory's parent directory. _Null_ if directory has no parent. |
+| dir-drive ⛔       | none       | File       | Text        | Drive on which directory is located (returns empty string unless OS is Windows) |
 | dir-mod-date ⛔     | none       | Directory  | Date        | Date & time directory was last modified. |
 | dir-create-date ⛔  | none       | Directory  | Date        | Date & time directory was created. |
 | dir-access-date ⛔  | none       | Directory  | Date        | Date & time directory was last accessed. |
