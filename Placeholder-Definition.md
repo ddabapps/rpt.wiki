@@ -2,6 +2,8 @@
 
 > ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️
 
+## Description
+
 A _Treacle_ place holder has the following form:
 
     {{ source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN }}
@@ -25,7 +27,9 @@ There can be zero or more filters chained together. If there are no filters then
 
 🗒️ Note that `|` can be used in place of `>` and `:` can be used instead of `<` to make placeholders look more like _Liquid_.
 
-in BNFish notation:
+## Syntax Definition
+
+Here's the syntax definition in a BNF-like language.
 
     <placeholder>           ::= "{{" [ <assignment> ] <source> [ <filter-chain> ]
                                   [ ";" ] "}}"
