@@ -207,6 +207,50 @@ Parameters: none
 
 Return type: _Directory_
 
+## @max
+
+⛔ Returns the largest of all the command's parameters.
+
+Parameters: one or more _Numeric_ parameters
+
+Return type: _Int_ if all parameters are type _Int_ or _Float_ if at least one parameter is a _Float_.
+
+Examples:
+
+    {{ @max < 3, 5 }}
+    {{ @max < 3.4, 2.3, 7.8, 1.6 }}
+    {{ @max < 3, 4.2, 5 }}
+
+Results:
+
+    5
+    7.8
+    5.0
+
+Note that, in the 3rd example, _Int_ `5` gets converted to a _Float_, because one parameter is a _Float_.
+
+## @min
+
+⛔ Returns the smallest of all the command's parameters.
+
+Parameters: one or more _Numeric_ parameters
+
+Return type: _Int_ if all parameters are type _Int_ or _Float_ if at least one parameter is a _Float_.
+
+Examples:
+
+    {{ @min < 3, 5 }}
+    {{ @min < 3.4, 2.3, 7.8, 1.6 }}
+    {{ @min < 3, 4.2, 5 }}
+
+Results:
+
+    3
+    1.6
+    3.0
+
+Note that, in the 3rd example, _Int_ `3` gets converted to a _Float_, because one parameter is a _Float_.
+
 ## @newline
 
 ⛔ Returns the default newline character sequence for the operating system, i.e. `\r\n` for Windows and `\n` for Linux/Unix based systems.
