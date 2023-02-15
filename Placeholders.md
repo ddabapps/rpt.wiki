@@ -1,43 +1,93 @@
-# Introduction to placeholders
+# Placeholders
 
 > ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
 
-Placeholders are written using a mini language called _Treacle_.
+## Introduction
 
-> _Treacle_ is heavily influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Liquid_ does much more than simple placeholder replacement though, so think of _Treacle_ as a version of _Liquid_ that's a bit _thick_. That's "thick" as it is used in British slang to mean [stupid](https://dictionary.cambridge.org/dictionary/english/thick).
+Placeholders are written using a mini language called _Treacle_.[1] They are delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder. Placeholders may span more than one line. 
 
-Placeholders are delimited by pairs of opening and closing curly braces, i.e. `{{` and `}}`. The content between the curly braces determines what text replaces the placeholder. Placeholders may span more than one line wherever white space is permitted.
+Placeholders may call other placeholders recursively. Each time a placeholder is evaluated it is replaced by the resulting value.
 
-The content is made up of one or two main parts - the _source_ part and the optional _filter_ part. There is a third, optional, _assignment_ part that can be used to set variable values (see below).
+The content of a placeholder is made up of several components:
+
+* Source - This is the only required component.
+* Filters
+* Iterators
+* Assignment
+
+All placeholders return a value.
+
+There is also a special comment placeholder, delimited by triplets of opening and closing curly braces: i.e. `{{{` ... `}}}`.
+
+All the above are described in the following sections. There is also an appendix that formally defines the placeholder syntax in a BNF-like notation.
 
 ## Source
 
-At its simplest, the placeholder just contains an source part, which is either a variable name, a command, a literal value or the value returned by another, nssted, placeholder.
+Every placeholder has exactly one source. The simplest placeholder has only got a source and the value of the source is returned from the placeholder. Here's an example of a trivial placeholder:
 
-### Variable sources
+    {{ @now }}
 
-A variable name is an identifier, starting with a letter and followed by letter, digit, `_` or `-` characters. Its value is set at run time in one of four ways:
+This placeholder simply returns the date and time that the current execution of _rpt_ was started.
 
-1. By getting it from an environment variable. An environment variable of the form `RPTVAR_xxx` creates a variable named `xxx.`
-2. By reading it from a variable definition file.
-3. By defining it on the command line.
-4. By defining it within a placeholder using the `:=` operator, for example `{{ var := 42; }}`.
+1. A user-defined variable
+2. A predefined command
+3. A literal value
+4. A nested placeholder
+5. A predefined special variable
+
+Each of the above entities are described in a sub-section below. However please note that some of them can also be used elsewhere in a placeholder.
+
+### User-defined variables
+
+A user-defined variable has a name, a type and stores data. It is represented by an identifier that starts with a letter and is followed by zero or more letter, digit, `_` or `-` characters. The variable's value is set at run time in one of four ways:
+
+1. From an environment variable. 
+
+    An environment variable of the form `RPTVAR_foo` creates a variable named `foo` whose value is the environment variable's value. The type of the variable is determined as follows:
+
+    * _Null_ if the environment variable is not set.
+    * _Int_ if the environment variable can be interpreted as an integer. 
+    * _Float_ if the environment variable can be interpreted as a floating point value.
+    * _Text_ otherwise.
+
+2. From a variable definition file.
+
+    A variable definition file has entries of the form `foo=bar`. Such an entry creates a variable `foo` with value `bar`. The type of the variable is determined as follows:
+
+    * _Null_ if the definition has form `foo=`
+    * _Text_ if the value part is quoted text, e.g. `foo="bar"` and `bob='alice'`
+    * _Int_ if the value part can be interpreted as an integer, e.g. `foo=42`
+    * _Float_ if the value part can be interpreted as a floating point value, e.g. `alice=56.789` and `bob=42.0`
+    * _Array_ is the value part is a comma separated list of values, enclosed in square brackets, e.g. `alice=[12,"foo",42.6,["nested", "array"]]` or `bob=[]` (empty array).
+    * _Text_ otherwise.
+
+3. From the command line.
+
+    Each value is defined by creating a parameter of the form `foo=bar` where the name and value is determined using the same rules and for variable definition files.
+    
+4. From an assignment statement with a placeholder
+
+    This is done using the `:=` operator, e.g. `{{ alice := 42; }}`. See below for details.
 
 Variables are defined in the order given, with any later definition overriding an earlier definition for variables of the same name.
 
 The value of the variable is used as the placeholder source.
 
-### Command sources
+If a variable is used that has not been defined it has a _Null_ value.
 
-A command is an identifier preceded by an `@` character. A command's value is obtained by calling a predefined internal function of _rpt_.
+### Predefined commands
 
-Some commands are used on their own, while others take parameters (see below).
+A command is an identifier preceded by an `@` character. The identifier has the same format as a variable name (see above). A command's value is obtained by calling a predefined internal function of _rpt_.
+
+Some commands are used on their own, while others take _parameters_ (see below).
 
 The return value of the command is used as the placeholder source.
 
-### Literal value sources
+### Literal values
 
-When the source is a literal value then it's value is the value itself. What's the point of that? Not much as it stands, but it can be used with filters (see below).
+The source can be specified as a literal value. 
+
+🗒️ This type of source is pretty useless on its own since the placeholder just returns the literal value, and so has no advantage over just including the literal value directly and not bothering with the placeholder. Literal values are only of any use when combined with filters (see below).
 
 There are two types of literal value: text and numeric.
 
@@ -47,9 +97,7 @@ There are two types of literal value: text and numeric.
 
 Literal text is plain text enclosed in double or single quotes. If the literal text contains the quote character it must be preceded by a backslash `\` character (`\'` or `\"`). Similarly to enter a backslash it must be doubled (`\\`).
 
-String literals can not be split across lines. It is a syntax error not to close a string literal before the end of a line. To enclose a line feed or carriage return within a string literal use the C style `\n` for a line feed (ASCII 10) and `\r` for a carriage return (ASCII 13).
-
-To embed a tab in a string literal use `\t`.
+String literals can not be split across lines. It is a syntax error not to close a string literal before the end of a line. To enclose a line feed or carriage return within a string literal use the C style `\n` for a line feed (ASCII 10) and `\r` for a carriage return (ASCII 13). Tabs can also be entered using `\t`.
 
 The value of a text literal is used as the placeholder source after replacing any escape characters with their associated characters.
 
@@ -61,19 +109,31 @@ Real numbers may also be entered in scientific format, for example `0.56e-42` an
 
 The value of a numeric literal is used unchanged as the placeholder source.
 
-### Nested placeholder sources
+## Nested placeholders
 
 The source of one placeholder can come from the output of another placeholder. The use cases for this are arcane, and unless filters are used, pointless.
 
-### Simple placeholder examples
+### Predefined special variables
+
+These variables have names that begin with `%` and are followed by another punctuation character. Most are designed for use in placeholders nested within iterators (see below). Other than `%%`, which is also used as the source of a placeholder that is being used as a filter, these special variables have no use in placeholders used in any other context and have value _Null_.
+
+The variables, and the contexts in which they are defined, are:
+
+* `%%` - the current element in an iteration, or the input to a placeholder used as a filter.
+* `%@` - the currently accumulated value in iterators that reduce the dimension of arrays.
+* `%_` - the whole of the array or text string being enumerated.
+* `%#` - the index of the current element in the array or text string being enumerated.
+
+### Examples of source-only placeholders
 
 Here are five examples of simple placeholders:
 
-1. `{{ my-variable }}` - replaced by value of `my-variable`
+1. `{{ my-variable }}` - replaced by the value of `my-variable`
 2. `{{ @cmd }}` - replaced by the output the `@cmd` command
-3. `{{ 42 }}` - replaced by the text representation of the given value, i.e. `42`
+3. `{{ 42 }}` - replaced by the value `42`
 4. `{{ "pointless" }}` - replaced by the text `pointless`
-5. `{{ {{ 'pointless' }} }}` - also replaced by the text `pointless`
+5. `{{ {{ 56.7 }} }}` - replaced by the floating point value `56.7`
+6. `{{ %% }}` - replaced by _Null_ since outside the contexts for which it is designed.
 
 ## Filters
 
@@ -294,3 +354,8 @@ Lorem
 {{ @if < want-blank, "" }}
 Ipsum
 ```
+
+## Footnotes
+
+[1] _Treacle_ placeholders are influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Treacle_ can be thought of as a less intelligent (or stupid) version of _Liquid_ because it lacks _Liquid's_ flow of control operations. In British slang the word [_thick_](https://dictionary.cambridge.org/dictionary/english/thick) is used to mean stupid. And treacle is a very thick liquid 😄. 
+
