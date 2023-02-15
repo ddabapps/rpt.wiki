@@ -104,7 +104,7 @@ Lorem ipsum : clara.txt : February
 
 2. Some filters can also be used to construct complex objects on the fly. For example, the following placeholder creates a _Directory_ object:
 
-        {{ d := {{ "C:\alice\bob" > to-dir }} ; }}
+        {{ d := "C:\alice\bob" > to-dir ; }}
 
 ## @echo
 
