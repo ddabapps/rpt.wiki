@@ -67,10 +67,10 @@ Return type: _Text_
 For example:
 
 ```text
-{{ @concat < 42, {{ 'foo' > to_upper }}, 56.9 }}
+{{ @concat < 42, {{ 'foo' > upcase }}, {{ @null }}, 56.9 }}
 ```
 
-returns `42FOO56.9` (assuming that `to_upper` is a filter that converts its input to upper case).
+returns `42FOO56.9`. Note that `{{ @null }}` gets converted to an empty string and so has no effect on the output.
 
 ## @construct
 
