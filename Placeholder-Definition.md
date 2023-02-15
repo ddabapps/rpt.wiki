@@ -40,8 +40,7 @@ Here's the syntax definition in a BNF-like language.
     <arg>                   ::= <literal-value> | <placeholder> | <variable>
     <variable>              ::= <token>
     <command>               ::= "@" <token> [ <args-group> ]
-    <filter>                ::= <token> | <filter-command>
-    <filter-command>        ::= "@" <token>
+    <filter>                ::= <token>
     <token>                 ::= <letter> [ <token-body> ]
     <token-body>            ::= (<letter> | <digit> | "_" | "-") [ <token-body> ]
     <literal-value>         ::= <quoted-string> | <integer> | <float>
