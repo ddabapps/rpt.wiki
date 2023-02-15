@@ -8,28 +8,30 @@ All predefined `@` commands are listed here.
 
 ## @array
 
-⛔ Creates an array with an element for each parameter. Array elements are all of the same type or _Null_. A null element represents a value that is not yet set.
+⛔ Creates an array with an element for each parameter. Elements can have any type and do not have to be all the same type.
 
-Parameters: zero or more parameters, all of which must be the same type or _Null_, where that type can be any type except _OS_ and _Null_.
+Parameters: zero or more parameters, type _Any_.
 
 Output type: _Array_
 
-For example, the following placeholders return arrays of Text, Int and File objects, and finally an empty array. The Int array has one unset value.
+Example arrays:
 
 ```text
-{{ @array < "Lorem", "ipsum", "delor" }}
-{{ @array < 1, 2, 3, {{ @null }}, 5, 6}}
-{{ @array < {{ @construct < "File","c:\foo\bar.txt" }}, {{ @construct < "File","c:\alice\bob.txt" }} }}
-{{ @array }}
+Text array: {{ @array < "Lorem", "ipsum", "delor" }}
+Int array with unset element: {{ @array < 1, 2, 3, {{ @null }}, 5, 6}}
+File object array: {{ @array < {{ @construct < "File","c:\foo\bar.txt" }}, {{ @construct < "File","c:\alice\bob.txt" }} }}
+Mixed array: {{ @array < "Alice", 42, "Bob", 56.6 }}
+Empty array: {{ @array }}
 ```
 
 The output of the above placeholders is:
 
 ```text
-["Lorem", "ipsum", "delor"]
-[1, 2, 3, , 5, 6]
-["c:\foo\bar.txt", "c:\alice\bob.txt"]
-[]
+Text array: ["Lorem", "ipsum", "delor"]
+Int array with unset element: [1, 2, 3, , 5, 6]
+File object array: ["c:\foo\bar.txt", "c:\alice\bob.txt"]
+Mixed array: ["Alice", 42, "Bob", 56.6]
+Empty array: []
 ```
 
 🗒 `@array < a,b,c` is a shorthand for `@construct "Array", a,b,c`
