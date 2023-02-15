@@ -28,19 +28,31 @@ There can be zero or more filters chained together. If there are no filters then
 
 Here's the syntax definition in a BNF-like language.
 
-    <placeholder>           ::= "{{" [ <assignment> ] <source> [ <filter-chain> ]
-                                  [ ";" ] "}}"
+    <placeholder>           ::= "{{" [ <assignment> ] <source> [ <modifier-chain> ] [ ";" ] "}}"
     <assignment>            ::= <variable> ":="
     <source>                ::= <variable> | <command> | <literal-value>
-                                  | <placeholder>
-    <filter-chain>          ::= <filter-pipe> <filter> [ <args-group> ]
-                                  [ <filter-chain> ]
+                                  | <placeholder> | <special-variable>
+    <command>               ::= <command-name> [ <args-group> ]
+    <command-name>          ::= "@" <token>
     <args-group>            ::= <args-pipe> <args>
     <args>                  ::= <arg> [ "," <args> ]
-    <arg>                   ::= <literal-value> | <placeholder> | <variable>
-    <variable>              ::= <token>
-    <command>               ::= "@" <token> [ <args-group> ]
-    <filter>                ::= <token>
+    <arg>                   ::= <literal-value> | <placeholder> | <variable> 
+                                  | <special-variable>
+    <modifier-chain>        ::= <modifier-pipe> <modifier> [ <modifier-chain> ]
+    <modifier>              ::= <filter> | <iterator> | <placeholder>
+    <filter>                ::= <filter-name> [ <args-group> ]
+    <filter-name>           ::= <token>
+    <iterator>              ::= <iterator-name> [ <iterator-args> ] <modifier-chain>
+    <iterator-name>         ::= "$" <token>
+    <iterator-args>         ::= "(" <element-var> [ "," <accumulator-var> 
+                                  [ ":=" <accumulator-init> ] ] ")"
+    <element-var>           ::= <token>
+    <accumulator-var>       ::= <token>
+    <accumulator-init>      ::= <arg>
+    <variable>              ::= <token> [ "[" <array-indices>  "]" ]
+    <array-indices>         ::= <array-index> [ "," <array-indices> ]
+    <array-index>           ::= <integer> | <variable> | <placeholder>
+    <special-variable>      ::= "%%" | "%@" | "%#" | "%_"
     <token>                 ::= <letter> [ <token-body> ]
     <token-body>            ::= (<letter> | <digit> | "_" | "-") [ <token-body> ]
     <literal-value>         ::= <quoted-string> | <integer> | <float>
@@ -52,13 +64,11 @@ Here's the syntax definition in a BNF-like language.
     <quoted-string>         ::= <single-quoted-string> | <double-quoted-string>
     <single-quoted-string>  ::= <single-quote> [ <escaped-text> ] <single-quote>
     <double-quoted-string>  ::= <double-quote> [ <escaped-text> ] <double-quote>
-    <filter-pipe>           ::= ">" | "|"
+    <modifier-pipe>         ::= ">" | "|"
     <args-pipe>             ::= "<" | ":"
-    <escaped-text>          ::= (<non-escaping-char> | <escape-sequence>)
-                                  [ <escaped-text> ]
+    <escaped-text>          ::= (<non-escaping-char> | <escape-sequence>) [ <escaped-text> ]
     <escape-sequence>       ::= "\" <escaping-char>
-    <escaping-char>         ::= "\" | <single-quote> | <double-quote> 
-                                  | "n" | "r" | "t"
+    <escaping-char>         ::= "\" | <single-quote> | <double-quote>  | "n" | "r" | "t"
     <non-escaping-char>     ::= Any Unicode character except an <escaping-char> or a
                                 control character
     <digit>                 ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
