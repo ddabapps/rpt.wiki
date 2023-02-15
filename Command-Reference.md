@@ -8,17 +8,17 @@ All predefined `@` commands are listed here.
 
 ## @array
 
-⛔ Creates an array with an element for each parameter.
+⛔ Creates an array with an element for each parameter. Array elements are all of the same type or _Null_. A null element represents a value that is not yet set.
 
-Parameters: zero or more parameters, all of which must be the same type, where that type can be any type except _OS_ and _Null_.
+Parameters: zero or more parameters, all of which must be the same type or _Null_, where that type can be any type except _OS_ and _Null_.
 
 Output type: _Array_
 
-For example, the following placeholders return arrays of Text, Int and File objects, and finally an empty array.
+For example, the following placeholders return arrays of Text, Int and File objects, and finally an empty array. The Int array has one unset value.
 
 ```text
 {{ @array < "Lorem", "ipsum", "delor" }}
-{{ @array < 1, 2, 3, 4, 5 }}
+{{ @array < 1, 2, 3, {{ @null }}, 5, 6}}
 {{ @array < {{ @construct < "File","c:\foo\bar.txt" }}, {{ @construct < "File","c:\alice\bob.txt" }} }}
 {{ @array }}
 ```
@@ -27,7 +27,7 @@ The output of the above placeholders is:
 
 ```text
 ["Lorem", "ipsum", "delor"]
-[1, 2, 3, 4, 5]
+[1, 2, 3, , 5, 6]
 ["c:\foo\bar.txt", "c:\alice\bob.txt"]
 []
 ```
