@@ -101,19 +101,16 @@ Here are some placeholders that use parameters:
 
 ## Assignment
 
-Variables can be given values within placeholders using the `:=` assignment operator. If the variable already exists then its value is overwritten. If the variable does not exist then it is created with the given value. The variable is set to the value of the placeholder's source _before_ passing through any filters.
+Variables can be given values within placeholders using the `:=` assignment operator. If the variable already exists then its value is overwritten. If the variable does not exist then it is created with the given value. The variable is set to the return value of the last filter, or the source if there are no filters.
 
-To apply filters to the source before assigning to a variable use a nested placeholder as the source.
-
-Note that, by default, the value assigned to the variable is passed through any filters and returned from the placeholder as normal. See below for details of how to use the `;` operator to prevent the placeholder from returning anything.
+Note that, by default, the placeholder returns its value as normal. However, this behaviour is often inconvenient when simply assigning a variable whose value is to be used later. See below for details of how to use the `;` operator to suppress placeholder output.
 
 Here are some example assignment placeholders:
 
 1. `{{ foo := 42 }}` - variable `foo` is given the integer value `42`. The placeholder returns `42`.
 2. `{{ foo := 56 ; }}` - variable `foo` is given the integer value `56`. The placeholder returns _Null_.
-3. `{{ bar := "alice" > upcase }}` - variable `bar` is assigned value `alice`. The placeholder returns `ALICE` (assuming `upcase` converts its input to upper case).
-4. `{{ bar := {{ "bob" > upcase }} ; }}` - variable `bar` is assigned value `BOB`. The placeholder returns _Null_.
-
+3. `{{ bar := "alice" > upcase }}` -  variable `bar` is assigned value `ALICE`. First "alice" is piped through the `upcase` filter (which outputs `ALICE`) and then `ALICE` is assigned to `bar` and then returned from the placeholder.
+4. `{{ bar := "bob" > upcase ; }}` - similar to the above example variable `bar` is assigned value `BOB`, which is the output of the filter. The placeholder returns _Null_.
 
 ## Return value & type
 
