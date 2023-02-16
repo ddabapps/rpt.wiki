@@ -10,7 +10,7 @@ A _Treacle_ place holder has the following forms:
 {{ source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN }}
 {{ var := source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN }}
 {{ var := source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN ; }}
-{{ source < arg1,arg2,argN > $iterator(elem,accum := value, {{ elem > filter < arg }} ) }}
+{{ source < arg1,arg2,argN > $iterator < init-value < ( %elem > filter < %accum ) }}
 ```
 
 Arguments (`argX`) are optional. If they are omitted then the preceding `<` must also be omitted. There is no limit to the number of arguments. Only `@` command sources and filters take arguments. The number and type of arguments depends on the command or filter they are being used with. An argument is either given a literal value or it can take its value from a placeholder or a named variable.
@@ -27,32 +27,36 @@ Here's the syntax definition in a BNF-like language.
 
     <placeholder>           ::= "{{" [ <assignment> ] <source> [ <modifier-chain> ] [ ";" ] "}}"
     <assignment>            ::= <variable> ":="
-    <source>                ::= <variable> | <command> | <literal-value>
-                                  | <placeholder> | <special-variable>
+    <source>                ::= <variable> | <command> | <literal-value> | <placeholder>
     <command>               ::= <command-name> [ <args-group> ]
     <command-name>          ::= "@" <token>
     <args-group>            ::= <args-pipe> <args>
     <args>                  ::= <arg> [ "," <args> ]
-    <arg>                   ::= <literal-value> | <placeholder> | <variable> 
-                                  | <special-variable>
+    <arg>                   ::= <literal-value> | <placeholder> | <variable>
     <modifier-chain>        ::= <modifier-pipe> <modifier> [ <modifier-chain> ]
-    <modifier>              ::= <filter> | <iterator> | <placeholder>
+    <modifier>              ::= <filter> | <iterator>
     <filter>                ::= <filter-name> [ <args-group> ]
     <filter-name>           ::= <token>
-    <iterator>              ::= <iterator-name> "(" [ <iterator-args> ] <placeholder> ")"
-    <iterator-name>         ::= "$" <token>
-    <iterator-args>         ::= <element-var> "," [ <accumulator-var>  
-                                  [ ":=" <accumulator-init> ] "," ] 
-    <element-var>           ::= <token>
-    <accumulator-var>       ::= <token>
+    <iterator>              ::= <iterator-name> [ <args-pipe> <accumulator-init> ] 
+                                  <args-pipe> <callback>
     <accumulator-init>      ::= <arg>
+    <callback>              ::= "(" <cb-source> [ <cb-modifier-chain> ] ")"
+    <cb-source>             ::= <magic-variable> | <source>
+    <cb-modifier-chain>     ::= <modifier-pipe> <cb-modifier> [ <cb-modifier-chain> ]
+    <cb-modifier>           ::= <cb-filter> | <iterator>
+    <cb-filter>             ::= <filter-name> [ <cb-args-group> ]
+    <cb-args-group>         ::= <args-pipe> <cb-args>
+    <cb-args>               ::= <cb-arg> [ "," <cb-args> ]
+    <cb-arg>                ::= <arg> | <magic-variable>
     <variable>              ::= <token> [ "[" <array-indices>  "]" ]
+    <magic-variable>        ::= "%" <variable>
     <array-indices>         ::= <array-index> [ "," <array-indices> ]
     <array-index>           ::= <integer> | <variable> | <placeholder>
-    <special-variable>      ::= "%%" | "%@" | "%#" | "%_"
     <token>                 ::= <letter> [ <token-body> ]
     <token-body>            ::= (<letter> | <digit> | "_" | "-") [ <token-body> ]
-    <literal-value>         ::= <quoted-string> | <integer> | <float>
+    <literal-value>         ::= <quoted-string> | <integer> | <float> | <array-literal>
+    <array-literal>         ::= "[" [ <array-elements> ] "]"
+    <array-elements>        ::= <literal-value> [ "," <array-elements> ]
     <integer>               ::= [ <number-sign> ] <digits>
     <float>                 ::= <integer> "." <digits> [ <exponent> ]
     <exponent>              ::= ( "e" | "E" ) <integer>
