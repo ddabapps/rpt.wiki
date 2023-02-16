@@ -10,7 +10,7 @@ A _Treacle_ place holder has the following forms:
 {{ source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN }}
 {{ var := source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN }}
 {{ var := source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN ; }}
-{{ source < arg1,arg2,argN > $iterator(elem,accum := value) > {{ elem > filter < arg }} }}
+{{ source < arg1,arg2,argN > $iterator(elem,accum := value, {{ elem > filter < arg }} ) }}
 
 Arguments (`argX`) are optional. If they are omitted then the preceding `<` must also be omitted. There is no limit to the number of arguments. Only `@` command sources and filters take arguments. The number and type of arguments depends on the command or filter they are being used with. An argument is either given a literal value or it can take its value from a placeholder or a named variable.
 
