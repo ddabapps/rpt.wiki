@@ -14,9 +14,9 @@ The examples included with many of the filters are copied or adapted from the Li
 
 A link to the original Liquid documentation is included with each filter.
 
-## [abs](https://shopify.github.io/liquid/filters/abs/)
+## [abs](https://shopify.github.io/liquid/filters/abs/) ⛔
 
-⛔ Returns the absolute value of a numberish value provided on its input. If the input is not numberish then an error is reported.
+Returns the absolute value of a numberish value provided on its input. If the input is not numberish then an error is reported.
 
 Parameters: _none_
 
@@ -42,9 +42,9 @@ Outputs
 42
 ```
 
-## [append](https://shopify.github.io/liquid/filters/append/)
+## [append](https://shopify.github.io/liquid/filters/append/) ⛔
 
-⛔ Appends the text given as a parameter to the input and returns the result.
+Appends the text given as a parameter to the input and returns the result.
 
 Parameter: text to be appended, type _textish_.
 
@@ -64,9 +64,9 @@ Outputs
 /my/fancy/url.html
 ```
 
-## [at_least](https://shopify.github.io/liquid/filters/at_least/)
+## [at_least](https://shopify.github.io/liquid/filters/at_least/) ⛔
 
-⛔ Limits a number to a minimum value. This filter outputs the larger of the input number and the parameter.
+Limits a number to a minimum value. This filter outputs the larger of the input number and the parameter.
 
 Parameter: minimum number to be output, _Numeric_
 
@@ -96,9 +96,9 @@ Outputs
 7.0
 ```
 
-## [at_most](https://shopify.github.io/liquid/filters/at_most/)
+## [at_most](https://shopify.github.io/liquid/filters/at_most/) ⛔
 
-⛔ Limits a number to a maximum value. This filter outputs the smaller of the input number and the parameter.
+Limits a number to a maximum value. This filter outputs the smaller of the input number and the parameter.
 
 Parameter: maximum number to be output, _Numeric_
 
@@ -128,9 +128,9 @@ Outputs
 6.0
 ```
 
-## [capitalize](https://shopify.github.io/liquid/filters/capitalize/)
+## [capitalize](https://shopify.github.io/liquid/filters/capitalize/) ⛔
 
-⛔ Makes the first character of a string capitalized and converts the remaining characters to lowercase.
+Makes the first character of a string capitalized and converts the remaining characters to lowercase.
 
 Parameters: none
 
@@ -152,9 +152,9 @@ Title
 My great title
 ```
 
-## [ceil](https://shopify.github.io/liquid/filters/ceil/)
+## [ceil](https://shopify.github.io/liquid/filters/ceil/) ⛔
 
-⛔ Rounds an input _Float_ up to the nearest whole number.
+Rounds an input _Float_ up to the nearest whole number.
 
 Parameter: none.
 
@@ -178,9 +178,9 @@ Outputs:
 184
 ```
 
-## [date](https://shopify.github.io/liquid/filters/date/)
+## [date](https://shopify.github.io/liquid/filters/date/) ⛔
 
-⛔ Formats a _DateTime_ as a _Text_ value according to the format string passed as a parameter. The format string has the same syntax as [strftime](https://man7.org/linux/man-pages/man3/strftime.3.html).
+Formats a _DateTime_ as a _Text_ value according to the format string passed as a parameter. The format string has the same syntax as [strftime](https://man7.org/linux/man-pages/man3/strftime.3.html).
 
 Parameter: date formatting string, type _Text_.
 
@@ -202,9 +202,9 @@ Fri, Jul 17, 15
 2015
 ```
 
-## [default](https://shopify.github.io/liquid/filters/default/)
+## [default](https://shopify.github.io/liquid/filters/default/) ⛔
 
-⛔ Provides a default value for any input with no assigned value. The filter's parameter is output if the input is _Null_, false, or is the empty string.
+Provides a default value for any input with no assigned value. The filter's parameter is output if the input is _Null_, false, or is the empty string.
 
 To allow the input to be false, and have that value not replaced with the default value, set the optional second parameter to true.
 
@@ -257,9 +257,9 @@ Outputs
 
 🗒️ _Treacle_ renders Boolean true and false as `1` and `0` respectively while _Liquid_ renders the values as `true` and `false`.
 
-## [divided_by](https://shopify.github.io/liquid/filters/divided_by/)
+## [divided_by](https://shopify.github.io/liquid/filters/divided_by/) ⛔
 
-⛔ Divides the number on the input by the number passed as a parameter.
+Divides the number on the input by the number passed as a parameter.
 
 The result is of the same type as the divisor (i.e. the parameter). So if the divisor is an integer then the result will be rounded down to the nearest integer. In the case where the divisor is floating point then the result will also be floating point, with no rounding.
 
@@ -300,9 +300,9 @@ Notes:
 
 3. 👀 See also the less complicated _rpt_ `div` (integer division) and `divide` (floating point division) filters.
 
-## [downcase](https://shopify.github.io/liquid/filters/downcase/)
+## [downcase](https://shopify.github.io/liquid/filters/downcase/) ⛔
 
-⛔ Converts each character of text from the input into lower case.
+Converts each character of text from the input into lower case.
 
 Any type other than text is first converted to text and then processed.
 
@@ -326,9 +326,9 @@ parker moore
 apple
 ```
 
-## [escape](https://shopify.github.io/liquid/filters/escape/)
+## [escape](https://shopify.github.io/liquid/filters/escape/) ⛔
 
-⛔ Escapes input text by replacing characters with HTML entities (so that the text is valid for use in HTML). It doesn’t change input that doesn't have anything to escape.
+Escapes input text by replacing characters with HTML entities (so that the text is valid for use in HTML). It doesn’t change input that doesn't have anything to escape.
 
 ⚠️ Passing already escaped text through `escape` will escape the introductory `&` characters of HTML entities. To avoid this use `escape_once` instead.
 
@@ -361,9 +361,9 @@ A &amp;amp; B
 
 💡 INFO TO HELP IMPLEMENT: see `escape_once` below.
 
-## [escape_once](https://shopify.github.io/liquid/filters/escape_once/)
+## [escape_once](https://shopify.github.io/liquid/filters/escape_once/) ⛔
 
-⛔ Escapes input text by replacing characters with HTML entities (so that the text is valid for use in HTML) without changing existing escaped entities. It doesn’t change input that doesn't have anything to escape.
+Escapes input text by replacing characters with HTML entities (so that the text is valid for use in HTML) without changing existing escaped entities. It doesn’t change input that doesn't have anything to escape.
 
 🗒️ _rpt_ implementation notes:
 
@@ -400,9 +400,9 @@ Outputs
 * Lack of terminal `;`is a parse error.
 * Numeric entity format is `&#nnnn;` or `&#xhhhh;` where `nnnn` is the code point in decimal form, and `hhhh` is the code point in hexadecimal form.
 
-## [floor](https://shopify.github.io/liquid/filters/floor/)
+## [floor](https://shopify.github.io/liquid/filters/floor/) ⛔
 
-⛔ Rounds an input _Float_ down to the nearest whole number.
+Rounds an input _Float_ down to the nearest whole number.
 
 Parameter: none.
 
@@ -426,9 +426,9 @@ Outputs:
 183
 ```
 
-## [lstrip](https://shopify.github.io/liquid/filters/lstrip/)
+## [lstrip](https://shopify.github.io/liquid/filters/lstrip/) ⛔
 
-⛔ Removes all whitespace (tabs, spaces, and newlines) from the left side of input text. It does not affect spaces between words.
+Removes all whitespace (tabs, spaces, and newlines) from the left side of input text. It does not affect spaces between words.
 
 Parameters: none
 
@@ -448,9 +448,9 @@ Output
 So much room for activities          !
 ```
 
-## [minus](https://shopify.github.io/liquid/filters/minus/)
+## [minus](https://shopify.github.io/liquid/filters/minus/) ⛔
 
-⛔ Subtracts the number given as a parameter from the input number and outputs the result.
+Subtracts the number given as a parameter from the input number and outputs the result.
 
 Parameter: number to be subtracted from input, type _Numeric_.
 
@@ -474,9 +474,9 @@ Outputs
 171.357
 ```
 
-## [modulo](https://shopify.github.io/liquid/filters/modulo/)
+## [modulo](https://shopify.github.io/liquid/filters/modulo/) ⛔
 
-⛔ Returns the remainder of a division operation. The number input to the filter is divided by the number passed as a parameter.
+Returns the remainder of a division operation. The number input to the filter is divided by the number passed as a parameter.
 
 If the input is an integer then the output is also an integer, otherwise the output is floating point.
 
@@ -506,9 +506,9 @@ Outputs
 
 👀 See also the similar _rpt_ `mod` filter.
 
-## [newline_to_br](https://shopify.github.io/liquid/filters/newline_to_br/)
+## [newline_to_br](https://shopify.github.io/liquid/filters/newline_to_br/) ⛔
 
-⛔ Inserts an HTML line break (`<br />`) in front of each newline in a string.
+Inserts an HTML line break (`<br />`) in front of each newline in a string.
 
 🗒 The _Liquid_ documentation states that a newline is a `\n` character, but the _rpt_ implementation supports `\n`, `\r` & `\r\n` newline sequences, providing they are consistent throughout the text.
 
@@ -540,9 +540,9 @@ Delor
 
     {{ "Lorem\nIpsum\r\nDelor" | replace-newlines: "<br>\r\n" }}
 
-## [plus](https://shopify.github.io/liquid/filters/plus/)
+## [plus](https://shopify.github.io/liquid/filters/plus/) ⛔
 
-⛔ Adds the number given as a parameter to the input number and outputs the result.
+Adds the number given as a parameter to the input number and outputs the result.
 
 Parameter: number to be added to input, type _Numeric_.
 
@@ -566,9 +566,9 @@ Outputs
 195.357
 ```
 
-## [prepend](https://shopify.github.io/liquid/filters/prepend/)
+## [prepend](https://shopify.github.io/liquid/filters/prepend/) ⛔
 
-⛔ Prepends the text given as a parameter to the input and returns the result.
+Prepends the text given as a parameter to the input and returns the result.
 
 Parameter: text to be prepended, type _textish_.
 
@@ -588,9 +588,9 @@ Outputs
 Some fruit: apples, oranges, and bananas
 ```
 
-## [remove](https://shopify.github.io/liquid/filters/remove/)
+## [remove](https://shopify.github.io/liquid/filters/remove/) ⛔
 
-⛔ Removes every occurrence of the substring specfied in the parameter from the input string.
+Removes every occurrence of the substring specified in the parameter from the input string.
 
 Parameter: text to be removed, type _Textish_
 
@@ -612,9 +612,9 @@ I sted to see the t through the !
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be removed is searched for case sensitively. The _rpt_ implementation assumes case is significant.
 
-## [remove_first](https://shopify.github.io/liquid/filters/remove_first/)
+## [remove_first](https://shopify.github.io/liquid/filters/remove_first/) ⛔
 
-⛔ Removes only the first occurrence of the substring specfied in the parameter from the input string.
+Removes only the first occurrence of the substring specified in the parameter from the input string.
 
 Parameter: text to be removed, type _Textish_
 
@@ -636,9 +636,9 @@ I sted to see the train through the rain!
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be removed is searched for case sensitively. The _rpt_ implementation assumes case is significant.
 
-## [replace](https://shopify.github.io/liquid/filters/replace/)
+## [replace](https://shopify.github.io/liquid/filters/replace/) ⛔
 
-⛔ Replaces every occurrence in input of the text in the first argument with the text in the second argument.
+Replaces every occurrence in input of the text in the first argument with the text in the second argument.
 
 Parameters:
 
@@ -663,9 +663,9 @@ Take your protein pills and put your helmet on
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be replaced is searched for case sensitively. The _rpt_ implementation assumes case is significant.
 
-## [replace_first](https://shopify.github.io/liquid/filters/replace_first/)
+## [replace_first](https://shopify.github.io/liquid/filters/replace_first/) ⛔
 
-⛔ Replaces only the first occurrence in input of the text in the first argument with the text in the second argument.
+Replaces only the first occurrence in input of the text in the first argument with the text in the second argument.
 
 Parameters:
 
@@ -690,9 +690,9 @@ Take your protein pills and put my helmet on
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be replaced is searched for case sensitively. The _rpt_ implementation assumes case is significant
 
-## [rstrip](https://shopify.github.io/liquid/filters/rstrip/)
+## [rstrip](https://shopify.github.io/liquid/filters/rstrip/) ⛔
 
-⛔ Removes all whitespace (tabs, spaces, and newlines) from the right side of input text. It does not affect spaces between words.
+Removes all whitespace (tabs, spaces, and newlines) from the right side of input text. It does not affect spaces between words.
 
 Parameters: none
 
@@ -712,9 +712,9 @@ Output
           So much room for activities!
 ```
 
-## [round](https://shopify.github.io/liquid/filters/round/)
+## [round](https://shopify.github.io/liquid/filters/round/) ⛔
 
-⛔ Rounds an input _Float_ off to the nearest whole number or, if an argument is provided, to the specified number of decimal places.
+Rounds an input _Float_ off to the nearest whole number or, if an argument is provided, to the specified number of decimal places.
 
 Parameter: number of decimal places to round to (optional: default is 0), Type _Int_.
 
@@ -738,9 +738,9 @@ Output:
 183.36
 ```
 
-## [strip](https://shopify.github.io/liquid/filters/strip/)
+## [strip](https://shopify.github.io/liquid/filters/strip/) ⛔
 
-⛔ Removes all whitespace (tabs, spaces, and newlines) from both the left and right sides of input text. It does not affect spaces between words.
+Removes all whitespace (tabs, spaces, and newlines) from both the left and right sides of input text. It does not affect spaces between words.
 
 Parameters: none
 
@@ -760,7 +760,7 @@ Output
 So much room for activities!
 ```
 
-## [strip_newlines](https://shopify.github.io/liquid/filters/strip_newlines/)
+## [strip_newlines](https://shopify.github.io/liquid/filters/strip_newlines/) ⛔
 
 Removes any newline characters (line breaks) from the input string.
 
@@ -784,9 +784,9 @@ Outputs
 AliceandBob
 ```
 
-## [times](https://shopify.github.io/liquid/filters/times/)
+## [times](https://shopify.github.io/liquid/filters/times/) ⛔
 
-⛔ Multiplies the number given as a parameter by the input number and outputs the result.
+Multiplies the number given as a parameter by the input number and outputs the result.
 
 Parameter: number to be multiplied by input, type _Numeric_.
 
@@ -809,7 +809,7 @@ Outputs
 180.31
 2200.284
 ```
-## [truncate](https://shopify.github.io/liquid/filters/truncate/)
+## [truncate](https://shopify.github.io/liquid/filters/truncate/) ⛔
 
 Shortens a string down to the number of characters passed as the first parameter. If the specified number of characters is less than the length of the string, the text specified in the second parameter is appended to the string and is included in the character count.
 
@@ -837,7 +837,7 @@ Ground control to Ma
 Ground control to M…
 ```
 
-## [truncatewords](https://shopify.github.io/liquid/filters/truncatewords/)
+## [truncatewords](https://shopify.github.io/liquid/filters/truncatewords/) ⛔
 
 Shortens a string down to the number of words passed as the first parameter. If the specified number of words is less than the number of words in the string, the text specified in the second parameter is appended to the string.
 
@@ -865,9 +865,9 @@ Ground control to
 Ground control to …
 ```
 
-## [upcase](https://shopify.github.io/liquid/filters/upcase/)
+## [upcase](https://shopify.github.io/liquid/filters/upcase/) ⛔
 
-⛔ Converts each character of text from the input into upper case.
+Converts each character of text from the input into upper case.
 
 Any type other than text is first converted to text and then processed.
 
@@ -891,9 +891,9 @@ PARKER MOORE
 APPLE
 ```
 
-## [url_decode](https://shopify.github.io/liquid/filters/url_decode/)
+## [url_decode](https://shopify.github.io/liquid/filters/url_decode/) ⛔
 
-⛔ Decodes a string that has been encoded as a URL.
+Decodes a string that has been encoded as a URL.
 
 Spaces are decoded correctly regardless of whether they were encoded as `+` or `%20`.
 
@@ -917,9 +917,9 @@ Outputs
 'Stop!' said Bob
 ```
 
-## [url_encode](https://shopify.github.io/liquid/filters/url_encode/)
+## [url_encode](https://shopify.github.io/liquid/filters/url_encode/) ⛔
 
-⛔ Converts any URL-unsafe characters in a string into percent-encoded characters, except that spaces are encoded into `+` signs instead of being percent-encoded.
+Converts any URL-unsafe characters in a string into percent-encoded characters, except that spaces are encoded into `+` signs instead of being percent-encoded.
 
 Parameters: none
 
