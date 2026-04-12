@@ -6,9 +6,9 @@ All predefined `@` commands are listed here.
 
 > Command labelled ⛔ are not yet implemented.
 
-## @array
+## @array ⛔
 
-⛔ Creates an array with an element for each parameter. Elements can have any type and do not have to be all the same type.
+Creates an array with an element for each parameter. Elements can have any type and do not have to be all the same type.
 
 Parameters: zero or more parameters, type _Any_.
 
@@ -36,9 +36,9 @@ Empty array: []
 
 🗒 `@array < a,b,c` is a shorthand for `@construct "Array", a,b,c`
 
-## @bool
+## @bool ⛔
 
-⛔ Converts the parameter into a Boolean value, depending on the parameter's truthiness. Truthy and falsy values for different types are described on the [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) page.
+Converts the parameter into a Boolean value, depending on the parameter's truthiness. Truthy and falsy values for different types are described on the [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) page.
 
 Parameter: the value to that is to be converted, _Any_ type.
 
@@ -54,9 +54,9 @@ For example, consider the following code where `foo` is a variable:
 
 🗒️ `{{ @bool < param }}` is shorthand for `{{ @construct < "Boolean",param }}`
 
-## @concat
+## @concat ⛔
 
-⛔ Returns a concatenation of all its parameters. Each parameter is converted to text using its data type's default text converter and is then appended to the text to be output. Parameters are processed from left to right, with the text value of the first parameter being the first text in the output.
+Returns a concatenation of all its parameters. Each parameter is converted to text using its data type's default text converter and is then appended to the text to be output. Parameters are processed from left to right, with the text value of the first parameter being the first text in the output.
 
 Where only one parameter is provided it is converted to text and returned.
 
@@ -74,9 +74,9 @@ For example:
 
 returns `42FOO56.9`. Note that `{{ @null }}` gets converted to an empty string and so has no effect on the output.
 
-## @construct
+## @construct ⛔
 
-⛔ Constructs and returns a new data object of a given type.
+Constructs and returns a new data object of a given type.
 
 Parameters
 
@@ -108,9 +108,9 @@ Lorem ipsum : clara.txt : February
 
         {{ d := "C:\alice\bob" > to-dir ; }}
 
-## @echo
+## @echo ⛔
 
-⛔ Returns the value of its sole parameter.
+Returns the value of its sole parameter.
 
 This command is used under the cover to process string literal, numeric literal, variable and recursive placeholder sources in placeholders. It need not (but can) be called directly.
 
@@ -140,17 +140,17 @@ are equivalent to
 
 respectively.
 
-## @env
+## @env ⛔
 
-⛔ Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't exist then _Null_ is returned.
+Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't exist then _Null_ is returned.
 
 Parameter: Name of the environment variable, type _Text_.
 
 Return type: _Text_ or _Null_
 
-## @false
+## @false ⛔
 
-⛔ Returns a _Boolean_ false value.
+Returns a _Boolean_ false value.
 
 This command is useful in arguments whenever a _Boolean_ false value is required.
 
@@ -158,7 +158,7 @@ Parameters: none
 
 Return type: _Boolean_
 
-## @file-path-sep
+## @file-path-sep ⛔
 
 Returns the file path separator used by the operating system. This is `\` on Windows and `/` on Unix/Linux based systems.
 
@@ -172,9 +172,9 @@ In the following example directory `foo` and subdirectory `bar` are joined toget
 
 This placeholder resolves as `foo\bar` on Windows and `foo/bar` on Linux.
 
-## @if
+## @if ⛔
 
-⛔ Returns the value of the 2nd parameter if the 1st parameter is truthy or returns the 3rd parameter otherwise.
+Returns the value of the 2nd parameter if the 1st parameter is truthy or returns the 3rd parameter otherwise.
 
 This command is equivalent to the `@unless` command with its first parameter logically negated.
 
@@ -192,17 +192,17 @@ For example, given a variable `us-english`, the following placeholder outputs `c
 {{ @if < us-english,'color','colour' }}
 ```
 
-## @include
+## @include ⛔
 
-⛔ Returns the content of the file whose name or object is passed as a parameter. If the included file contains placeholders they are evaluated and resolved before `@include` returns.
+Returns the content of the file whose name or object is passed as a parameter. If the included file contains placeholders they are evaluated and resolved before `@include` returns.
 
 Parameters: type _Text_ (file name) or _File_ object.
 
 Return type: _Text_
 
-## @include-relative
+## @include-relative ⛔
 
-⛔ Returns the content of the file whose name, relative to the project directory, is passed as a parameter. If the included file contains placeholders they are evaluated and resolved before `@include-relative` returns.
+Returns the content of the file whose name, relative to the project directory, is passed as a parameter. If the included file contains placeholders they are evaluated and resolved before `@include-relative` returns.
 
 Parameters: relative file name, type _Text_.
 
@@ -215,9 +215,9 @@ Return type: _Text_
 
 where `rel-path` is the relative file name passed as a parameter.
 
-## @in-file
+## @in-file ⛔
 
-⛔ Returns an object providing details about the input text file currently being processed.
+Returns an object providing details about the input text file currently being processed.
 
 Use filters to extract detailed file information.
 
@@ -227,9 +227,9 @@ Parameters: none
 
 Return type: _File_ or _Null_
 
-## @install-dir
+## @install-dir ⛔
 
-⛔ Returns an object describing the directory where _rpt_ is installed.
+Returns an object describing the directory where _rpt_ is installed.
 
 Use filters to extract detailed file information.
 
@@ -237,9 +237,9 @@ Parameters: none
 
 Return type: _Directory_
 
-## @max
+## @max ⛔
 
-⛔ Returns the largest of all the command's parameters.
+Returns the largest of all the command's parameters.
 
 Parameters: one or more _Numeric_ parameters
 
@@ -259,9 +259,9 @@ Results:
 
 Note that, in the 3rd example, _Int_ `5` gets converted to a _Float_, because one parameter is a _Float_.
 
-## @min
+## @min ⛔
 
-⛔ Returns the smallest of all the command's parameters.
+Returns the smallest of all the command's parameters.
 
 Parameters: one or more _Numeric_ parameters
 
@@ -281,9 +281,9 @@ Results:
 
 Note that, in the 3rd example, _Int_ `3` gets converted to a _Float_, because one parameter is a _Float_.
 
-## @newline
+## @newline ⛔
 
-⛔ Returns the default newline character sequence for the operating system, i.e. `\r\n` for Windows and `\n` for Linux/Unix based systems.
+Returns the default newline character sequence for the operating system, i.e. `\r\n` for Windows and `\n` for Linux/Unix based systems.
 
 Parameters: none
 
@@ -297,9 +297,9 @@ This second example shows how to ensure all newlines in an included file are cor
 
     {{ @include < "c:\myfile.txt" > replace-newlines < {{ @newline }} }}
 
-## @now
+## @now ⛔
 
-⛔ Returns the date and time that _rpt_ was executed.
+Returns the date and time that _rpt_ was executed as UTC.
 
 Use filters to format the date as required.
 
@@ -307,9 +307,9 @@ Parameters: none
 
 Return type: _DateTime_
 
-## @null
+## @null ⛔
 
-⛔ Returns the null value.
+Returns the null value.
 
 The main use case for this command is for use in variable assignments to clear a variable's value, i.e to unset the variable.
 
@@ -335,9 +335,9 @@ foo is now unset
 
 🗒️ `{{ @null }}` is shorthand for `{{ @construct < "Null" }}`
 
-## @os
+## @os ⛔
 
-⛔ Returns an object giving information about the operating system on which the program is being run.
+Returns an object giving information about the operating system on which the program is being run.
 
 Use filters to extract various pieces of information, such as folder names, version data, etc.
 
@@ -349,9 +349,9 @@ Return type: _OS_
 
 🗒️ `{{ @os }}` is shorthand for `{{ @construct < "OS" }}`
 
-## @out-file
+## @out-file ⛔
 
-⛔ Returns an object providing details about the output file currently being processed.
+Returns an object providing details about the output file currently being processed.
 
 Use filters to extract detailed file information.
 
@@ -361,9 +361,9 @@ Parameters: none
 
 Return type: _File_ or _Null_
 
-## @project-dir
+## @project-dir ⛔
 
-⛔ Returns an object describing the project directory. Defaults to the directory from where any variables definition file was loaded, but can be overridden on the command line.
+Returns an object describing the project directory. Defaults to the directory from where any variables definition file was loaded, but can be overridden on the command line.
 
 Use filters to extract detailed directory information.
 
@@ -371,9 +371,9 @@ Parameters: none
 
 Return type: _Directory_
 
-## @true
+## @true ⛔
 
-⛔ Returns a _Boolean_ true value.
+Returns a _Boolean_ true value.
 
 This command is useful in arguments whenever a _Boolean_ true value is required.
 
@@ -381,9 +381,9 @@ Parameters: none
 
 Return type: _Boolean_
 
-## @unless
+## @unless ⛔
 
-⛔ Returns the value of the 2nd or parameter unless the 1st parameter is truthy in which case the 3rd parameter is output.
+Returns the value of the 2nd or parameter unless the 1st parameter is truthy in which case the 3rd parameter is output.
 
 This command is equivalent to the `@if` command with its first parameter logically negated.
 
@@ -401,9 +401,9 @@ For example, given a variable `us-english`, the following placeholder outputs `c
 {{ @unless < us-english,'colour','color' }}
 ```
 
-## @var
+## @var ⛔
 
-⛔ Returns the value of the variable whose name is passed as a parameter.
+Returns the value of the variable whose name is passed as a parameter.
 
 This command is used under the cover to process variable names and need not (but can) be called directly. A variable name, say `myvar` is actually an alias for `@var < "myvar"`.
 
@@ -421,17 +421,17 @@ Parameters: name of variable of type _Text_
 
 Return type: _Text_ or _Null_
 
-## @version
+## @version ⛔
 
-⛔ Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
+Returns the version number of the program in the standard format used for [semantic versioning](https://semver.org/).
 
 Parameters: none
 
 Return type: _Text_
 
-## @work-dir
+## @work-dir ⛔
 
-⛔ Returns an object describing the program's working directory.
+Returns an object describing the program's working directory.
 
 Use filters to extract detailed directory information.
 
