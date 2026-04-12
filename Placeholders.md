@@ -115,6 +115,8 @@ The source of one placeholder can come from the output of another placeholder. T
 
 ### Predefined special variables
 
+> ❓ Query the requirement for special variables since iterations aren't supported by rpt
+
 These variables have names that begin with `%` and are followed by another punctuation character. Most are designed for use in placeholders nested within iterators (see below). Other than `%%`, which is also used as the source of a placeholder that is being used as a filter, these special variables have no use in placeholders used in any other context and have value _Null_.
 
 The variables, and the contexts in which they are defined, are:
