@@ -111,15 +111,13 @@ Real numbers may also be entered in scientific format, for example `0.56e-42` an
 
 The value of a numeric literal is used unchanged as the placeholder source.
 
-## Nested placeholders
+### Nested placeholders
 
 The source of one placeholder can come from the output of another placeholder. The use cases for this are arcane, and unless filters are used, pointless.
 
 ### Predefined special variables
 
-> ❓ Query the requirement for special variables since iterations aren't supported by rpt
-
-These variables have names that begin with `%` and are followed by another punctuation character. Most are designed for use in placeholders nested within iterators (see below). Other than `%%`, which is also used as the source of a placeholder that is being used as a filter, these special variables have no use in placeholders used in any other context and have value _Null_.
+These variables have names that begin with `%` and are followed by another punctuation character. Most are designed for use in placeholders nested within iterators (see below). The exception is `%%`, which is also used as the source of a placeholder that is being used as a filter, these special variables have no use in placeholders used in any other context and have value _Null_.
 
 The variables, and the contexts in which they are defined, are:
 
@@ -132,12 +130,14 @@ The variables, and the contexts in which they are defined, are:
 
 Here are five examples of simple placeholders:
 
-1. `{{ my-variable }}` - replaced by the value of `my-variable`
-2. `{{ @cmd }}` - replaced by the output the `@cmd` command
-3. `{{ 42 }}` - replaced by the value `42`
-4. `{{ "pointless" }}` - replaced by the text `pointless`
-5. `{{ {{ 56.7 }} }}` - replaced by the floating point value `56.7`
-6. `{{ %% }}` - replaced by _Null_ since outside the contexts for which it is designed.
+1. User-defined variable: `{{ my-variable }}` - replaced by the value of `my-variable`
+2. Predefined command: `{{ @cmd }}` - replaced by the output the `@cmd` command
+3. Literal _Int_ value: `{{ 42 }}` - replaced by the integer `42`
+4. Literal _Text_ value: `{{ "pointless" }}` - replaced by the text `pointless`
+5. Nested simple placeholder: `{{ {{ 56.7 }} }}` - replaced by the floating point output of the placeholder, i.e. `56.7`
+6. Predefined special variable: `{{ %% }}` - replaced by _Null_ since `%%` is used outside the contexts for which it is designed.
+
+🗒️ All except examples 1 & 2 above are pretty useless and wouldn't normally be used.
 
 ## Filters
 
