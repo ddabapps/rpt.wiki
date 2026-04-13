@@ -454,6 +454,41 @@ Lorem
 Ipsum
 ```
 
+### Example #7
+
+This example shows how to compare values and and make decisions based on the result of the comparisons.
+
+🗒️ Here we're using the Liquid format to avoid the literal `>` and `<` operators which could be confused with comparison operators in this context.
+
+```
+{{ value := 0 | prepend: "Value = " }}
+{{ value | eq: 0 }}
+{{ value | eq: 0 | if: "zero", "non-zero" }} 
+{{ value := 42 | prepend: "Value = " }}
+{{ value | eq: 0 }}
+{{ value | eq: 0 | if: "zero", "non-zero" }} 
+```
+
+The expected output is:
+
+```
+Value = 0
+1
+zero
+Value = 42
+0
+non-zero
+```
+
+Here's what is happening:
+
+1. The first command sets `value` to `0`. This value is then piped into the `prepend` filter which adds the text `Value = ` to the value. The placeholder then returns this as the text `Value = 0`.
+2. The second command checks if `value` is equal to zero by using the `eq` filter. This returns `@true`. This value is then returned from the placeholder, which renders `@true` as `1`.
+3. The third command performs the same check with `eq` as the second command which again has result `@true`. This time `@true` is not returned from the placeholder but is instead piped into the `if` filter. `if` then returns its first (true) parameter as the string `zero`. This becomes the placeholder's return value which is rendered as-is.
+4. The fourth command changes `value` to `42`, then performs similarly to the first command, this time outputting `Value = 42`.
+5. The fifth command is similar to the second command except this time `eq` returns `@false` which is rendered as `0`.
+6. The sixth command is similar to the third command except that now `@false` is piped from `eq` into `if` which returns its second (false) parameter, `non-zero`.
+
 ## Footnotes
 
 [1] _Treacle_ placeholders are influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Treacle_ can be thought of as a less intelligent (or stupid) version of _Liquid_ because it lacks _Liquid's_ flow of control operations. In British slang the word [_thick_](https://dictionary.cambridge.org/dictionary/english/thick) is used to mean stupid. And treacle is a very thick liquid 😄. 
