@@ -10,7 +10,7 @@ A _Treacle_ place holder has the following forms:
 {{ source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN }}
 {{ var := source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN }}
 {{ var := source < arg1,arg2,argN > filter1 < arg1,arg2,argN > filterN < arg1,argN ; }}
-{{ source < arg1,arg2,argN > $iterator < init-value < ( %elem > filter < %accum ) }}
+{{ source < arg1,arg2,argN > ~iterator < init-value < ( %elem > filter < %accum ) }}
 {{{ comment text }}}
 ```
 
