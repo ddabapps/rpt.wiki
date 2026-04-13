@@ -48,6 +48,7 @@ Here's the syntax definition in a BNF-like language.
     <filter-name>           ::= <token>
     <iterator>              ::= <iterator-name> [ <args-pipe> <accumulator-init> ] 
                                   <args-pipe> <callback>
+    <iterator-name>         ::= "$" <token>
     <accumulator-init>      ::= <arg>
     <callback>              ::= "(" <cb-source> [ <cb-modifier-chain> ] ")"
     <cb-source>             ::= <magic-variable> | <source>
