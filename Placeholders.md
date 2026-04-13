@@ -35,7 +35,7 @@ This placeholder simply returns the date and time that the current execution of 
 2. A predefined command
 3. A literal value
 4. A nested placeholder
-5. A predefined special variable
+5. Special variable
 
 Each of the above entities are described in a sub-section below. However please note that some of them can also be used elsewhere in a placeholder.
 
@@ -115,16 +115,23 @@ The value of a numeric literal is used unchanged as the placeholder source.
 
 The source of one placeholder can come from the output of another placeholder. The use cases for this are arcane, and unless filters are used, pointless.
 
-### Predefined special variables
+### Special variables
 
-These variables have names that begin with `%` and are followed by another punctuation character. Most are designed for use in placeholders nested within iterators (see below). The exception is `%%`, which is also used as the source of a placeholder that is being used as a filter, these special variables have no use in placeholders used in any other context and have value _Null_.
+These variables have names that begin with `%`. Some special variables are only available in some contexts while other may have a different meaning in different contexts. If a special variable is used outside its context it always has the value `@null`.
 
-The variables, and the contexts in which they are defined, are:
+The following table lists all the available variables.
 
-* `%%` - the current element in an iteration, or the input to a placeholder used as a filter.
-* `%@` - the currently accumulated value in iterators that reduce the dimension of arrays.
-* `%_` - the whole of the array or text string being enumerated.
-* `%#` - the index of the current element in the array or text string being enumerated.
+| Variable | Context | Description |
+|----------|---------|-------------|
+| `%%`     | Nested placeholder | This stores the value at the place in the filter chain at which the nested placeholder is called. |
+| `%%`     | Iteration | The value of the current element in the iteration. |
+| `%@`     | Iteration | The currently accumulated value in iterators that reduce the dimension of arrays. |
+| `%_`     | Iteration | The whole of the array or text string being iterated. |
+| `%#`     | Iteration | The index of the current element in the array or text string being iterated, as an _Int_. |
+| `%:xxx`  | Global | The value of an environment variable whose name is `xxx`. For example `%:USERPROFILE`. If the named environment variable doesn't exist then `@null` is returned. |
+| `%^`     | Global | An array of _Text_ containing the command line parameters. `%^[0]` contains the name of the program, while `%^[1]` contains the first parameter. If there is no parameter at the given index then the value is `@null` |
+
+---------
 
 #### Use in iterators
 
@@ -159,9 +166,10 @@ Here are five examples of simple placeholders:
 3. Literal _Int_ value: `{{ 42 }}` - replaced by the integer `42`
 4. Literal _Text_ value: `{{ "pointless" }}` - replaced by the text `pointless`
 5. Nested simple placeholder: `{{ {{ 56.7 }} }}` - replaced by the floating point output of the placeholder, i.e. `56.7`
-6. Predefined special variable: `{{ %% }}` - replaced by _Null_ since `%%` is used outside the contexts for which it is designed.
+6. Special variable: `{{ %% }}` - replaced by _Null_ since `%%` is used outside the contexts for which it is designed.
+7. Special variable: `{{ %:USERPROFILE }} - replaced by the path of the current user's profile directory on Windows, as _Text_.
 
-🗒️ All except examples 1 & 2 above are pretty useless and wouldn't normally be used.
+🗒️ All except examples 1, 2 & 7 above are pretty useless and wouldn't normally be used.
 
 ## Filters
 
