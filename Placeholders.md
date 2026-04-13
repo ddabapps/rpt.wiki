@@ -19,6 +19,8 @@ All placeholders return a value.
 
 There is also a special comment placeholder, delimited by triplets of opening and closing curly braces: i.e. `{{{` ... `}}}`.
 
+Placeholders are evaluated starting at the first line of text with multiple placeholders in each line being evaluated left to right.
+
 All the above are described in the following sections. There is also an appendix that formally defines the placeholder syntax in a BNF-like notation.
 
 ## Source
@@ -182,21 +184,136 @@ The data type of the returned value is that of the last filter's output, the sou
 
 When a placeholder is resolved recursively then the returned data type is used. When a placeholder is called directly from within a document then the data is converted to text using the default text conversion method for the data type. Note that a _Null_ output is rendered as an empty string. For details of other default text conversions see [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types).
 
-In the special case where where a placeholder returns null, _and_ it is placed on a line on its own (except for white space), then the whole line will be stripped. For example:
+## White space control
 
-```text
+_Treacle_ provides four white space control operators that specify the effect on surrounding white space: `-`, `=`, `:` and `#`.
+
+The operators are explained below.
+
+### `-` and `=` operators
+
+Normally a placeholder is simply replaced by its return value within the text without any effect on surrounding white space.
+
+This can cause problems when a placeholder resolves to an empty string. For example:
+
+```
+Lorem {{ "ipsum" }} sit {{ "" }} amet.
+```
+
+Resolves to:
+
+```
+Lorem ipsum sit  amet.
+```
+
+The white space around `ipsum` is required, but the double space between `sit` and `amet` may not be what is required.
+
+To get round this problem the `=` and `-` white space control operators are provided. These must be placed either immediately after a placeholder's opening `{{` symbols or immediately before the closing `}}` symbols, for example `{{-` and `=}}`. (There is an exception to this placement rule if the `=` operator is also used - see below.)
+
+The operators only have an effect if the placeholder's return value is null or an empty string. They then have the following effect:
+
+- `{{=` - Suppresses all white space between any preceding text and the placeholder. If there is no preceding text on the same line then any white space from the start of the line is suppressed.
+- `=}}` - Supresses all between the placeholder and any following text. If there is no following text then white space up to, but not including, the end of the line is suppressed.
+- `{{-` - Suppresses any single white space character immediately before, and on the same line as, the placeholder.
+- `-}}` - Suppresses any single white space character immediately after, and on the same line as, the placeholder.
+
+Note that neither of these operators will remove any line end character sequences from the text.
+
+### `:` and `#` operators
+
+Sometimes we may want to delete a line containing only a placeholder if the placeholder resolves to an empty string. This is where the `:` and `#` operators come into play.
+
+These operator must be placed immediately before the placeholder's closing `}}` symbol, e.g. `:}}` or `#}}`. If either the `-` or `=` operators are also required then `:` or `#` must come between either `-` or `=` and `}}`. For example `=:}}` and `-#}}`.
+
+🗒️ The `:` and `#` operators are mutually exclusive - only one of them may be used in any placeholder.
+
+Both operators cause the line containing the placeholder to be deleted only if, after resolving the placeholder the line containing the placeholder is empty. The operators differ in the condition that causes the deletion to take place, as follows:
+
+- `:` - Triggers line deletion if the placeholder resolves to an empty string, regardless of how the empty string was generated.
+- `#` - Triggers line deletion only if the placeholder returns a null value.
+
+Consider the following placeholders:
+
+```
 Lorem
-{{ "" ; }}
-  {{ @cmd ; }}
+{{ @if < foo, "Bar", "" :}}
+{{ @if < foo, "Bar", "" #}}
 Ipsum
 ```
 
-Renders as:
+If `foo` is truthy then both placeholders resolves to "Bar" and both lines containing the placeholders are written as expected:
 
-```text
+```
+Lorem
+Bar
+Bar
+Ipsum
+```
+
+If `foo` is false then both placeholders return value has type _Text_ and they both resolve to an empty string. The first placeholder's `:` operator causes the line containing it to be removed, but the second placeholder is simply replaced by an empty string and leaves the line in place, because the return value does not have type _Null_:
+
+```
+Lorem
+
+Ipsum
+```
+
+If we now change the code as follows:
+
+```
+Lorem
+{{ @if < foo, "Bar", @null :}}
+{{ @if < foo, "Bar", @null #}}
+Ipsum
+```
+
+then both placeholders return _Null_ when `foo` is false and cause the line containing them to be removed. The placeholder with the `:` operator does this because a _Null_ return value resolves to an empty string. The placeholder with `#` operator now removes the line because the return value is _Null_:
+
+```
 Lorem
 Ipsum
 ```
+
+The above examples only work if the placeholder is on a line on its own with no other text or white space. When there is text we won't want the line to be deleted, but we may want to delete the line if it only contains white space. Consider the following example:
+
+```
+Lorem
+   {{ foo  :}}
+Ipsum
+```
+
+If the placeholder resolves to any empty string then the code resolves to:
+
+```
+Lorem
+   
+Ipsum
+```
+
+Where the apparently empty line actually contains three spaces. The `:` operator didn't get rid of the line. The `=` operator comes to the rescue here. Changing the code to:
+
+```
+Lorem
+   {{= foo =:}}
+Ipsum
+```
+
+gives the wanted result when the placeholder resolves to an empty string, i.e.:
+
+```
+Lorem
+Ipsum
+```
+
+Here the first `=` operator got rid of the leading spaces. The second `=` operator wasn't strictly needed here, but it is safer to include it in case any trailing spaces were present. Once `=` has done its work the line was empty and so `:` deleted the line.
+
+Note that, if there are multiple placeholder on a line without other text the line can be deleted in the case that all the placeholders resolve to empty strings like this:
+
+```
+   {{ p1 }} {{ p2 }}  {{= p3 =:}
+```
+
+The `=` and `:` operators are only needed with `p3` because placeholders are evaluated left to right. In the case when all placeholders resolve to empty strings `{{ p1 }}` is first deleted, then `{{ p2 }}` is deleted leaving only white space before `{{= p3 =:}}`. The leading `=` operator gets rid of that white space and the trailing `=` removes any trailing white space. The line is now empty and `:` removes it.
 
 ## Comments
 
@@ -214,33 +331,9 @@ Line comment
 }}}
 ```
 
-Everything between the opening `{` and closing `}`, inclusive is removed from output (strictly speaking the placeholder returns _Null_). Note that any whitespace surrounding the comment is retained. This means that text like this:
+Everything between the opening `{` and closing `}`, inclusive, is removed from output (strictly speaking the placeholder returns _Null_, which resolves to an empty string).
 
-```text
-Lorem ipsum {{{ profound comment }}} sit amet.
-```
-
-Will be rendered with two spaces between "sit" and "amet".
-
-Note that, because the comment placeholder returns _Null_, the special case discussed above applies when the placeholder is placed on a line (or lines) on its own: i.e the whole line is deleted. For example:
-
-```text
-Lorem
-{{{ comment 1 }}}
-Ipsum
-  {{{ comment 
-  number
-2 }}}
-Delorum
-```
-
-Renders as
-
-```text
-Lorem
-Ipsum
-Delorum
-```
+White space surrounding the comment is treated in exactly the same way as with a normal placeholder. The same white space control operators are available (see above). In the case of comments, the operators either follow the comment's opening `{{{` symbols or precede the closing `}}}` symbols, for example `{{{-`, `=}}}`, `:}}}` and `=#}}}`.
 
 ## Examples
 
@@ -339,15 +432,17 @@ The comment placeholder opener, `{{{`, is dealt with similarly using the placeho
 
 ### Example #6
 
-Say you want to include a blank line in your text if and only if the variable `want-blank` is truthy. Here's a way to use the fact that placeholders on a line of their own delete the line when _Null_ is returned:
+Say you want to include a blank line in your text if and only if the variable `want-blank` is truthy. Here's a way to do it using the `#` white space control operator:
 
 ```text
 Lorem
-{{ @if < want-blank, "", @null }}
+{{ @if < want-blank, "", @null #}}
 Ipsum
 ```
 
-If `want-blank` is truthy then the placeholder returns an empty string, which means the placeholder is replaced by nothing and the following new line is written, resulting in a blank line. But, when `want-blank` is falsey, the placeholder returns null, causing the placeholder and the line containing it to be deleted.
+If `want-blank` is truthy then the placeholder returns an empty string, which means the placeholder is replaced by nothing and the following new line is written, resulting in a blank line. But, when `want-blank` is falsey, the placeholder returns `null`, causing the placeholder and the line containing it to be deleted.
+
+🗒️ Note that we used the `#` operator here, rather than `:`. This is because `#` triggers line deletion only if the placeholder returns a _Null_ type value. Using `:` would have deleted the line in both cases, because it deletes lines when the placeholder resolves to an empty string, which both "" and `@null` do.
 
 In fact, because `@if` returns null by default if its third parameter is omitted, the code above can be shortened as follows (although the intent of the code is now less clear):
 
