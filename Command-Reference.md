@@ -62,6 +62,8 @@ Where only one parameter is provided it is converted to text and returned.
 
 Note that `@concat` with one parameter differs from `@echo` in that `@echo` performs no type conversion while `@concat` converts the parameter to _Text_.
 
+If any parameter is has type _Array_ then each element of the array is treated as a separate parameter. Nested arrays are recursed.
+
 Parameters: one or more of _Any_ type.
 
 Return type: _Text_
@@ -73,6 +75,55 @@ For example:
 ```
 
 returns `42FOO56.9`. Note that `{{ @null }}` gets converted to an empty string and so has no effect on the output.
+
+Another example that shows how arrays are treated:
+
+```text
+{{ @concat < 42, ['foo', 'bar', 56], 99 }}
+```
+
+is equivalent to:
+
+```text
+{{ @concat < 42, 'foo', 'bar', 56, 99 }}
+```
+
+which returns `42foobar5699`.
+
+## @concat-sep ⛔
+
+Returns a concatenation of all its parameters except the first. with each concatenated param separated by the text of the first parameter. Each concatenated parameter is converted to text using its data type's default text converter and is then appended to the text to be output. Parameters are processed from left to right, with the text value of the second parameter being the first text in the output.
+
+Where only one parameter is given an any string is returned. Where two parameters are given the text value of the second parameter is returned.
+
+Parameters:
+
+1. Separator to use, type _Text_.
+2. Zero or more parameters to be concatenated, each of type _Any_.
+
+Return type: _Text_
+
+For example:
+
+```text
+{{ @concat-sep < "|", 42, {{ 'foo' > upcase }}, {{ @null }}, 56.9 }}
+```
+
+returns `42|FOO||56.9`. Note that `{{ @null }}` gets converted to an empty string which is why there is an adjacent pair of pipe characters in the output.
+
+Another example that shows how arrays are treated:
+
+```text
+{{ @concat-sep < ', ', 42, ['foo', 'bar', 56], 99 }}
+```
+
+is equivalent to:
+
+```text
+{{ @concat < ', ', 42, 'foo', 'bar', 56, 99 }}
+```
+
+which returns `42, foo, bar, 56, 99`.
 
 ## @construct ⛔
 
