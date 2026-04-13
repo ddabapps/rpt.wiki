@@ -126,6 +126,30 @@ The variables, and the contexts in which they are defined, are:
 * `%_` - the whole of the array or text string being enumerated.
 * `%#` - the index of the current element in the array or text string being enumerated.
 
+#### Use in iterators
+
+🚧 TODO - add this content. 🚧
+
+#### Use of `%%` in nested placeholders
+
+In the case of nested placeholders the value of `%%` is the value at the place in the filter chain in which the nested placeholder is located. For example, if we have the following nested placeholder:
+
+```
+{{ 42 > {{ %% > plus < 7}} }}
+```
+
+the value `42` is passed down the pipe into the nested placeholder, so it returns `49`.
+
+If however we manipulate the source value before calling the nested placeholder then the value passed to it will be different. For example, with the following placeholder:
+
+```
+{{ 42 > gt < 56 > {{ %% > if < "true", "false" }} > upcase }}
+```
+
+_Int_ value `42` is piped into the `gt` filter which outputs a _Boolean_. This is the value that is piped into the nested placeholder and so `%%` has a _Boolean_ value, which on this occasion is `@false`. This value is then piped to the `if` filter which returns either `true` or `false` (in this case `false`). The output of the nested placeholder then continues down the filter chain and is upper cased, resulting in the outer placeholder returning `FALSE`.
+
+🗒️ The above placeholder is for illustrative purposes only; it could be rewritten without a nested placeholder.
+
 ### Examples of source-only placeholders
 
 Here are five examples of simple placeholders:
