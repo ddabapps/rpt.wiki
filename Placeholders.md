@@ -190,6 +190,8 @@ _Treacle_ provides four white space control operators that specify the effect on
 
 The operators are explained below.
 
+🗒️ Since these operators affect the text surrounding a placeholder they only have an effect when a placeholder is embedded in the text. Consequently the operators are meaningless if used in nested placeholders. It follows that the operators should not be used in nested placeholders; if they are present they will be ignored.
+
 ### `-` and `=` operators
 
 Normally a placeholder is simply replaced by its return value within the text without any effect on surrounding white space.
