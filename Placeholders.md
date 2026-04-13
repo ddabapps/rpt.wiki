@@ -489,6 +489,32 @@ Here's what is happening:
 5. The fifth command is similar to the second command except this time `eq` returns `@false` which is rendered as `0`.
 6. The sixth command is similar to the third command except that now `@false` is piped from `eq` into `if` which returns its second (false) parameter, `non-zero`.
 
+### Example #8
+
+This example shows how to use multiple comparisons. It does this by using a nested placeholder. Line suppression and output suppression are also demonstrated.
+
+🗒️ Once again we're using Liquid format to avoid the literal `>` and `<` operators which could be confused with comparison operators in this context.
+
+```
+{{ value := 0; #}}
+{{ value | eq: 0 | if: "zero", {{ value | gt: 0 | if: "positive", "negative"  }} }} 
+{{ value := 42; #}}
+{{ value | eq: 0 | if: "zero", {{ value | gt: 0 | if: "positive", "negative"  }} }} 
+{{ value := -56; #}}
+{{ value | eq: 0 | if: "zero", {{ value | gt: 0 | if: "positive", "negative"  }} }} 
+```
+
+The expected output is:
+```
+zero
+positive
+negative
+```
+
+First of all, the placeholders at lines 1, 3 and 5 that assign to `value` return _Null_ (because of the `;` operator) which the `#` operator acts upon to remove the line containing the placeholder.
+
+Lines 2, 4 and 6 are all identical. First the value of `value` is piped into the `eq` filter which checks if value is zero. The result of the comparison (_Boolean_) is piped into the `if` filter. If the input to `if` is `@true` then the value is `0` and `zero` is output from the filter and then from the placeholder. If the input to `if` is `@false` then the nested placeholder that forms second parameter of `if` is called. This nested placeholder now pipes `value` into the `gt` operator to check if the value is greater than zero. The _Boolean_ result is piped to an `if` filter which returns `positive` if `gt` returned `@true` or `negative` otherwise. The nested placeholder returns the chosen string value which is then returned from the outer level `if` filter and hence from the outer placeholder. Note that the nested placeholder is only called when `value` is not `0`.
+
 ## Footnotes
 
 [1] _Treacle_ placeholders are influenced by [_Liquid_ filters](https://shopify.dev/api/liquid/filters). _Treacle_ can be thought of as a less intelligent (or stupid) version of _Liquid_ because it lacks _Liquid's_ flow of control operations. In British slang the word [_thick_](https://dictionary.cambridge.org/dictionary/english/thick) is used to mean stupid. And treacle is a very thick liquid 😄. 
