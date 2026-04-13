@@ -59,7 +59,7 @@ Here's the syntax definition in a BNF-like language.
     <cb-args>               ::= <cb-arg> [ "," <cb-args> ]
     <cb-arg>                ::= <arg> | <magic-variable>
     <variable>              ::= <token> [ "[" <array-indices>  "]" ]
-    <magic-variable>        ::= "%" <variable>
+    <magic-variable>        ::= "%%" | "%@" | "%_" | "%#"
     <array-indices>         ::= <array-index> [ "," <array-indices> ]
     <array-index>           ::= <integer> | <variable> | <placeholder>
     <token>                 ::= <letter> [ <token-body> ]
