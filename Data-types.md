@@ -22,7 +22,6 @@ All data types are immutable.
 | _URL_ ⛔ | Represents a URL | Complete URL | Default string as double quoted, escaped string | Always truthy | String literal or _Text_ object containing complete URL. 🗒 Any illegal characters in the parameter will be correctly URL encoded. |
 | _Array_ ⛔ | Array of values of a any type. _Null_ elements represent unset values. 🗒 Although elements can have type _OS_, there is no point since all _OS_ values are the same.  | Concatenation, comma separated, of the literal values of the array elements, surrounded by square brackets | Default string | Truthy iff at least one element is truthy. | A parameter, of _Any_ type, for each array element. |
 | _OS_ ⛔ | Object describing the underlying operating system | OS version | none | Always truthy | None. |
-| _Any_ ⛔ | Wraps any of the other data types. | The default string of the wrapped data type. | As wrapped type | Truthy iff the wrapped data type is truthy | An instance of data type to be wrapped. |
 | _Null_ ⛔ | A null object. Has no value or attributes. | Empty string. | none | Always falsey | None. |
 
 ♤ Literal value is the string representation of the value used for that type when writing out an Array default string.
@@ -31,7 +30,7 @@ All data types are immutable.
 
 ⚠️ The _OS_ and _Null_ data types are singletons, i.e. only one instance of each object exists. The first time their constructor are called the singleton object is constructed. Any subsequent calls to the constructors simply returns the existing instance. 
 
-🗒️ The pseudo type _Number_ is used in the documentation. It is used to mean either an _Int_ or a _Float_.
+🗒️ The pseudo types _Any_ and _Number_ are used in the documentation. _Any_ used when any of the above types can be used. _Numeric_ is used to mean either an _Int_ or a _Float_.
 
 A placeholder itself has the type of the output of the last filter, or of the source if there are no filters, or _Null_ if the `;` output suppression operator was used. When a top level placeholder is rendered the data it returns is converted to text using the data type's default string representation.
 
