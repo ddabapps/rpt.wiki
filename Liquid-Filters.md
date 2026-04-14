@@ -250,12 +250,12 @@ The following shows how to allow false to be passed through from input to output
 Outputs
 
 ```text
-1
-0
-1
+true
+false
+true
 ```
 
-🗒️ _Treacle_ renders Boolean true and false as `1` and `0` respectively while _Liquid_ renders the values as `true` and `false`.
+🗒️ _Treacle_ follows _Liquid_ in that it renders Boolean `@true` and `@false` as `true` and `false` respectively.
 
 ## [divided_by](https://shopify.github.io/liquid/filters/divided_by/) ⛔
 
