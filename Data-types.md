@@ -21,7 +21,7 @@ All data types are immutable.
 | _Directory_ ⛔ | Represents a directory in the file system | Full path to the directory | Default string as double quoted, escaped string | Always truthy | String literal or _Text_ object containing full or relative directory path. 🗒 Either `\` or `/` can be used as path separators: the correct separator for the OS will be substituted automatically. |
 | _URL_ ⛔ | Represents a URL | Complete URL | Default string as double quoted, escaped string | Always truthy | String literal or _Text_ object containing complete URL. 🗒 Any illegal characters in the parameter will be correctly URL encoded. |
 | _Array_ ⛔ | Array of values of a any type. _Null_ elements represent unset values. 🗒 Although elements can have type _OS_, there is no point since all _OS_ values are the same.  | Concatenation, comma separated, of the literal values of the array elements, surrounded by square brackets | Default string | Truthy iff at least one element is truthy. | A parameter, of _Any_ type, for each array element. |
-| _OS_ ⛔ | Object describing the underlying operating system | OS version | none | Always truthy | None. |
+| _OS_ ⛔ | Object describing the underlying operating system | OS Details | none | Always truthy | None. |
 | _Null_ ⛔ | A null object. Has no value or attributes. | Empty string. | none | Always falsey | None. |
 
 ♤ Literal value is the string representation of the value used for that type when writing out an Array default string.
