@@ -4,7 +4,7 @@
 
 All predefined `@` commands are listed here.
 
-> Command labelled ⛔ are not yet implemented.
+> Commands labelled ⛔ are not yet implemented and those labelled 🚧 and being developed.
 
 ## @array ⛔
 
@@ -36,7 +36,7 @@ Empty array: []
 
 🗒 `@array < a,b,c` is a shorthand for `@construct "Array", a,b,c`
 
-## @bool ⛔
+## @bool 🚧
 
 Converts the parameter into a Boolean value, depending on the parameter's truthiness. Truthy and falsy values for different types are described on the [Data Types](https://github.com/delphidabbler/rpt/wiki/Data-types) page.
 
@@ -199,7 +199,7 @@ Parameter: Name of the environment variable, type _Text_.
 
 Return type: _Text_ or _Null_
 
-## @false ⛔
+## @false 🚧
 
 Returns a _Boolean_ false value.
 
@@ -422,7 +422,7 @@ Parameters: none
 
 Return type: _Directory_
 
-## @true ⛔
+## @true 🚧
 
 Returns a _Boolean_ true value.
 
