@@ -10,11 +10,13 @@ The filters listed on this page are based on, and have similar syntax and purpos
 
 🗒️ Those filters listed here that are not yet implemented are marked with a ⛔ symbol.
 
+🗒️ Filters under development a marked with a 🚧 symbol.
+
 The examples included with many of the filters are copied or adapted from the Liquid documentation and so use the Liquid `|` pipe and `:` parameter symbols instead of the `>` and `<` symbols normally used by _rpt_.
 
 A link to the original Liquid documentation is included with each filter.
 
-## [abs](https://shopify.github.io/liquid/filters/abs/) ⛔
+## [abs](https://shopify.github.io/liquid/filters/abs/) 🚧
 
 Returns the absolute value of a numberish value provided on its input. If the input is not numberish then an error is reported.
 
@@ -42,7 +44,7 @@ Outputs
 42
 ```
 
-## [append](https://shopify.github.io/liquid/filters/append/) ⛔
+## [append](https://shopify.github.io/liquid/filters/append/) 🚧
 
 Appends the text given as a parameter to the input and returns the result.
 
@@ -64,7 +66,7 @@ Outputs
 /my/fancy/url.html
 ```
 
-## [at_least](https://shopify.github.io/liquid/filters/at_least/) ⛔
+## [at_least](https://shopify.github.io/liquid/filters/at_least/) 🚧
 
 Limits a number to a minimum value. This filter outputs the larger of the input number and the parameter.
 
@@ -96,7 +98,7 @@ Outputs
 7.0
 ```
 
-## [at_most](https://shopify.github.io/liquid/filters/at_most/) ⛔
+## [at_most](https://shopify.github.io/liquid/filters/at_most/) 🚧
 
 Limits a number to a maximum value. This filter outputs the smaller of the input number and the parameter.
 
@@ -202,7 +204,7 @@ Fri, Jul 17, 15
 2015
 ```
 
-## [default](https://shopify.github.io/liquid/filters/default/) ⛔
+## [default](https://shopify.github.io/liquid/filters/default/) 🚧
 
 Provides a default value for any input with no assigned value. The filter's parameter is output if the input is _Null_, false, or is the empty string.
 
