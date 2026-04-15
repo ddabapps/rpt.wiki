@@ -41,7 +41,7 @@ Here's the syntax definition in a BNF-like language.
     <command-name>          ::= "@" <token>
     <args-group>            ::= <args-pipe> <args>
     <args>                  ::= <arg> [ "," <args> ]
-    <arg>                   ::= <literal-value> | <placeholder> | <variable>
+    <arg>                   ::= <literal-value> | <placeholder> | <variable> | <command>
     <modifier-chain>        ::= <modifier-pipe> <modifier> [ <modifier-chain> ]
     <modifier>              ::= <filter> | <iterator>
     <filter>                ::= <filter-name> [ <args-group> ]
