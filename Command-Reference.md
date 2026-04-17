@@ -448,7 +448,7 @@ This second example shows how to ensure all newlines in an included file are cor
 
     {{ @include < "c:\myfile.txt" > replace-newlines < {{ @newline }} }}
 
-## @now ⛔
+## @now 🚧
 
 Returns the date and time that _rpt_ was executed as UTC.
 
@@ -458,7 +458,7 @@ Parameters: none
 
 Return type: _DateTime_
 
-## @null ⛔
+## @null 🚧
 
 Returns the null value.
 
