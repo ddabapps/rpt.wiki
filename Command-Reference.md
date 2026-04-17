@@ -159,6 +159,73 @@ Lorem ipsum : clara.txt : February
 
         {{ d := "C:\alice\bob" > to-dir ; }}
 
+## @datetime 🚧
+
+Creates and returns a _DateTime_ value from the provided _Int_ parameters.
+
+Parameters: seven _Int_ values, of which the last four are optional, as follows:
+
+1. year (required). An _Int_ >= `1900`.
+2. month (required). An _Int_ in the range [`1`..`12`].
+3. day (required). An _Int_ in the range [`1`..`31`].
+4. hour (optional: default is `0`). An _Int_ in the range [`0`..`23`].
+5. minute (optional: default is `0`). An _Int_ in the range [`0`..`59`].
+6. second (optional: default is `0`). An _Int_ in the range [`0`..`59`].
+7. micro second (option: default is `0`). An _Int_ in the range [`0`..`999`].
+
+If there is an error in conversion, if parameters are out of range or if any parameter is not _Int_ then _Null_ is returned.
+
+Output type: _DateTime_ | _Null_ on error.
+
+Examples:
+
+```text
+{{ @datetime < 2026, 4, 17, 14, 21, 59, 123 }}
+{{ @datetime < 1959, 1, 3 }}
+```
+
+The output of the above placeholders is:
+
+```text
+2026-04-17T14:21:59.123Z
+1959-01-03T00:00:00.000Z
+```
+
+🗒 `@datetime < a,b,c,d,e,f,g` is a shorthand for `@construct "Array", a,b,c,d,e,f,g`
+
+## @directory 🚧
+
+Creates and returns a _Directory_ value from the provided _Text_ parameter.
+
+Parameters: Type is _Text_ | _Null_. The name of the directory as _Text_. The parameter is optional, in which case the directory name is blank. A _Null_ type can also represent an empty string.
+
+Path separator characters a adjusted to be correct for the underlying operating system, i.e. `\` or Windows or `/` on Linux.
+
+If any error occurs then a _Null_ value is returned.
+
+Return type: _Directory_ | _Null_.
+
+Example:
+
+```text
+{{ @directory < "foo\bar\" }}
+```
+
+Which returns
+
+```text
+foo\bar\
+```
+on Windows, or
+
+```text
+foo/bar/
+```
+
+on Linux.
+
+🗒 `@directory < "/foo/bar/"` is the equivalent of `@construct < "Directory", "/foo/bar/"`.
+
 ## @echo ⛔
 
 Returns the value of its sole parameter.
@@ -208,6 +275,39 @@ This command is useful in arguments whenever a _Boolean_ false value is required
 Parameters: none
 
 Return type: _Boolean_
+
+## @file 🚧
+
+Creates and returns a _File_ value from the provided _Text_ parameter.
+
+Parameters: Type is _Text_ | _Null_. The name of the file as _Text_. The parameter is optional, in which case the file name is blank. A _Null_ type can also represent an empty string.
+
+Path separator characters a adjusted to be correct for the underlying operating system, i.e. `\` or Windows or `/` on Linux.
+
+If any error occurs then a _Null_ value is returned.
+
+Return type: _File_ | _Null_.
+
+Example:
+
+```text
+{{ @file < "foo\bar\baz.txt" }}
+```
+
+Which returns
+
+```text
+foo\bar\baz.txt
+```
+on Windows, or
+
+```text
+foo/bar/baz.txt
+```
+
+on Linux.
+
+🗒 `@file < "/foo/bar/baz.txt"` is the equivalent of `@construct < "File", "/foo/bar/baz.txt"`.
 
 ## @file-path-sep ⛔
 
@@ -386,7 +486,7 @@ foo is now unset
 
 🗒️ `{{ @null }}` is shorthand for `{{ @construct < "Null" }}`
 
-## @os ⛔
+## @os 🚧
 
 Returns an object giving information about the operating system on which the program is being run.
 
