@@ -159,7 +159,7 @@ Lorem ipsum : clara.txt : February
 
         {{ d := "C:\alice\bob" > to-dir ; }}
 
-## @datetime 🚧
+## @datetime
 
 Creates and returns a _DateTime_ value from the provided _Int_ parameters.
 
@@ -448,7 +448,7 @@ This second example shows how to ensure all newlines in an included file are cor
 
     {{ @include < "c:\myfile.txt" > replace-newlines < {{ @newline }} }}
 
-## @now 🚧
+## @now
 
 Returns the date and time that _rpt_ was executed as UTC.
 
