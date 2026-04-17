@@ -54,7 +54,7 @@ For example, consider the following code where `foo` is a variable:
 
 🗒️ `{{ @bool < param }}` is shorthand for `{{ @construct < "Boolean",param }}`
 
-## @concat ⛔
+## @concat
 
 Returns a concatenation of all its parameters. Each parameter is converted to text using its data type's default text converter and is then appended to the text to be output. Parameters are processed from left to right, with the text value of the first parameter being the first text in the output.
 
