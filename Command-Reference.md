@@ -458,7 +458,7 @@ Parameters: none
 
 Return type: _DateTime_
 
-## @null 🚧
+## @null
 
 Returns the null value.
 
