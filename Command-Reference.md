@@ -237,7 +237,7 @@ on Linux.
 
 🗒 `@directory < "/foo/bar/"` is the equivalent of `@construct < "Directory", "/foo/bar/"`.
 
-## @directory-sep 🚧
+## @directory-sep
 
 Returns the directory separator used by the operating system. This is `\` on Windows and `/` on Unix/Linux based systems.
 
