@@ -301,7 +301,7 @@ Parameters: none
 
 Return type: _Boolean_
 
-## @file 🚧
+## @file
 
 Creates and returns a _File_ value from the provided _Text_ parameter.
 
