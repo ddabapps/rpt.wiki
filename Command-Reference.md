@@ -199,32 +199,57 @@ Creates and returns a _Directory_ value from the provided _Text_ parameter.
 
 Parameters: Type is _Text_ | _Null_. The name of the directory as _Text_. The parameter is optional, in which case the directory name is blank. A _Null_ type can also represent an empty string.
 
-Path separator characters a adjusted to be correct for the underlying operating system, i.e. `\` or Windows or `/` on Linux.
+The directory separator character should be the correct one for the operating system, i.e. `\` on Windows and `/` on Linux.
+
+> 🗒️ On Windows `/` is an alternative directory separator and can be specified instead of `\`. All occurrences of `/` will be replaced by `\`.
+>
+> 🗒️ On Linux `\` is a valid directory name character and is not an alternative for `/`, so `\` is not converted to `/`.
+>
+> ⚠️ When the directory name is specified as a string literal, `\` must be escaped, e.g. "\\foo\\bar".
+>
+> ⚠️ To include a `\` in a Linux directory name it must be escaped, i.e. `\\`. Therefore to include such a name in a string literal parameter `\\` need to be escaped again to `\\\\`.
 
 If any error occurs then a _Null_ value is returned.
 
 Return type: _Directory_ | _Null_.
 
-Example:
+Examples:
 
 ```text
-{{ @directory < "foo\bar\" }}
+Backslash separator: {{ @directory < "foo\\bar\\" }}
+Forward slash separator: {{ @directory < "foo/bar/" }}
 ```
 
-Which returns
+returns
 
 ```text
-foo\bar\
+Backslash separator: foo\bar\
+Forward slash separator: foo\bar\
 ```
-on Windows, or
+on Windows and 
 
 ```text
-foo/bar/
+Backslash separator: foo\bar\
+Forward slash: foo/bar/
 ```
 
 on Linux.
 
 🗒 `@directory < "/foo/bar/"` is the equivalent of `@construct < "Directory", "/foo/bar/"`.
+
+## @directory-sep 🚧
+
+Returns the directory separator used by the operating system. This is `\` on Windows and `/` on Unix/Linux based systems.
+
+Parameters: none
+
+Return type: _Text_
+
+In the following example directory `foo` and subdirectory `bar` are joined together into a relative path:
+
+    {{ "foo" > append < {{ @directory-sep }} > append < "bar" }}
+
+This placeholder resolves as `foo\bar` on Windows and `foo/bar` on Linux.
 
 ## @echo ⛔
 
@@ -282,46 +307,45 @@ Creates and returns a _File_ value from the provided _Text_ parameter.
 
 Parameters: Type is _Text_ | _Null_. The name of the file as _Text_. The parameter is optional, in which case the file name is blank. A _Null_ type can also represent an empty string.
 
-Path separator characters a adjusted to be correct for the underlying operating system, i.e. `\` or Windows or `/` on Linux.
+Directory separator characters a adjusted to be correct for the underlying operating system, i.e. `\` or Windows or `/` on Linux.
+
+If the file name includes directory separators, they should be the correct one for the operating system, i.e. `\` on Windows and `/` on Linux.
+
+> 🗒️ On Windows `/` is an alternative separator and can be specified instead of `\`. All occurrences of `/` will be replaced by `\`.
+>
+> 🗒️ On Linux `\` is a valid file name character and is not an alternative for `/`, so `\` is not converted to `/`.
+>
+> ⚠️ When the file name is specified as a string literal, `\` must be escaped, e.g. "\\foo\\bar".
+>
+> ⚠️ To include a `\` in a Linux file name it must be escaped, i.e. `\\`. Therefore to include such a name in a string literal parameter `\\` need to be escaped again to `\\\\`.
 
 If any error occurs then a _Null_ value is returned.
 
 Return type: _File_ | _Null_.
 
-Example:
+Examples:
 
 ```text
-{{ @file < "foo\bar\baz.txt" }}
+Backslash separator: {{ @directory < "foo\\bar\\baz.txt" }}
+Forward slash separator: {{ @directory < "foo/bar/baz.txt" }}
 ```
 
-Which returns
+returns
 
 ```text
-foo\bar\baz.txt
+Backslash separator: foo\bar\baz.txt
+Forward slash separator: foo\bar\baz.txt
 ```
-on Windows, or
+on Windows and 
 
 ```text
-foo/bar/baz.txt
+Backslash separator: foo\bar\baz.txt
+Forward slash: foo/bar/baz.txt
 ```
 
 on Linux.
 
 🗒 `@file < "/foo/bar/baz.txt"` is the equivalent of `@construct < "File", "/foo/bar/baz.txt"`.
-
-## @file-path-sep ⛔
-
-Returns the file path separator used by the operating system. This is `\` on Windows and `/` on Unix/Linux based systems.
-
-Parameters: none
-
-Return type: _Text_
-
-In the following example directory `foo` and subdirectory `bar` are joined together into a relative path:
-
-    {{ "foo" > append < {{ @file-path-sep }} > append < "bar" }}
-
-This placeholder resolves as `foo\bar` on Windows and `foo/bar` on Linux.
 
 ## @if ⛔
 
