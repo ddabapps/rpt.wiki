@@ -510,7 +510,7 @@ foo is now unset
 
 🗒️ `{{ @null }}` is shorthand for `{{ @construct < "Null" }}`
 
-## @os 🚧
+## @os
 
 Returns an object giving information about the operating system on which the program is being run.
 
