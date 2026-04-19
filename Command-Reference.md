@@ -456,7 +456,7 @@ Results:
 
 Note that, in the 3rd example, _Int_ `3` gets converted to a _Float_, because one parameter is a _Float_.
 
-## @newline 🚧
+## @newline
 
 Returns the default newline character sequence for the operating system, i.e. `\r\n` for Windows and `\n` for Linux/Unix based systems.
 
