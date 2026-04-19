@@ -283,9 +283,9 @@ are equivalent to
 
 respectively.
 
-## @env 🚧
+## @env
 
-Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't exist then _Null_ is returned.
+Returns the value of an environment variable whose name is passed as a parameter. If the environment variable doesn't then an empty _Text_ value returned. If the name is empty or a the parameter is not _Text_ then a _Null_ value is returned.
 
 Parameter: Name of the environment variable, type _Text_.
 
