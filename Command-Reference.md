@@ -197,7 +197,7 @@ The output of the above placeholders is:
 
 Creates and returns a _Directory_ value from the provided _Text_ parameter.
 
-Parameters: Type is _Text_ | _Null_. The name of the directory as _Text_. The parameter is optional, in which case the directory name is blank. A _Null_ type can also represent an empty string.
+Parameters: Type is _Text_. The name of the directory as _Text_. The parameter is required. An empty string is permitted.  A fully specified path or a relative path are both permitted.
 
 The directory separator character should be the correct one for the operating system, i.e. `\` on Windows and `/` on Linux.
 
@@ -305,7 +305,7 @@ Return type: _Boolean_
 
 Creates and returns a _File_ value from the provided _Text_ parameter.
 
-Parameters: Type is _Text_ | _Null_. The name of the file as _Text_. The parameter is optional, in which case the file name is blank. A _Null_ type can also represent an empty string.
+Parameters: Type is _Text_. The name of the file as _Text_. The parameter is required. An empty string is permitted. As simple file name, fully specified path or a relative path are all permitted.
 
 Directory separator characters a adjusted to be correct for the underlying operating system, i.e. `\` or Windows or `/` on Linux.
 
