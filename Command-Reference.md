@@ -193,7 +193,7 @@ The output of the above placeholders is:
 
 🗒 `@datetime < a,b,c,d,e,f,g` is a shorthand for `@construct "Array", a,b,c,d,e,f,g`
 
-## @directory 🚧
+## @directory
 
 Creates and returns a _Directory_ value from the provided _Text_ parameter.
 
