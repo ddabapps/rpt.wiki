@@ -90,7 +90,7 @@ is equivalent to:
 
 which returns `42foobar5699`.
 
-## @concat-sep ⛔
+## @concat-sep 🚧
 
 Returns a concatenation of all its parameters except the first. with each concatenated param separated by the text of the first parameter. Each concatenated parameter is converted to text using its data type's default text converter and is then appended to the text to be output. Parameters are processed from left to right, with the text value of the second parameter being the first text in the output.
 
