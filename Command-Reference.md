@@ -412,7 +412,7 @@ Parameters: none
 
 Return type: _Directory_
 
-## @max 🚧
+## @max
 
 Returns the largest of all the command's parameters.
 
@@ -434,7 +434,7 @@ Results:
 
 Note that, in the 3rd example, _Int_ `5` gets converted to a _Float_, because one parameter is a _Float_.
 
-## @min 🚧
+## @min
 
 Returns the smallest of all the command's parameters.
 
