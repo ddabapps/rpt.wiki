@@ -42,7 +42,7 @@ Outputs
 42
 ```
 
-## [append](https://shopify.github.io/liquid/filters/append/) 🚧
+## [append](https://shopify.github.io/liquid/filters/append/)
 
 Appends the text given as a parameter to the input and returns the result.
 
