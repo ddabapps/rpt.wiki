@@ -8,15 +8,13 @@ The filters listed on this page are based on, and have similar syntax and purpos
 
 🗒️ Not all liquid filters will necessarily be implemented.
 
-🗒️ Those filters listed here that are not yet implemented are marked with a ⛔ symbol.
-
-🗒️ Filters under development a marked with a 🚧 symbol.
+🗒️ Those filters listed here that are not yet implemented are marked with a ⛔ symbol. Filters under development are marked with a 🚧 symbol. Filters with no postfixed symbol have been implemented and tested.
 
 The examples included with many of the filters are copied or adapted from the Liquid documentation and so use the Liquid `|` pipe and `:` parameter symbols instead of the `>` and `<` symbols normally used by _rpt_.
 
 A link to the original Liquid documentation is included with each filter.
 
-## [abs](https://shopify.github.io/liquid/filters/abs/) 🚧
+## [abs](https://shopify.github.io/liquid/filters/abs/)
 
 Returns the absolute value of a numberish value provided on its input. If the input is not numberish then an error is reported.
 
