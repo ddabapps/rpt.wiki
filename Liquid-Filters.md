@@ -180,6 +180,69 @@ Outputs:
 184
 ```
 
+## [`compact`](https://shopify.github.io/liquid/filters/compact/) ⛔
+
+Removes any _Null_ values from an array.
+
+Parameters: None
+
+Input type: _Array_
+
+Output type: _Array_
+
+Example:
+
+```text
+{{ ["business","celebrities",Null,"lifestyle","sports",Null,"technology"] | compact }}
+```
+
+Outputs
+
+```text
+["business","celebrities","lifestyle","sports","technology"]
+```
+
+## [`concat`](https://shopify.github.io/liquid/filters/concat/) ⛔
+
+Concatenates two arrays. A new array is output comprising the input array's elements followed by the elements of the array provided as a parameter.
+
+Parameter: The array to be concatenated to the input array. Type _Array_.
+
+Input type: _Array_
+
+Output type: _Array_
+
+🗒️ The Liquid specification provides for only a single parameter array, meaning that multiple arrays can only be concatenated by chaining more than one `concat` filters.
+
+💡 Create a custom _rpt_ filter (`concat-arrays`?) that can take any number of array parameters and so perform multiple concatenations at the same time.
+
+Example:
+
+```text
+{{ fruits := "apples, oranges, peaches" | split: ", " ; }}
+{{ vegetables := "carrots, turnips, potatoes" | split: ", " ; }}
+{{ food := fruits | concat: vegetables }}
+```
+
+Outputs:
+
+```text
+["apples","oranges","peaches","carrots","turnips","potatoes"]
+```
+
+Example of chained concatenation (assuming we still have the `fruits` and `vegetables` variables defined above):
+
+```text
+{{ furniture := "chairs, tables, shelves" | split: ", " ; }}
+{{ everything := fruits | concat: vegetables | concat: furniture }}
+```
+
+Outputs:
+
+```text
+["apples","oranges","peaches","carrots","turnips","potatoes","chairs","tables","shelves"]
+```
+
 ## [`date`](https://shopify.github.io/liquid/filters/date/) ⛔
 
 Formats a _DateTime_ as a _Text_ value according to the format string passed as a parameter. The format string has the same syntax as [strftime](https://man7.org/linux/man-pages/man3/strftime.3.html).
