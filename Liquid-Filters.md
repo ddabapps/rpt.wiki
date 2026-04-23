@@ -66,7 +66,7 @@ Outputs
 /my/fancy/url.html
 ```
 
-## [`at_least`](https://shopify.github.io/liquid/filters/at_least/) 🚧
+## [`at_least`](https://shopify.github.io/liquid/filters/at_least/)
 
 Limits a number to a minimum value. This filter outputs the larger of the input number and the parameter.
 
@@ -98,7 +98,7 @@ Outputs
 7.0
 ```
 
-## [`at_most`](https://shopify.github.io/liquid/filters/at_most/) 🚧
+## [`at_most`](https://shopify.github.io/liquid/filters/at_most/)
 
 Limits a number to a maximum value. This filter outputs the smaller of the input number and the parameter.
 
@@ -204,7 +204,7 @@ Fri, Jul 17, 15
 2015
 ```
 
-## [`default`](https://shopify.github.io/liquid/filters/default/) 🚧
+## [`default`](https://shopify.github.io/liquid/filters/default/)
 
 Provides a default value for any input with no assigned value. The filter's parameter is output if the input is _Null_, false, or is the empty string.
 
