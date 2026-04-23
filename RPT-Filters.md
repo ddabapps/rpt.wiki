@@ -1,12 +1,14 @@
 # _rpt_ Filters
 
-> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+> **⚠️⚠️ Filters on this page are subject to change or removal. ⚠️⚠️**
 
 ⚒️  _**MORE TO COME: Check back later**_
 
 The filters listed on this page are unique to _rpt_, they are not copies of Liquid filters.
 
-> Filters labelled ⛔ are not yet implemented and those labelled 🚧 and being developed.
+> 🗒️ Filters with a ⛔ suffix are not yet implemented, those suffixed 🚧 are under development and those suffixed ❓ are being considered for removal. Commands with no suffix have been implemented _and_ tested.
+>
+> ⚠️ Filters on this page are subject to change or removal.
 
 ## Mathematical Filters
 

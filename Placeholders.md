@@ -1,6 +1,6 @@
 # Placeholders
 
-> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+> **⚠️⚠️ This description of placeholders is subject to change or removal. ⚠️⚠️**
 
 ## Introduction
 

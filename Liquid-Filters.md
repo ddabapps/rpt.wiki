@@ -1,14 +1,16 @@
 # Liquid Filters 💧
 
-> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
+> **⚠️⚠️ Filters on this page are subject to change or removal. ⚠️⚠️**
 
 ⚒️  _**MORE TO COME: Check back later**_
 
 The filters listed on this page are based on, and have similar syntax and purpose to, [Liquid](https://shopify.github.io/liquid/) filters. They are not guaranteed to work in exactly the same way as the Liquid versions, but they emulate the behaviour as closely as is practical.
 
-🗒️ Not all liquid filters will necessarily be implemented.
-
-🗒️ Those filters listed here that are not yet implemented are marked with a ⛔ symbol. Filters under development are marked with a 🚧 symbol. Filters with no postfixed symbol have been implemented and tested.
+> 🗒️ Filters with a ⛔ suffix are not yet implemented, those suffixed 🚧 are under development and those suffixed ❓ are being considered for removal. Commands with no suffix have been implemented _and_ tested.
+>
+> ⚠️ Filters on this page are subject to change or removal.
+>
+> ⚠️ Not all liquid filters will necessarily be implemented.
 
 The examples included with many of the filters are copied or adapted from the Liquid documentation and so use the Liquid `|` pipe and `:` parameter symbols instead of the `>` and `<` symbols normally used by _rpt_.
 

@@ -1,10 +1,10 @@
 # Command Reference
 
-> ⚠️⚠️ Commands on this page are subject to change or removal. ⚠️⚠️ 
-
 All predefined `@` commands are listed here.
 
-> Commands with a ⛔ suffix are not yet implemented, those suffixed 🚧 are under development and those suffixed ❓🗑️ are being considered for removal. Commands with no suffix have been implemented _and_ tested, but note that even tested commands are subject to change.
+> 🗒️ Commands with a ⛔ suffix are not yet implemented, those suffixed 🚧 are under development and those suffixed ❓ are being considered for removal. Commands with no suffix have been implemented _and_ tested.
+>
+> ⚠️ Commands on this page are subject to change or removal.
 
 ## @array
 
@@ -125,7 +125,7 @@ is equivalent to:
 
 which returns `42, foo, bar, 56, 99`.
 
-## @construct ❓🗑️
+## @construct ❓
 
 Constructs and returns a new data object of a given type.
 

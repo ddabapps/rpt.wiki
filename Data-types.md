@@ -1,14 +1,14 @@
 # Data Types
 
-> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️ 
-
 All placeholders, variables, commands and filters return data of a specific type. Each parameter passed to a command or filter has a data type.
 
 The supported types are given in the following table. Each type has a default string representation and exposes a constructor that can be called using the `@construct` command.
 
 All data types are immutable.
 
-> Types not yet implemented are marked with a ⛔ symbol while types that are under development have a 🚧 symbol.
+> 🗒️ Data types with a ⛔ suffix are not yet implemented, those suffixed 🚧 are under development and those suffixed ❓ are being considered for removal. Commands with no suffix have been implemented _and_ tested.
+>
+> ⚠️ Data types on this page are subject to change or removal.
 
 | Type | Description | Default string | Literal Value♣ | Truthiness♦ | Constructor Parameters♥ |
 |------|-------------|----------------|----------------|------------|--------------------------|

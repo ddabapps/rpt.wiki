@@ -1,6 +1,6 @@
 # Placeholder Definition
 
-> ⚠️⚠️ THIS WIKI IS BEING USED TO JOT DOWN IDEAS AT PRESENT. DON'T ASSUME ANYTHING IS FIXED. ⚠️⚠️
+> **⚠️⚠️ Anything in this definition is subject to change or removal. ⚠️⚠️**
 
 ## Description
 
