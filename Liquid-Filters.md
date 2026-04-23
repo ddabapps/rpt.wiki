@@ -428,6 +428,30 @@ Outputs:
 183
 ```
 
+## [`join`](https://shopify.github.io/liquid/filters/join/) ⛔
+
+Combines the items of the input an array into a single string, using the parameter as a separator.
+
+Parameter: String to be used to join array elements. Type _Text_
+
+Input type: _Array_
+
+Output type: _Text_
+
+Example
+
+```text
+{{ beatles := "John, Paul, George, Ringo" | split: ", " ; }}
+
+{{ beatles | join: " and " }}
+```
+
+Outputs:
+
+```text
+John and Paul and George and Ringo
+```
+
 ## [`lstrip`](https://shopify.github.io/liquid/filters/lstrip/) ⛔
 
 Removes all whitespace (tabs, spaces, and newlines) from the left side of input text. It does not affect spaces between words.
@@ -738,6 +762,28 @@ Output:
 1
 3
 183.36
+```
+
+## [`split`](https://shopify.github.io/liquid/filters/split/) ⛔
+
+Divides an input string into an array using single parameter as a separator. `split` is commonly used to convert comma-separated items from a string to an array.
+
+Parameters: The separator, type _Text_.
+
+Input type: _Text_
+
+Output type: _Array_
+
+Example:
+
+```text
+{{ beatles := "John, Paul, George, Ringo" | split: ", " }}
+```
+
+Output:
+
+```text
+["John","Paul","George","Ringo"]
 ```
 
 ## [`strip`](https://shopify.github.io/liquid/filters/strip/) ⛔
