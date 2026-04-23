@@ -130,8 +130,9 @@ File system filters operate of _File_ and/or _Directory_ objects.
 | `fs-drive` ⛔ | none | _File_ or _Directory_ | _Text_ | On Windows, the drive on which file or directory is located. On Linux an empty string is returned. |
 | `fs-share` ⛔ | none | _File_ or _Directory_ | _Text_ | On Windows, the name of the network share on which the file or directory is located. On Linux an empty string is returned. |
 | `fs-mod-date` ⛔ | none | _File_ or _Directory_ | _DateTime_ | Date & time the file or directory was last modified. |
-| `fs-create-date` ⛔ | none | _File_ or _Directory_ | _DateTime_ | Date & time the file or directory was created. |
 | `fs-access-date` ⛔ | none | _File_ or _Directory_ | _DateTime_ | Date & time the file or directory was last accessed. |
+| `fs-create-date` ⛔ | none | _File_ or _Directory_ | _DateTime_ | On Windows, the date & time the file or directory was created. Since this value is not supported on Linux a the filter always fails. |
+| `fs-status-date` ⛔ | none | _File_ or _Directory_ | _DateTime_ | On Linux, the date and time that the file or directory status last changed. Since this value is not supported on Windows the filter always fails. |
 
 ## Comparison & Logical Filters
 
