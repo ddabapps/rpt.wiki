@@ -17,8 +17,8 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
 | `div` | _Int_ | _Int_ | _Int_ | Returns the input divided by the parameter using integer division. The parameter must not be zero. |
-| `divide` ⛔ | _Numeric_ | _Numeric_ | _Float_ | Returns the input divided by the parameter using floating point division. The parameter must not be zero. |
-| `mod` ⛔ | _Int_ | _Int_ | _Int_ | Returns the remainder after dividing the input by the parameter using integer division. The parameter must not be zero. |
+| `divide` 🚧 | _Numeric_ | _Numeric_ | _Float_ | Returns the input divided by the parameter using floating point division. The parameter must not be zero. |
+| `mod` 🚧 | _Int_ | _Int_ | _Int_ | Returns the remainder after dividing the input by the parameter using integer division. The parameter must not be zero. |
 | `clamp` | (min) _Numeric_, (max) _Numeric_ | _Numeric_ | _Numeric_ | Clamps the input value between (min) and (max). If input is less than (min) then (min) is returned. If input is greater than (max) then (max) is returned. Otherwise input is returned. If all of input, (min) and (max) are type _Int_ then output is also _Int_, otherwise output has type _Float_. |
 
 > **NOTE:** `div` and `divide` are both subtlety different to the Liquid [`divided_by`](https://github.com/delphidabbler/rpt/wiki/Liquid-Filters#divided_by) filter. Similarly `mod` differs from the Liquid [`modulo`](https://github.com/delphidabbler/rpt/wiki/Liquid-Filters#modulo) filter.
@@ -153,3 +153,10 @@ File system filters operate of _File_ and/or _Directory_ objects.
 | `gte` ⛔ | same as input | _Text_, _Numeric_ or _DateTime_ | _Boolean_ | Checks if the input is greater than or equal to the parameter and returns `@true` if so or `@false` otherwise. 🗒️ In the special case where the input is _Int_ then the parameter may be a _Float_, and vice versa, in which case the _Int_ value is converted to a _Float_ before comparing. |
 | `eq-text` ⛔ | _Text_ | _Text_ | _Boolean_ | Performs a case insensitive comparison of the input and parameter _Text_ and returns `@true` if they are equal or `@false` if not. |
 | `neq-text` ⛔ | _Text_ | _Text_ | _Boolean_ | Performs a case insensitive comparison of the input and parameter _Text_ and returns `@false` if they are equal or `@true` if not. |
+
+## Operating System Filters
+
+| Filter | Parameters | Input Type | Output Type | Notes |
+|--------|------------|------------|-------------|-------|
+| `is_windows` ⛔ | none | _OS_ | _Boolean_ | Returns `@true` if the program is running on Windows and `@false` otherwise. |
+| `is_linux` ⛔ | none | _OS_ | _Boolean_ | Returns `@true` if the program is running on Linux and `@false` otherwise. |
