@@ -16,7 +16,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
-| `div` 🚧 | _Int_ | _Int_ | _Int_ | Returns the input divided by the parameter using integer division. The parameter must not be zero. |
+| `div` | _Int_ | _Int_ | _Int_ | Returns the input divided by the parameter using integer division. The parameter must not be zero. |
 | `divide` ⛔ | _Numeric_ | _Numeric_ | _Float_ | Returns the input divided by the parameter using floating point division. The parameter must not be zero. |
 | `mod` ⛔ | _Int_ | _Int_ | _Int_ | Returns the remainder after dividing the input by the parameter using integer division. The parameter must not be zero. |
 | `clamp` 🚧 | (min) _Numeric_, (max) _Numeric_ | _Numeric_ | _Numeric_ | Clamps the input value between (min) and (max). If input is less than (min) then (min) is returned. If input is greater than (max) then (max) is returned. Otherwise input is returned. If all of input, (min) and (max) are type _Int_ then output is also _Int_, otherwise output has type _Float_. |
