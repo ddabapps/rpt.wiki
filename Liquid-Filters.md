@@ -854,6 +854,33 @@ Take your protein pills and put my helmet on
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be replaced is searched for case sensitively. The _rpt_ implementation assumes case is significant
 
+## [`replace_last`](https://shopify.github.io/liquid/filters/replace_last/) ⛔
+
+Replaces only the last occurrence in input of the text in the first argument with the text in the second argument.
+
+Parameters:
+
+1. Text to be replaced, type _Textish_
+2. Text to be used as replacement, type _Textish_
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example
+
+```text
+{{ "Take my protein pills and put my helmet on" | replace_last: "my", "your" }}
+```
+
+Outputs
+
+```text
+Take my protein pills and put your helmet on
+```
+
+🗒 The _Liquid_ documentation has nothing to say about whether the text to be replaced is searched for case sensitively. The _rpt_ implementation assumes case is significant
+
 ## [`rstrip`](https://shopify.github.io/liquid/filters/rstrip/) ⛔
 
 Removes all whitespace (tabs, spaces, and newlines) from the right side of input text. It does not affect spaces between words.
