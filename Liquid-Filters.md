@@ -951,6 +951,18 @@ Output:
 ["John","Paul","George","Ringo"]
 ```
 
+`split` can be used to split a string into its constituent characters by passing an empty string as the parameter, for example:
+
+```text
+{{ Zaphod | split: "" }}
+```
+
+Outputs:
+
+```text
+["Z","a","p","h","o","d"]
+```
+
 ## [`strip`](https://shopify.github.io/liquid/filters/strip/) ⛔
 
 Removes all whitespace (tabs, spaces, and newlines) from both the left and right sides of input text. It does not affect spaces between words.
