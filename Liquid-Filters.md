@@ -881,28 +881,6 @@ Take my protein pills and put your helmet on
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be replaced is searched for case sensitively. The _rpt_ implementation assumes case is significant
 
-## [`rstrip`](https://shopify.github.io/liquid/filters/rstrip/) ⛔
-
-Removes all whitespace (tabs, spaces, and newlines) from the right side of input text. It does not affect spaces between words.
-
-Parameters: none
-
-Input type: _Textish_
-
-Output type: _Text_
-
-Example:
-
-```text
-{{ "          So much room for activities          " | rstrip }}!
-```
-
-Output
-
-```text
-          So much room for activities!
-```
-
 ## [`round`](https://shopify.github.io/liquid/filters/round/) ⛔
 
 Rounds an input _Float_ off to the nearest whole number or, if an argument is provided, to the specified number of decimal places.
@@ -927,6 +905,28 @@ Output:
 1
 3
 183.36
+```
+
+## [`rstrip`](https://shopify.github.io/liquid/filters/rstrip/) ⛔
+
+Removes all whitespace (tabs, spaces, and newlines) from the right side of input text. It does not affect spaces between words.
+
+Parameters: none
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "          So much room for activities          " | rstrip }}!
+```
+
+Output
+
+```text
+          So much room for activities!
 ```
 
 ## [`split`](https://shopify.github.io/liquid/filters/split/) ⛔
