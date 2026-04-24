@@ -776,6 +776,30 @@ I sted to see the train through the rain!
 
 🗒 The _Liquid_ documentation has nothing to say about whether the text to be removed is searched for case sensitively. The _rpt_ implementation assumes case is significant.
 
+## [`remove_last`](https://shopify.github.io/liquid/filters/remove_last/) ⛔
+
+Removes only the last occurrence of the substring specified in the parameter from the input string.
+
+Parameter: text to be removed, type _Textish_
+
+Input type: _Textish_
+
+Output type: _Text_
+
+Example:
+
+```text
+{{ "I strained to see the train through the rain" | remove_last: "rain" }}
+```
+
+Outputs
+
+```text
+I strained to see the train through the 
+```
+
+🗒 The _Liquid_ documentation has nothing to say about whether the text to be removed is searched for case sensitively. The _rpt_ implementation assumes case is significant
+
 ## [`replace`](https://shopify.github.io/liquid/filters/replace/) ⛔
 
 Replaces every occurrence in input of the text in the first argument with the text in the second argument.
