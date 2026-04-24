@@ -471,6 +471,28 @@ Outputs
 * Lack of terminal `;`is a parse error.
 * Numeric entity format is `&#nnnn;` or `&#xhhhh;` where `nnnn` is the code point in decimal form, and `hhhh` is the code point in hexadecimal form.
 
+## [`first`](https://shopify.github.io/liquid/filters/first/) ⛔
+
+Returns the first item of an array, or _Null_ if the array was empty.
+
+Parameter: none.
+
+Input type: _Array_
+
+Output type: _Any_ (type of first element)
+
+Example:
+
+```text
+{{ "Ground control to Major Tom." | split: " " | first }}
+```
+
+Outputs
+
+```text
+Ground
+```
+
 ## [`floor`](https://shopify.github.io/liquid/filters/floor/) ⛔
 
 Rounds an input _Float_ down to the nearest whole number.
@@ -519,6 +541,29 @@ Outputs:
 
 ```text
 John and Paul and George and Ringo
+```
+
+
+## [`last`](https://shopify.github.io/liquid/filters/last/) ⛔
+
+Returns the last item of an array, or _Null_ if the array was empty.
+
+Parameter: none.
+
+Input type: _Array_
+
+Output type: _Any_ (type of last element)
+
+Example:
+
+```text
+{{ "Ground control to Major Tom." | split: " " | last }}
+```
+
+Outputs:
+
+```text
+Tom.
 ```
 
 ## [`lstrip`](https://shopify.github.io/liquid/filters/lstrip/) ⛔
