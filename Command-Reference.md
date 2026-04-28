@@ -390,7 +390,7 @@ Return type: _Text_
 
 where `rel-path` is the relative file name passed as a parameter.
 
-## @in-file ⛔
+## @input-file ⛔
 
 Returns an object providing details about the input text file currently being processed.
 
@@ -524,7 +524,7 @@ Return type: _OS_
 
 🗒️ `{{ @os }}` is shorthand for `{{ @construct < "OS" }}`
 
-## @out-file ⛔
+## @output-file ⛔
 
 Returns an object providing details about the output file currently being processed.
 
@@ -604,7 +604,7 @@ Parameters: none
 
 Return type: _Text_
 
-## @work-dir ⛔
+## @working-dir ⛔
 
 Returns an object describing the program's working directory.
 
