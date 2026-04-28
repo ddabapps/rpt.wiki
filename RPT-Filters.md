@@ -52,7 +52,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | `month-abbrev` ⛔ | none | _DateTime_ | _Text_ | Abbreviated name of month in current locale. |
 | `day-name` ⛔ | none | _DateTime_ | _Text_ | Full name of day of week in current locale. |
 | `day-abbrev` ⛔ | none | _DateTime_ | _Text_ | Abbreviated name of day of week in current locale. |
-| `iso-datetime` ⛔ | _Boolean_ | _DateTime_ | _Text_ | Date and time value in [ISO 8601](https://en.m.wikipedia.org/wiki/ISO_8601) format. If the parameter is `@true` then date is in UTC format, else date is in local time for the current locale. The UTC form of this function is the _DateTime_ default string. |
+| `iso-datetime` ⛔ | _Boolean_ (optional, default `@true`) | _DateTime_ | _Text_ | Date and time value in [ISO 8601](https://en.m.wikipedia.org/wiki/ISO_8601) format. If the parameter is `@true` then date is in UTC format, else if `@false` the date is in local time for the current locale. 🗒️ The UTC form of this function is the _DateTime_ default string. |
 | `am-pm` ⛔ | none | _DateTime_ | _Text_ | AM or PM indicator in current locale. |
 | `time-am-pm` ⛔ | none | _DateTime_ | _Text_ | Time rendered using 12 hr clock with AM or PM indicator in current locale. |
 | `utc-to-local` ⛔ | none | _DateTime_ | _DateTime_ | Converts a _DateTime_ in UTC to a local _DateTime_ in the current locale. |
