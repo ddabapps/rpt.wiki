@@ -291,6 +291,16 @@ Parameter: Name of the environment variable, type _Text_.
 
 Return type: _Text_ or _Null_
 
+## @exec-file ⛔
+
+Returns an object describing the fully specified file from which _rpt_ was executed.
+
+Use filters to extract detailed file information.
+
+Parameters: none
+
+Return type: _File_
+
 ## @false
 
 Returns a _Boolean_ false value.
@@ -401,16 +411,6 @@ If input is being read from standard input rather than a file then _Null_ will b
 Parameters: none
 
 Return type: _File_ or _Null_
-
-## @install-dir ⛔
-
-Returns an object describing the directory where _rpt_ is installed.
-
-Use filters to extract detailed file information.
-
-Parameters: none
-
-Return type: _Directory_
 
 ## @max
 
