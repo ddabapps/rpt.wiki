@@ -10,7 +10,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 >
 > ⚠️ Filters on this page are subject to change or removal.
 
-🗒️ All filters output a _Null_ value if any error occurs or if any their input or parameters have the wrong type.
+🗒️ All filters output an _Error_ value if any error occurs or if any their input or parameters have the wrong type.
 
 ## Mathematical Filters
 
