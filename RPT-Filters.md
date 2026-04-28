@@ -105,6 +105,7 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 | `is-url` ⛔ | none | _Any_ | _Boolean_ | Checks if the type of the input is _URL_ and returns `@true` if so and `@false` if not. |
 | `is-array` ⛔ | none | _Any_ | _Boolean_ | Checks if the type of the input is _Array_ and returns `@true` if so and `@false` if not. |
 | `is-os` ⛔ | none | _Any_ | _Boolean_ | Checks if the type of the input is _OS_ and returns `@true` if so and `@false` if not. |
+| `is-error` ⛔ | none | _Any_ | _Boolean_ | Checks if the type of the input is _Error_ and returns `@true` if so and `@false` if not. |
 | `is-empty` ⛔ | none | _Any_ | _Boolean_ | Checks if the input is empty. Returns `@true` if a _Text_ input is an empty string, a _Boolean_ input is a `@false`, an _Array_ input has no elements or input is a _Null_. Otherwise `@false` is returned. |
 
 ## Unit Conversion Filters
