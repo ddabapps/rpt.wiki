@@ -192,7 +192,7 @@ Output type: _Array_
 
 🗒️ I'm unsure whether Liquid supports nested arrays, and if so, whether the arrays should be recursed when removing _Null_ elements. Since _rpt_ does support nested arrays, it seems logical that they should also have _Null_ elements removed.
 
-💡 The Liquid docs state that "nil" values are removed from arrays, which I take to mean that empty strings, and other empty values (e.g. empty arrays) are left in place. Therefore a custom _rpt_ filter (`compact-empty`?) could be defined to remove any values that their type defines as empty.
+💡 The Liquid docs state that "nil" values are removed from arrays, which I take to mean that empty strings, and other empty values (e.g. empty arrays) are left in place. A custom _rpt_ filter (`compact-empty`?) has been proposed that removes any values that their type defines as empty.
 
 Example:
 

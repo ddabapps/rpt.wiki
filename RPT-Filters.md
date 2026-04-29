@@ -161,3 +161,9 @@ File system filters operate of _File_ and/or _Directory_ objects.
 |--------|------------|------------|-------------|-------|
 | `is_windows` ⛔ | none | _OS_ | _Boolean_ | Returns `@true` if the program is running on Windows and `@false` otherwise. |
 | `is_linux` ⛔ | none | _OS_ | _Boolean_ | Returns `@true` if the program is running on Linux and `@false` otherwise. |
+
+## Array Filters
+
+| Filter | Parameters | Input Type | Output Type | Notes |
+|--------|------------|------------|-------------|-------|
+| `compact-empty` ⛔ | none | _Array_ | _Array_ | Removes any empty elements from the input array and returns the resulting array. 🗒️ This filter is similar to, but not the same as the Liquit `compact` filter. |
