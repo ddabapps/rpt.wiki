@@ -73,8 +73,8 @@ The filters listed on this page are unique to _rpt_, they are not copies of Liqu
 
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
-| `pad-left` ⛔ | (x) _Int_, (y) _Text_ | _Text_ | _Text_ | Pads the input text on the left to a maximum width of (x) characters. The text is padded with text (y), which should normally be a single character. |
-| `pad-right` ⛔ | (x) _Int_, (y) _Text_ | _Text_ | _Text_ | Pads the input text on the right to a maximum width of (x) characters. The text is padded with text (y), which should normally be a single character. |
+| `pad-left` ⛔ | (x) _Int_, (y) _Text_ (optional, default "`0`") | _Text_ | _Text_ | Pads the input text on the left to a maximum width of (x) characters. The text is padded with text (y), which should normally be a single character. |
+| `pad-right` ⛔ | (x) _Int_, (y) _Text_ (optional, default "`0`")  | _Text_ | _Text_ | Pads the input text on the right to a maximum width of (x) characters. The text is padded with text (y), which should normally be a single character. |
 | `fmt-float` ⛔ | (x) _Text_ | _Float_ | _Text_ | Formats the input float per format string (x). The format string is the same as that used by the [Delphi Pascal Format function](https://docwiki.embarcadero.com/Libraries/Alexandria/en/System.SysUtils.Format), except that only the `e`, `f`, `g`, `m` & `n` value types may be used. |
 | `fmt-date` ⛔ | (x) _Text_ | _DateTime_ | _Text_ | Formats date on input according to format string (x). The format string is the same as that used by the [Delphi Pascal DateTimeToString function](https://docwiki.embarcadero.com/Libraries/Sydney/en/System.SysUtils.DateTimeToString). |
 | `int-to-hex` ⛔ | (x) _Int_ | _Int_ | _Text_ | Converts input _Int_ to hexadecimal format, with the minimum number of digits specified by (x). Values that are shorter than (x) are left padded with zeros. |
@@ -166,4 +166,4 @@ File system filters operate of _File_ and/or _Directory_ objects.
 
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
-| `compact-empty` ⛔ | none | _Array_ | _Array_ | Removes any empty elements from the input array and returns the resulting array. 🗒️ This filter is similar to, but not the same as the Liquit `compact` filter. |
+| `compact-empty` ⛔ | none | _Array_ | _Array_ | Removes any empty elements from the input array and returns the resulting array. 🗒️ This filter is similar to, but not the same as the Liquid `compact` filter. |
