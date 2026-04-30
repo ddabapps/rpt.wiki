@@ -139,8 +139,8 @@ File system filters operate of _File_ and/or _Directory_ objects.
 
 | Filter | Parameters | Input Type | Output Type | Notes |
 |--------|------------|------------|-------------|-------|
-| `if` ⛔ | (a) _Any_, (b) _Any_ | _Any_ | see notes | If the input is truthy then (a) is copied to the output else (b) is copied to the output. The type of the output is the same as that of copied parameter. Parameter (b) may be omitted, in which case a _Null_ value is returned if the input is falsy. |
-| `unless` ⛔ | (a) _Any_, (b) _Any_ | _Any_ | see notes | If the input is falsy then (a) is copied to the output else (b) is copied to the output. The type of output is the same as that of copied parameter. Parameter (b) may be omitted, in which case a _Null_ value is returned if the input is truthy. |
+| `if` 🚧 | (a) _Any_, (b) _Any_ | _Any_ | see notes | If the input is truthy then (a) is copied to the output else (b) is copied to the output. The type of the output is the same as that of copied parameter. Parameter (b) may be omitted, in which case a _Null_ value is returned if the input is falsy. |
+| `unless` 🚧 | (a) _Any_, (b) _Any_ | _Any_ | see notes | If the input is falsy then (a) is copied to the output else (b) is copied to the output. The type of output is the same as that of copied parameter. Parameter (b) may be omitted, in which case a _Null_ value is returned if the input is truthy. |
 | `not` ⛔ | none | _Any_ | _Boolean_ | Inverts the logical value of the input. If the input is truthy then `@false` is returned or if the input is falsey then `@true` is returned. |
 | `and` ⛔ | _Any_ | _Any_ | _Boolean_ | Logical _and_ operation. Returns `@true` if both of the input and parameter are truthy, otherwise `@false` is returned. |
 | `or` ⛔ | _Any_ | _Any_ | _Boolean_ | Logical _or_ operation. Returns `@true` if either of the input and parameter are truthy, otherwise `@false` is returned. |
