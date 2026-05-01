@@ -357,7 +357,7 @@ on Linux.
 
 🗒 `@file < "/foo/bar/baz.txt"` is the equivalent of `@construct < "File", "/foo/bar/baz.txt"`.
 
-## @if 🚧
+## @if
 
 Returns the value of the 2nd parameter if the 1st parameter is truthy or returns the 3rd parameter otherwise.
 
